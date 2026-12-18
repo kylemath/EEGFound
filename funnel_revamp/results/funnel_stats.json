@@ -1,0 +1,100 @@
+{
+  "p3_neurophysiology": {
+    "n_subjects": 40,
+    "interpolated_railed_channels": {
+      "sub-009": [
+        "PO8"
+      ],
+      "sub-030": [
+        "Fp1"
+      ],
+      "sub-035": [
+        "PO3"
+      ],
+      "sub-039": [
+        "Oz"
+      ]
+    },
+    "pz_300_600_diff_uv_mean": 6.107169840344271,
+    "pz_300_600_diff_uv_sem": 0.6403883234915231,
+    "pz_300_600_t": 9.536666451141365,
+    "pz_300_600_p": 9.636725801168312e-12,
+    "pz_peak_latency_ms": 415.0,
+    "pz_peak_diff_uv": 7.365089691801494,
+    "ersp_delta_theta_db_mean": 0.5328693736044136,
+    "ersp_delta_theta_db_sem": 0.2587781692168512,
+    "ersp_delta_theta_t": 2.0591743701451075,
+    "ersp_delta_theta_p": 0.04619901645984858,
+    "ersp_alpha_beta_db_mean": -0.8885719223362148,
+    "ersp_alpha_beta_db_sem": 0.1453945694336095,
+    "ersp_alpha_beta_t": -6.111451932473703,
+    "ersp_alpha_beta_p": 3.6259646087271774e-07,
+    "itpc_delta_theta_diff_mean": 0.053442399675197996,
+    "itpc_delta_theta_diff_sem": 0.01373087807118927,
+    "itpc_delta_theta_t": 3.892132709803401,
+    "itpc_delta_theta_p": 0.0003775442094793055,
+    "itpc_alpha_beta_diff_mean": -0.0012492640166191472,
+    "itpc_alpha_beta_diff_sem": 0.0043004262729637545,
+    "itpc_alpha_beta_t": -0.29049771751073017,
+    "itpc_alpha_beta_p": 0.7729746775094528,
+    "frontal_blink_rms_raw_uv": 53.06508283968956,
+    "frontal_blink_rms_clean_uv": 8.490305739612989,
+    "frontal_blink_reduction_pct": 84.00020260919533,
+    "frontal_blink_reduction_t": 8.72498257151351,
+    "frontal_blink_reduction_p": 1.0497799212049977e-10,
+    "oz_blink_rms_raw_uv": 2.285698562109977,
+    "oz_blink_rms_clean_uv": 2.5875989116376448,
+    "pz_p300_raw_uv": 6.107169840344273,
+    "pz_p300_clean_uv": 6.553171034844911
+  },
+  "n170_neurophysiology": {
+    "n_subjects": 40,
+    "canonical_window_ms": [
+      110,
+      150
+    ],
+    "po8_110_150_diff_uv_mean": -1.7843885215813522,
+    "po8_110_150_diff_uv_sem": 0.3633729995615342,
+    "po8_110_150_t": -4.910624960397425,
+    "po8_110_150_p": 1.6598333193310686e-05,
+    "po8_peak_latency_ms": 154.99999999999997,
+    "po8_peak_diff_uv": -4.658381884376764
+  },
+  "n2pc_neurophysiology": {
+    "n_subjects": 40,
+    "canonical_window_ms": [
+      200,
+      275
+    ],
+    "contra_minus_ipsi_200_275_uv_mean": -0.8284498302810104,
+    "contra_minus_ipsi_200_275_uv_sem": 0.13696939240042172,
+    "contra_minus_ipsi_200_275_t": -6.048430351936493,
+    "contra_minus_ipsi_200_275_p": 4.4356645553289754e-07,
+    "peak_latency_ms": 279.99999999999994,
+    "peak_diff_uv": -1.8601733077297429
+  },
+  "mmn_neurophysiology": {
+    "n_subjects": 40,
+    "canonical_window_ms": [
+      125,
+      225
+    ],
+    "fcz_125_225_diff_uv_mean": -2.2551895361808647,
+    "fcz_125_225_diff_uv_sem": 0.23233008465052202,
+    "fcz_125_225_t": -9.706833876349632,
+    "fcz_125_225_p": 5.9025591325241e-12,
+    "peak_latency_ms": 190.0,
+    "peak_diff_uv": -3.382040602603987
+  },
+  "eegbci_neurophysiology": {
+    "n_subjects": 103,
+    "raw_low_f7_minus_f8_uv_mean": 23.474529611200772,
+    "raw_low_f7_minus_f8_uv_sem": 3.5605566311172043,
+    "raw_low_f7_minus_f8_t": 6.592938139516438,
+    "raw_low_f7_minus_f8_p": 1.937379863847753e-09,
+    "csd_mu_c3_minus_c4_db_mean": 1.061279059739509,
+    "csd_mu_c3_minus_c4_db_sem": 0.13230124369399293,
+    "csd_mu_c3_minus_c4_t": 8.021686192113219,
+    "csd_mu_c3_minus_c4_p": 1.8332183609279554e-12
+  }
+}

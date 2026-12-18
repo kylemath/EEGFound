@@ -1,0 +1,11 @@
+{
+  "id": "EEGFound",
+  "title": "EEGFound",
+  "oneLiner": "Foundation Model EEG ANalysis comparison",
+  "demoUrl": "https://github.com/kylemath/EEGFound",
+  "screenshot": "https://raw.githubusercontent.com/kylemath/EEGFound/main/screenshot.png",
+  "kind": "project",
+  "categories": [],
+  "tags": [],
+  "status": "published"
+}

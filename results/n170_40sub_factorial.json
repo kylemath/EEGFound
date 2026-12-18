@@ -1,0 +1,71 @@
+{
+  "n_subjects": 40,
+  "cells": {
+    "Base0_LP30_Rob0": {
+      "baseline_on": false,
+      "h_freq": 30.0,
+      "robust_scaler_on": false,
+      "cross_auroc": 0.803359375,
+      "within_auroc": 0.780625
+    },
+    "Base0_LP30_Rob1": {
+      "baseline_on": false,
+      "h_freq": 30.0,
+      "robust_scaler_on": true,
+      "cross_auroc": 0.8158046875,
+      "within_auroc": 0.78309375
+    },
+    "Base0_LP75_Rob0": {
+      "baseline_on": false,
+      "h_freq": 75.0,
+      "robust_scaler_on": false,
+      "cross_auroc": 0.8035039062500001,
+      "within_auroc": 0.781390625
+    },
+    "Base0_LP75_Rob1": {
+      "baseline_on": false,
+      "h_freq": 75.0,
+      "robust_scaler_on": true,
+      "cross_auroc": 0.81455859375,
+      "within_auroc": 0.7812109375
+    },
+    "Base1_LP30_Rob0": {
+      "baseline_on": true,
+      "h_freq": 30.0,
+      "robust_scaler_on": false,
+      "cross_auroc": 0.8092226562499999,
+      "within_auroc": 0.82392578125
+    },
+    "Base1_LP30_Rob1": {
+      "baseline_on": true,
+      "h_freq": 30.0,
+      "robust_scaler_on": true,
+      "cross_auroc": 0.8201445312500001,
+      "within_auroc": 0.82472265625
+    },
+    "Base1_LP75_Rob0": {
+      "baseline_on": true,
+      "h_freq": 75.0,
+      "robust_scaler_on": false,
+      "cross_auroc": 0.80871484375,
+      "within_auroc": 0.8216953124999999
+    },
+    "Base1_LP75_Rob1": {
+      "baseline_on": true,
+      "h_freq": 75.0,
+      "robust_scaler_on": true,
+      "cross_auroc": 0.81840625,
+      "within_auroc": 0.8224453125
+    }
+  },
+  "main_effects_cross": {
+    "baseline_corr": 0.004815429687500039,
+    "lowpass_75_vs_30": -0.0008369140624998606,
+    "robust_scaler": 0.011028320312500117
+  },
+  "main_effects_within": {
+    "baseline_corr": 0.041617187499999986,
+    "lowpass_75_vs_30": -0.0014062500000001643,
+    "robust_scaler": 0.0009589843749999716
+  }
+}

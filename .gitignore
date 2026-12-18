@@ -1,0 +1,81 @@
+# Datasets
+data/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Large cached embeddings & intermediate binary dumps (>100 MB GitHub limit)
+results/cache/
+inverse_projection/results/stage1_test_domains.npz
+
+# Model checkpoints & weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Logs & cluster job outputs
+*.log
+*.out
+slurm-*.err
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Secrets / local config
+.env
+.env.*
+
+# macOS & editor files
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*~
+
+# Files added by git-init-repo script
+data/bnci2014_009/A01S.mat
+data/bnci2014_009/A02S.mat
+data/bnci2014_009/A03S.mat
+data/bnci2014_009/A04S.mat
+data/bnci2014_009/A05S.mat
+data/bnci2014_009/A06S.mat
+data/bnci2014_009/A07S.mat
+data/bnci2014_009/A08S.mat
+data/bnci2014_009/A09S.mat
+data/bnci2014_009/A10S.mat
+inverse_projection/results/02_projection_arrays.npz
+results/cache/erpcore_ERN_fm_embeddings.npz
+results/cache/erpcore_ERN_human.npz
+results/cache/erpcore_LRP_fm_embeddings.npz
+results/cache/erpcore_LRP_human.npz
+results/cache/erpcore_N170_fm_embeddings.npz
+results/cache/erpcore_N170_human.npz
+results/cache/erpcore_P3_fm_embeddings.npz
+results/cache/erpcore_P3_human.npz
+results/cache/p3_40sub_psych_features.npz

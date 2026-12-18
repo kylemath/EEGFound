@@ -1,0 +1,367 @@
+====================================================================================
+PILLAR 1 (v3_adversarial_verified): WEIGHT-SPACE SPECTROSCOPY & CSN HTSR AUDIT
+====================================================================================
+
+[REVE-Large One-Sided Parseval Patch Filters (1216 x 200 @ 200 Hz)]
+  Pretrained band_mean_pct_per_hz: {'dc_0': 0.11, 'delta_0.5_4': 0.473, 'theta_4_8': 0.918, 'alpha_8_13': 1.01, 'beta_13_30': 1.055, 'low_gamma_30_48': 1.029, 'line50_48_52': 0.955, 'mid_gamma_52_58': 1.053, 'line60_58_62': 0.914, 'high_gamma_62_95': 1.024, 'ultra_95_100': 0.954}
+  Random     band_mean_pct_per_hz: {'dc_0': 0.499, 'delta_0.5_4': 0.992, 'theta_4_8': 0.998, 'alpha_8_13': 0.998, 'beta_13_30': 1.002, 'low_gamma_30_48': 1.002, 'line50_48_52': 1.002, 'mid_gamma_52_58': 1.008, 'line60_58_62': 0.986, 'high_gamma_62_95': 1.001, 'ultra_95_100': 0.905}
+  Pretrained band_peak_frac      : {'dc_0': 0.0, 'delta_0.5_4': 0.0082, 'theta_4_8': 0.0181, 'alpha_8_13': 0.0411, 'beta_13_30': 0.2089, 'low_gamma_30_48': 0.1809, 'line50_48_52': 0.0452, 'mid_gamma_52_58': 0.0567, 'line60_58_62': 0.0378, 'high_gamma_62_95': 0.3396, 'ultra_95_100': 0.0633}
+  Random     band_peak_frac      : {'dc_0': 0.0, 'delta_0.5_4': 0.0362, 'theta_4_8': 0.0428, 'alpha_8_13': 0.037, 'beta_13_30': 0.1834, 'low_gamma_30_48': 0.1645, 'line50_48_52': 0.0362, 'mid_gamma_52_58': 0.0584, 'line60_58_62': 0.0362, 'high_gamma_62_95': 0.3503, 'ultra_95_100': 0.0551}
+    Notch f= 60.0 Hz: 0.4635 %/Hz (rand=0.9889)
+    Notch f= 50.0 Hz: 0.6514 %/Hz (rand=0.9799)
+    Notch f= 76.0 Hz: 0.6757 %/Hz (rand=1.0006)
+    Notch f= 44.0 Hz: 0.6899 %/Hz (rand=1.0179)
+    Notch f= 20.0 Hz: 0.8118 %/Hz (rand=1.0007)
+    Notch f= 16.0 Hz: 0.8938 %/Hz (rand=0.9980)
+    Notch f=  5.0 Hz: 0.9000 %/Hz (rand=0.9950)
+    Notch f= 92.0 Hz: 0.9288 %/Hz (rand=0.9842)
+
+[Universal-Brain Linear conv0 (128 x 9) & Nonlinear Stem Sensitivity]
+  conv0 DC/delta/theta/gamma/hgamma PRE : 0.0013 / 0.0032 / 0.0063 / 0.0160 / 0.0174
+  conv0 DC/delta/theta/gamma/hgamma RAND: 0.0071 / 0.0141 / 0.0142 / 0.0157 / 0.0159
+  Nonlinear stem mean L2 output norm: PRE=28.16 | SAFE_RAND=10.31
+    Nonlinear stem ratio Delta 1-4     : 0.8323
+    Nonlinear stem ratio Theta 4-8     : 0.8703
+    Nonlinear stem ratio Alpha 8-13    : 0.9062
+    Nonlinear stem ratio Unaliased <20 : 0.9145
+    Nonlinear stem ratio Aliased 30-60 : 1.0399
+
+[CBraMod spectral_proj] DC=0.208 | Delta=0.293 | HighGamma=0.549 | 50Hz=0.279 (49/51=0.326) | 60Hz=0.855 (59/61=0.521)
+
+[UB 3D Spatial Encoding] is_learned=True (params=768) | dist_r=-0.1425 | hom_mean=0.6322
+
+[Component-Split CSN HTSR & Shape-Adjusted MP Rank Compression]
+  ub_base_pretrained       (n= 84): alpha med=3.857 [IQR 2.83-4.37] in[2,4]= 58.3% (KS=0.063) | delta_er=-0.0904 | sr/mp=0.253
+  ub_base_random           (n= 84): alpha med=11.607 [IQR 8.16-15.00] in[2,4]=  0.0% (KS=0.124) | delta_er=+0.0001 | sr/mp=1.005
+  reve_large_pretrained    (n=154): alpha med=2.683 [IQR 2.53-2.98] in[2,4]= 95.5% (KS=0.027) | delta_er=-0.0624 | sr/mp=0.145
+  reve_large_random        (n=154): alpha med=10.837 [IQR 8.41-15.00] in[2,4]=  0.0% (KS=0.123) | delta_er=+0.0002 | sr/mp=1.007
+  cbramod_pretrained       (n=120): alpha med=2.306 [IQR 1.76-2.92] in[2,4]= 55.0% (KS=0.102) | delta_er=-0.2232 | sr/mp=0.421
+  luna_huge_pretrained     (n=144): alpha med=3.100 [IQR 2.37-3.74] in[2,4]= 70.1% (KS=0.044) | delta_er=-0.0937 | sr/mp=0.162
+
+====================================================================================
+PILLAR 2 (v3_adversarial_verified): RESIDUAL STREAM, CROSS-TASK BIOMETRICS & DEBIASED CKA
+====================================================================================
+  Cross-Task 40-Way Subject ID (P3 -> N2pc): {'ub_base': 0.8967, 'ub_base_rand': 0.1811, 'reve_large': 0.8744, 'reve_large_rand': 0.1883, 'cbramod': 0.3296}
+
+  [ub_base        ] P3 0.7760->0.8074 (pk 0.8074@L12) | VEOG 0.734->0.788 (pk 0.808@L11) | Pz 0.155->0.135 (pk 0.156@L1) | RT pk 0.699@L10 | SubID 0.523->0.999 | PR 8.1->21.0
+    L00: P3=0.7760 VEOG=0.734 Pz=0.155 RT=0.675 SubID=0.523 PR=8.1
+    L01: P3=0.7717 VEOG=0.738 Pz=0.156 RT=0.671 SubID=0.852 PR=10.5
+    L02: P3=0.7719 VEOG=0.776 Pz=0.148 RT=0.659 SubID=0.985 PR=14.0
+    L03: P3=0.7789 VEOG=0.798 Pz=0.146 RT=0.663 SubID=0.996 PR=15.9
+    L04: P3=0.7859 VEOG=0.795 Pz=0.137 RT=0.676 SubID=0.998 PR=15.3
+    L05: P3=0.7956 VEOG=0.803 Pz=0.147 RT=0.687 SubID=0.999 PR=17.7
+    L06: P3=0.7988 VEOG=0.802 Pz=0.146 RT=0.691 SubID=0.999 PR=18.5
+    L07: P3=0.8059 VEOG=0.804 Pz=0.138 RT=0.683 SubID=0.999 PR=19.2
+    L08: P3=0.8068 VEOG=0.801 Pz=0.114 RT=0.690 SubID=1.000 PR=19.8
+    L09: P3=0.8069 VEOG=0.797 Pz=0.110 RT=0.688 SubID=1.000 PR=19.5
+    L10: P3=0.8067 VEOG=0.793 Pz=0.108 RT=0.699 SubID=1.000 PR=20.5
+    L11: P3=0.8048 VEOG=0.808 Pz=0.135 RT=0.686 SubID=1.000 PR=23.3
+    L12: P3=0.8074 VEOG=0.788 Pz=0.135 RT=0.694 SubID=0.999 PR=21.0
+
+  [ub_base_rand   ] P3 0.7510->0.7514 (pk 0.7523@L3) | VEOG 0.629->0.631 (pk 0.631@L8) | Pz 0.091->0.088 (pk 0.092@L6) | RT pk 0.690@L3 | SubID 0.326->0.528 | PR 4.3->4.5
+    L00: P3=0.7510 VEOG=0.629 Pz=0.091 RT=0.686 SubID=0.326 PR=4.3
+    L01: P3=0.7518 VEOG=0.630 Pz=0.091 RT=0.688 SubID=0.438 PR=4.2
+    L02: P3=0.7518 VEOG=0.631 Pz=0.090 RT=0.688 SubID=0.478 PR=4.3
+    L03: P3=0.7523 VEOG=0.631 Pz=0.091 RT=0.690 SubID=0.495 PR=4.3
+    L04: P3=0.7521 VEOG=0.631 Pz=0.091 RT=0.687 SubID=0.504 PR=4.2
+    L05: P3=0.7521 VEOG=0.631 Pz=0.091 RT=0.683 SubID=0.511 PR=4.2
+    L06: P3=0.7520 VEOG=0.631 Pz=0.092 RT=0.680 SubID=0.521 PR=4.3
+    L07: P3=0.7515 VEOG=0.631 Pz=0.089 RT=0.683 SubID=0.522 PR=4.4
+    L08: P3=0.7519 VEOG=0.631 Pz=0.089 RT=0.682 SubID=0.527 PR=4.5
+    L09: P3=0.7517 VEOG=0.631 Pz=0.089 RT=0.682 SubID=0.528 PR=4.5
+    L10: P3=0.7513 VEOG=0.630 Pz=0.090 RT=0.680 SubID=0.530 PR=4.6
+    L11: P3=0.7517 VEOG=0.631 Pz=0.087 RT=0.682 SubID=0.533 PR=4.5
+    L12: P3=0.7514 VEOG=0.631 Pz=0.088 RT=0.682 SubID=0.528 PR=4.5
+
+  [reve_large     ] P3 0.7454->0.7919 (pk 0.7943@L20) | VEOG 0.463->0.816 (pk 0.816@L18) | Pz 0.090->0.091 (pk 0.106@L18) | RT pk 0.687@L20 | SubID 0.177->0.999 | PR 29.6->37.7
+    L00: P3=0.7454 VEOG=0.463 Pz=0.090 RT=0.666 SubID=0.177 PR=29.6
+    L02: P3=0.7465 VEOG=0.656 Pz=0.089 RT=0.656 SubID=0.725 PR=34.1
+    L04: P3=0.7438 VEOG=0.696 Pz=0.092 RT=0.649 SubID=0.920 PR=38.8
+    L06: P3=0.7494 VEOG=0.722 Pz=0.094 RT=0.648 SubID=0.967 PR=40.3
+    L08: P3=0.7571 VEOG=0.753 Pz=0.095 RT=0.646 SubID=0.979 PR=41.1
+    L10: P3=0.7665 VEOG=0.788 Pz=0.096 RT=0.655 SubID=0.989 PR=41.8
+    L12: P3=0.7731 VEOG=0.794 Pz=0.095 RT=0.660 SubID=0.996 PR=41.6
+    L14: P3=0.7796 VEOG=0.808 Pz=0.086 RT=0.671 SubID=0.998 PR=41.9
+    L16: P3=0.7874 VEOG=0.806 Pz=0.091 RT=0.679 SubID=0.998 PR=42.5
+    L18: P3=0.7897 VEOG=0.816 Pz=0.106 RT=0.682 SubID=0.999 PR=35.9
+    L20: P3=0.7943 VEOG=0.816 Pz=0.103 RT=0.687 SubID=0.999 PR=34.2
+    L22: P3=0.7919 VEOG=0.816 Pz=0.091 RT=0.685 SubID=0.999 PR=37.7
+
+  [reve_large_rand] P3 0.7523->0.7551 (pk 0.7551@L22) | VEOG 0.475->0.620 (pk 0.621@L16) | Pz 0.097->0.105 (pk 0.108@L16) | RT pk 0.686@L6 | SubID 0.177->0.630 | PR 13.1->16.0
+    L00: P3=0.7523 VEOG=0.475 Pz=0.097 RT=0.684 SubID=0.177 PR=13.1
+    L02: P3=0.7549 VEOG=0.581 Pz=0.099 RT=0.684 SubID=0.605 PR=13.6
+    L04: P3=0.7516 VEOG=0.600 Pz=0.100 RT=0.681 SubID=0.636 PR=14.1
+    L06: P3=0.7526 VEOG=0.608 Pz=0.106 RT=0.686 SubID=0.644 PR=14.5
+    L08: P3=0.7536 VEOG=0.613 Pz=0.105 RT=0.683 SubID=0.644 PR=14.6
+    L10: P3=0.7517 VEOG=0.615 Pz=0.106 RT=0.675 SubID=0.649 PR=15.0
+    L12: P3=0.7519 VEOG=0.617 Pz=0.106 RT=0.673 SubID=0.643 PR=14.9
+    L14: P3=0.7514 VEOG=0.620 Pz=0.107 RT=0.674 SubID=0.642 PR=15.2
+    L16: P3=0.7519 VEOG=0.621 Pz=0.108 RT=0.675 SubID=0.637 PR=15.5
+    L18: P3=0.7528 VEOG=0.620 Pz=0.108 RT=0.675 SubID=0.633 PR=15.5
+    L20: P3=0.7539 VEOG=0.619 Pz=0.104 RT=0.674 SubID=0.632 PR=15.9
+    L22: P3=0.7551 VEOG=0.620 Pz=0.105 RT=0.675 SubID=0.630 PR=16.0
+
+  [cbramod        ] P3 0.7615->0.7205 (pk 0.7711@L2) | VEOG 0.873->0.856 (pk 0.882@L6) | Pz 0.173->0.110 (pk 0.173@L0) | RT pk 0.694@L4 | SubID 0.545->0.666 | PR 2.3->14.1
+    L00: P3=0.7615 VEOG=0.873 Pz=0.173 RT=0.642 SubID=0.545 PR=2.3
+    L01: P3=0.7668 VEOG=0.806 Pz=0.163 RT=0.659 SubID=0.768 PR=10.6
+    L02: P3=0.7711 VEOG=0.876 Pz=0.147 RT=0.682 SubID=0.835 PR=9.1
+    L03: P3=0.7680 VEOG=0.880 Pz=0.138 RT=0.694 SubID=0.846 PR=11.9
+    L04: P3=0.7684 VEOG=0.881 Pz=0.147 RT=0.694 SubID=0.841 PR=12.9
+    L05: P3=0.7677 VEOG=0.875 Pz=0.132 RT=0.692 SubID=0.839 PR=11.9
+    L06: P3=0.7667 VEOG=0.882 Pz=0.125 RT=0.693 SubID=0.841 PR=12.0
+    L07: P3=0.7621 VEOG=0.864 Pz=0.141 RT=0.688 SubID=0.822 PR=11.6
+    L08: P3=0.7635 VEOG=0.872 Pz=0.141 RT=0.681 SubID=0.817 PR=12.3
+    L09: P3=0.7594 VEOG=0.870 Pz=0.144 RT=0.676 SubID=0.790 PR=13.7
+    L10: P3=0.7371 VEOG=0.867 Pz=0.128 RT=0.613 SubID=0.759 PR=24.6
+    L11: P3=0.7271 VEOG=0.863 Pz=0.125 RT=0.616 SubID=0.727 PR=23.1
+    L12: P3=0.7205 VEOG=0.856 Pz=0.110 RT=0.614 SubID=0.666 PR=14.1
+
+[Debiased HSIC_1 Linear CKA Matrix]
+                    Canonical ub_base_L ub_base_L ub_base_r ub_base_r reve_larg reve_larg reve_larg reve_larg cbramod_L cbramod_L
+  Canonical_MVPA         1.000     0.104     0.086     0.215     0.222     0.091     0.091     0.121     0.109     0.033     0.065
+  ub_base_L00            0.104     1.000     0.847     0.471     0.362     0.701     0.699     0.658     0.602     0.183     0.222
+  ub_base_Lfin           0.086     0.847     1.000     0.414     0.306     0.634     0.736     0.599     0.534     0.257     0.348
+  ub_base_rand_L00       0.215     0.471     0.414     1.000     0.957     0.434     0.430     0.498     0.469     0.120     0.209
+  ub_base_rand_Lfin      0.222     0.362     0.306     0.957     1.000     0.316     0.328     0.363     0.360     0.088     0.156
+  reve_large_L00         0.091     0.701     0.634     0.434     0.316     1.000     0.777     0.859     0.804     0.174     0.174
+  reve_large_Lfin        0.091     0.699     0.736     0.430     0.328     0.777     1.000     0.767     0.754     0.222     0.372
+  reve_large_rand_L00     0.121     0.658     0.599     0.498     0.363     0.859     0.767     1.000     0.931     0.186     0.241
+  reve_large_rand_Lfin     0.109     0.602     0.534     0.469     0.360     0.804     0.754     0.931     1.000     0.168     0.196
+  cbramod_L00            0.033     0.183     0.257     0.120     0.088     0.174     0.222     0.186     0.168     1.000     0.210
+  cbramod_Lfin           0.065     0.222     0.348     0.209     0.156     0.174     0.372     0.241     0.196     0.210     1.000
+
+====================================================================================
+PILLAR 3 (v3_adversarial_verified): CONTROLLED CAUSAL PATCHING, 144 HEADS & REGISTER ABLATION
+====================================================================================
+
+[P300 Target] clean=-1.508, corrupt=-5.456, gap=+3.949
+  L   | Attn dn_net (raw/ctrl) | Attn ns_net (raw/ctrl) | MLP dn_net (raw/ctrl) | MLP ns_net (raw/ctrl)
+  L00 | -0.005 (-0.01/-0.00) | +0.000 (-0.00/-0.01) | +0.137 (+0.26/+0.12) | +0.135 (-0.07/-0.21)
+  L01 | -0.026 (-0.01/+0.02) | -0.027 (-0.04/-0.01) | +0.145 (+0.33/+0.19) | +0.154 (-0.13/-0.28)
+  L02 | -0.008 (+0.04/+0.05) | +0.030 (-0.01/-0.04) | +0.118 (+0.20/+0.08) | +0.127 (-0.01/-0.14)
+  L03 | +0.015 (+0.14/+0.12) | -0.019 (-0.02/+0.00) | +0.056 (+0.19/+0.13) | +0.067 (-0.09/-0.16)
+  L04 | +0.018 (+0.14/+0.12) | +0.014 (+0.02/+0.01) | +0.137 (+0.13/-0.01) | +0.172 (+0.12/-0.05)
+  L05 | +0.021 (+0.08/+0.06) | -0.002 (-0.06/-0.06) | +0.109 (+0.19/+0.08) | +0.138 (+0.03/-0.11)
+  L06 | -0.023 (+0.28/+0.30) | -0.047 (-0.23/-0.19) | +0.143 (+0.17/+0.02) | +0.144 (+0.12/-0.03)
+  L07 | +0.009 (-0.01/-0.02) | +0.008 (+0.02/+0.01) | +0.073 (+0.08/+0.00) | +0.073 (+0.09/+0.02)
+  L08 | +0.008 (-0.03/-0.04) | +0.005 (+0.03/+0.03) | +0.095 (+0.06/-0.03) | +0.086 (+0.11/+0.02)
+  L09 | +0.037 (+0.03/-0.01) | +0.021 (+0.03/+0.01) | +0.044 (+0.05/+0.01) | +0.053 (+0.03/-0.02)
+  L10 | -0.000 (-0.04/-0.04) | -0.009 (+0.04/+0.04) | +0.100 (+0.10/+0.00) | +0.106 (+0.08/-0.02)
+  L11 | +0.014 (+0.00/-0.01) | +0.005 (+0.05/+0.05) | +0.069 (+0.07/-0.00) | +0.068 (+0.07/-0.00)
+
+[VEOG Blink] clean=+0.535, corrupt=-0.729, gap=+1.265
+  L   | Attn dn_net (raw/ctrl) | Attn ns_net (raw/ctrl) | MLP dn_net (raw/ctrl) | MLP ns_net (raw/ctrl)
+  L00 | -0.008 (-0.01/-0.00) | -0.004 (-0.01/-0.00) | +0.077 (+0.01/-0.07) | +0.163 (+0.23/+0.07)
+  L01 | +0.002 (+0.00/+0.00) | -0.012 (-0.02/-0.01) | +0.047 (-0.01/-0.05) | +0.102 (+0.14/+0.04)
+  L02 | +0.036 (+0.16/+0.12) | -0.067 (-0.30/-0.23) | +0.053 (-0.01/-0.07) | +0.125 (+0.18/+0.06)
+  L03 | +0.004 (+0.21/+0.21) | -0.073 (-0.33/-0.25) | +0.059 (+0.03/-0.03) | +0.133 (+0.16/+0.03)
+  L04 | +0.038 (+0.12/+0.09) | +0.039 (-0.07/-0.11) | +0.031 (+0.03/-0.00) | +0.104 (+0.10/-0.00)
+  L05 | +0.035 (+0.04/+0.00) | +0.025 (+0.02/-0.00) | +0.077 (+0.09/+0.01) | +0.110 (+0.08/-0.03)
+  L06 | +0.027 (+0.05/+0.03) | +0.032 (+0.10/+0.07) | +0.071 (+0.06/-0.01) | +0.091 (+0.10/+0.01)
+  L07 | +0.072 (+0.06/-0.01) | +0.069 (+0.07/+0.00) | +0.036 (+0.01/-0.02) | +0.079 (+0.10/+0.03)
+  L08 | +0.054 (+0.07/+0.01) | -0.029 (-0.04/-0.01) | +0.074 (+0.06/-0.01) | +0.089 (+0.10/+0.01)
+  L09 | +0.040 (+0.04/+0.00) | +0.032 (+0.02/-0.01) | +0.006 (-0.00/-0.01) | +0.009 (+0.01/-0.00)
+  L10 | +0.197 (+0.22/+0.02) | +0.186 (+0.17/-0.02) | +0.054 (+0.03/-0.02) | +0.045 (+0.05/+0.00)
+  L11 | -0.016 (+0.02/+0.04) | -0.047 (-0.05/-0.01) | +0.057 (+0.05/-0.00) | +0.057 (+0.06/+0.00)
+
+[144-Head Controlled Net Atlas (N=256 balanced trials)]
+  r(P300_net, VEOG_net)=+0.2002 | P3 range=[-0.0493, +0.0328] | VEOG range=[-0.0315, +0.0780]
+  Register sink: mean=0.1882, max=0.9605 (>0.50: 19/144, >0.25: 37/144) | Per-trial entropy mean=0.8044
+  Top 6 P300 Net Heads: [(4, 6, 0.0328), (11, 2, 0.0221), (9, 6, 0.0176), (10, 10, 0.0156), (2, 0, 0.0155), (2, 3, 0.0095)]
+  Bot 3 P300 Net Heads: [(6, 1, -0.0493), (4, 7, -0.0293), (3, 10, -0.0186)]
+  Top 6 VEOG Net Heads: [(10, 10, 0.078), (6, 2, 0.0384), (7, 3, 0.036), (10, 2, 0.0334), (6, 4, 0.0256), (10, 8, 0.0249)]
+  Bot 3 VEOG Net Heads: [(11, 11, -0.0315), (3, 10, -0.0273), (2, 11, -0.0269)]
+  Top P3 head inflow top 6: [('Cz', 0.04787409445270896), ('C4', 0.046207682229578495), ('FCz', 0.04324867343530059), ('CPz', 0.042620896361768246), ('C6', 0.04159387620165944), ('P10', 0.03899094555526972)]
+  Top VEOG head inflow top 6: [('P9', 0.05469175288453698), ('PO3', 0.05049068899825215), ('C6', 0.045968550723046064), ('PO4', 0.04252081667073071), ('F8', 0.04039308289065957), ('Fp1', 0.040235794615000486)]
+
+[Register Probes]: {'L00': {'p3_cross_auroc': 0.5, 'veog_r2': 0.0, 'subject_id_40way_acc': 0.025}, 'L03': {'p3_cross_auroc': 0.726, 'veog_r2': 0.6635, 'subject_id_40way_acc': 0.9991}, 'L06': {'p3_cross_auroc': 0.7206, 'veog_r2': 0.7393, 'subject_id_40way_acc': 0.9994}, 'L09': {'p3_cross_auroc': 0.7412, 'veog_r2': 0.7907, 'subject_id_40way_acc': 0.9991}, 'L12': {'p3_cross_auroc': 0.7328, 'veog_r2': 0.7857, 'subject_id_40way_acc': 0.9994}}
+[Register Causal Ablation]: {'base_intact': {'p3_auroc_pooled': 0.73656005859375, 'p3_auroc_mean': 0.7583593750000001, 'veog_r2': 0.7877330436578311}, 'zero_registers_at_L00': {'p3_auroc_pooled': 0.71442626953125, 'p3_auroc_mean': 0.7408984375000001, 'veog_r2': 0.7063966979625949}, 'zero_registers_all_layers': {'p3_auroc_pooled': 0.72310546875, 'p3_auroc_mean': 0.739296875, 'veog_r2': 0.7190181724747942}, 'mean_registers_all_layers': {'p3_auroc_pooled': 0.7354345703124999, 'p3_auroc_mean': 0.75607421875, 'veog_r2': 0.7832635902619001}, 'controlled_register_swap': {'L03': {'p3': {'raw_drop': -0.002803833567337274, 'same_class_ctrl_drop': -0.005257150200069339, 'net_causal_drop': 0.002453316632732065}, 'veog': {'raw_drop': 0.006190416438211336, 'same_class_ctrl_drop': -0.0031918804499850265, 'net_causal_drop': 0.009382296888196362}}, 'L06': {'p3': {'raw_drop': 0.004862856387326529, 'same_class_ctrl_drop': 0.0017557547228222157, 'net_causal_drop': 0.003107101664504313}, 'veog': {'raw_drop': 0.013147847607334326, 'same_class_ctrl_drop': -0.0016965952952230695, 'net_causal_drop': 0.014844442902557396}}, 'L09': {'p3': {'raw_drop': 0.004449602657707571, 'same_class_ctrl_drop': -0.003705607066021424, 'net_causal_drop': 0.008155209723728995}, 'veog': {'raw_drop': 0.012543775783370474, 'same_class_ctrl_drop': -0.0009479157655849742, 'net_causal_drop': 0.013491691548955449}}}}
+
+====================================================================================
+PILLAR 4 (v3_adversarial_verified): MATRYOSHKA SAE (AuxK+JumpReLU) & 3-PROBE OCULAR ERASURE
+====================================================================================
+  Final SAE train: {'epoch': 14, 'loss': 0.16340574812381825, 'n_alive_train': 4002, 'r2_m256': 0.7323408126831055, 'r2_m1024': 0.8014274835586548, 'r2_m4096': 0.8367701768875122} | JumpReLU: {'theta': 1.3747042417526245, 'heldout_l0': 32.64175033569336, 'heldout_r2': 0.8385068774223328}
+  [Raw WS        ] active=768 sel=449 | pur_all=0.4054 | pur_top100=0.4952 | pur_sel=0.4407 | ent_top100=0.7738 | counts={'target_p3_d': 12, 'pz_erp_r': 0, 'veog_r': 318, 'heog_r': 1, 'alpha_r': 116, 'rt_r': 2}
+  [SAE WS        ] active=3549 sel=382 | pur_all=0.3991 | pur_top100=0.5855 | pur_sel=0.5248 | ent_top100=0.6799 | counts={'target_p3_d': 8, 'pz_erp_r': 40, 'veog_r': 190, 'heog_r': 51, 'alpha_r': 93, 'rt_r': 0}
+  [SAE MaxPool WS] active=3549 sel=387 | pur_all=0.3965 | pur_top100=0.6015 | pur_sel=0.5237 | ent_top100=0.6696 | counts={'target_p3_d': 9, 'pz_erp_r': 37, 'veog_r': 193, 'heog_r': 53, 'alpha_r': 94, 'rt_r': 1}
+
+[Zero-Leakage Prototypes (Selected N=32 -> Evaluated Unseen N=8)]
+  pure_p300         : # 340 (tier 256-1024) top5=['Pz', 'CPz', 'Cz', 'P3', 'P4'] | tr32=+0.603 -> te8_ws={'target_p3_d': 0.519, 'pz_erp_r': 0.115, 'veog_r': -0.007, 'heog_r': 0.005, 'alpha_r': -0.012, 'rt_r': 0.053, 'subject_id_eta': 0.352}
+  pure_veog_blink   : # 252 (tier 0-256) top5=['F3', 'F4', 'Fz', 'FC3', 'FCz'] | tr32=+0.852 -> te8_ws={'target_p3_d': -0.061, 'pz_erp_r': 0.111, 'veog_r': 0.826, 'heog_r': 0.183, 'alpha_r': -0.022, 'rt_r': -0.115, 'subject_id_eta': 0.698}
+  pure_heog_saccade : # 814 (tier 256-1024) top5=['F7', 'F3', 'Fp1', 'FC3', 'Fp2'] | tr32=+0.638 -> te8_ws={'target_p3_d': -0.11, 'pz_erp_r': 0.055, 'veog_r': 0.204, 'heog_r': 0.063, 'alpha_r': -0.007, 'rt_r': -0.03, 'subject_id_eta': 0.235}
+  pure_tonic_alpha  : #   2 (tier 0-256) top5=['C3', 'C4', 'Cz', 'CPz', 'Pz'] | tr32=+0.254 -> te8_ws={'target_p3_d': -0.252, 'pz_erp_r': -0.021, 'veog_r': 0.005, 'heog_r': 0.013, 'alpha_r': 0.351, 'rt_r': -0.109, 'subject_id_eta': 0.543}
+  pure_subject_id   : #  50 (tier 0-256) top5=['O1', 'Pz', 'Oz', 'P3', 'CPz'] | tr32=+0.992 -> te8_ws={'target_p3_d': -0.112, 'pz_erp_r': -0.001, 'veog_r': -0.058, 'heog_r': -0.026, 'alpha_r': -0.027, 'rt_r': -0.003, 'subject_id_eta': 0.629}
+
+[3-Probe Ocular Erasure Audit (P3 VEOG & N2pc HEOG)]
+  Base               | P3=0.7593±0.120 | VEOG ret=+0.788 froz=+0.788 advLOSO=+0.841 | N2pc=0.6562 HEOG froz=-0.472 advLOSO=+0.026
+  Oblique LEACE r=2  | P3=0.7591±0.118 (d=-0.0002, p=0.87) | VEOG ret=-0.017 froz=-0.020 advLOSO=+0.437 | N2pc=0.6562 HEOG froz=-0.656 advLOSO=+0.017
+  INLP r=2           | P3=0.7582±0.118 (d=-0.0012, p=0.37) | VEOG ret=+0.753 froz=-1.202 advLOSO=+0.842 | N2pc=0.6564 HEOG froz=-0.572 advLOSO=+0.028
+  INLP r=8           | P3=0.7590±0.120 (d=-0.0003, p=0.67) | VEOG ret=+0.692 froz=+0.019 advLOSO=+0.805 | N2pc=0.6564 HEOG froz=-0.652 advLOSO=+0.030
+  INLP r=16          | P3=0.7584±0.119 (d=-0.0010, p=0.65) | VEOG ret=+0.657 froz=-0.015 advLOSO=+0.698 | N2pc=0.6566 HEOG froz=-0.649 advLOSO=+0.029
+  INLP r=32          | P3=0.7542±0.116 (d=-0.0051, p=0.29) | VEOG ret=+0.347 froz=-0.017 advLOSO=+0.443 | N2pc=0.6560 HEOG froz=-0.529 advLOSO=-0.014
+  SAE Ocular K=8     | P3=0.7570±0.121 (d=-0.0023, p=0.06) | VEOG ret=+0.781 froz=+0.718 advLOSO=+0.822 | N2pc=0.6556 HEOG froz=-0.334 advLOSO=+0.033
+  SAE Random K=8     | P3=0.7581±0.119 (d=-0.0012, p=0.12) | VEOG ret=+0.787 froz=+0.788 advLOSO=+0.841 | N2pc=0.6558 HEOG froz=-0.472 advLOSO=+0.026
+  SAE Ocular K=32    | P3=0.7578±0.120 (d=-0.0015, p=0.23) | VEOG ret=+0.780 froz=+0.650 advLOSO=+0.825 | N2pc=0.6543 HEOG froz=-0.254 advLOSO=+0.040
+  SAE Random K=32    | P3=0.7587±0.121 (d=-0.0007, p=0.62) | VEOG ret=+0.787 froz=+0.793 advLOSO=+0.842 | N2pc=0.6558 HEOG froz=-0.454 advLOSO=+0.026
+  SAE Ocular K=64    | P3=0.7558±0.122 (d=-0.0036, p=0.17) | VEOG ret=+0.763 froz=+0.073 advLOSO=+0.766 | N2pc=0.6543 HEOG froz=-0.215 advLOSO=+0.047
+  SAE Random K=64    | P3=0.7585±0.120 (d=-0.0009, p=0.57) | VEOG ret=+0.789 froz=+0.790 advLOSO=+0.842 | N2pc=0.6583 HEOG froz=-1.353 advLOSO=+0.027
+  SAE Ocular K=128   | P3=0.7603±0.118 (d=+0.0009, p=0.75) | VEOG ret=+0.758 froz=-0.245 advLOSO=+0.766 | N2pc=0.6538 HEOG froz=-0.351 advLOSO=+0.023
+  SAE Random K=128   | P3=0.7611±0.120 (d=+0.0018, p=0.40) | VEOG ret=+0.787 froz=+0.790 advLOSO=+0.843 | N2pc=0.6516 HEOG froz=-0.437 advLOSO=+0.021
+
+====================================================================================
+PILLAR 5 (v3_adversarial_verified): 4-STAGE SPARSE MLP TRANSCODERS & EXACT VJP GRAPH
+====================================================================================
+  Base AUROC pooled=0.7366 (sub=0.7584) gap=4.374 | Rep AUROC pooled=0.7276 (sub=0.7523) gap=4.130
+  Transcoder Metrics: {'L02': {'heldout_mlp_r2': 0.8868508338928223, 'jumprelu_theta': 0.494735449552536, 'heldout_mean_l0': 16.1373233795166, 'n_alive_heldout': 156}, 'L05': {'heldout_mlp_r2': 0.8105044364929199, 'jumprelu_theta': 0.4279092252254486, 'heldout_mean_l0': 15.684489250183105, 'n_alive_heldout': 211}, 'L08': {'heldout_mlp_r2': 0.7643879652023315, 'jumprelu_theta': 0.46388745307922363, 'heldout_mean_l0': 16.404916763305664, 'n_alive_heldout': 221}, 'L11': {'heldout_mlp_r2': 0.7594821453094482, 'jumprelu_theta': 0.5745578408241272, 'heldout_mean_l0': 16.532854080200195, 'n_alive_heldout': 228}}
+
+[Supernodes (Live N=32 Balanced)]
+  L02_P300_Evoked       : n=  9 | abs=0.00328 | signed=+0.00221
+  L02_Ocular_Blink      : n= 59 | abs=0.00799 | signed=-0.00035
+  L02_Tonic_Alpha       : n= 46 | abs=0.00462 | signed=-0.00082
+  L02_Motor_RT          : n=  8 | abs=0.00075 | signed=+0.00026
+  L02_Residual_Other    : n=390 | abs=0.00237 | signed=-0.00011
+  L05_P300_Evoked       : n= 23 | abs=0.00273 | signed=+0.00027
+  L05_Ocular_Blink      : n= 86 | abs=0.00967 | signed=-0.00234
+  L05_Tonic_Alpha       : n= 52 | abs=0.00490 | signed=+0.00082
+  L05_Motor_RT          : n= 12 | abs=0.00099 | signed=+0.00007
+  L05_Residual_Other    : n=339 | abs=0.00222 | signed=-0.00071
+  L08_P300_Evoked       : n=  8 | abs=0.00202 | signed=+0.00115
+  L08_Ocular_Blink      : n= 96 | abs=0.00836 | signed=-0.00086
+  L08_Tonic_Alpha       : n= 63 | abs=0.00452 | signed=+0.00093
+  L08_Motor_RT          : n= 10 | abs=0.00010 | signed=+0.00007
+  L08_Residual_Other    : n=335 | abs=0.00087 | signed=+0.00009
+  L11_P300_Evoked       : n= 11 | abs=0.00104 | signed=+0.00085
+  L11_Ocular_Blink      : n=104 | abs=0.00498 | signed=+0.00114
+  L11_Tonic_Alpha       : n= 44 | abs=0.00178 | signed=+0.00027
+  L11_Motor_RT          : n= 17 | abs=0.00110 | signed=+0.00097
+  L11_Residual_Other    : n=336 | abs=0.00054 | signed=+0.00011
+
+[Top 10 Input Electrodes]: [('C3', 0.00446), ('Fz', 0.00396), ('PO3', 0.00378), ('Cz', 0.00373), ('CPz', 0.00372), ('Pz', 0.0037), ('FCz', 0.00369), ('O1', 0.00364), ('C4', 0.00346), ('P3', 0.00345)]
+
+[Zero-Shot Faithfulness Pruning Curve (Unseen N=8, Ranked Strictly on N=32)]
+  keep=  0.0% (   0/2048): AUROC=0.7094 (sub=0.7370) | TotalGap= 84.7% | IncrMLP=   0.0%
+  keep=  1.0% (  20/2048): AUROC=0.7139 (sub=0.7408) | TotalGap= 89.8% | IncrMLP=  33.3%
+  keep=  2.0% (  41/2048): AUROC=0.7164 (sub=0.7423) | TotalGap= 90.0% | IncrMLP=  34.8%
+  keep=  5.0% ( 102/2048): AUROC=0.7170 (sub=0.7426) | TotalGap= 89.9% | IncrMLP=  34.3%
+  keep= 10.0% ( 205/2048): AUROC=0.7212 (sub=0.7435) | TotalGap= 91.4% | IncrMLP=  44.0%
+  keep= 25.0% ( 512/2048): AUROC=0.7282 (sub=0.7500) | TotalGap= 97.3% | IncrMLP=  82.1%
+  keep= 50.0% (1024/2048): AUROC=0.7289 (sub=0.7503) | TotalGap= 98.0% | IncrMLP=  87.2%
+  keep=100.0% (2048/2048): AUROC=0.7276 (sub=0.7523) | TotalGap=100.0% | IncrMLP= 100.0%
+[5-Seed Random Prune Control]
+  keep=  1.0%: AUROC=0.7099±0.0012 | IncrMLP=  -1.1%± 3.5%
+  keep=  2.0%: AUROC=0.7085±0.0017 | IncrMLP=  -4.2%± 2.9%
+  keep=  5.0%: AUROC=0.7095±0.0017 | IncrMLP=  -2.0%± 9.0%
+  keep= 10.0%: AUROC=0.7122±0.0029 | IncrMLP=   6.6%±11.4%
+  keep= 25.0%: AUROC=0.7176±0.0042 | IncrMLP=  33.5%±12.0%
+
+====================================================================================
+PILLAR 6 (v3_adversarial_verified): CROSS-MODEL GENERALIZATION (REVE-LARGE & CBRAMOD)
+====================================================================================
+
+--- REVE_LARGE (22L x 19H) ---
+  Base               | P3=0.7390±0.112 | VEOG ret=+0.751 froz=+0.751 advLOSO=+0.821 | N2pc=0.6523 HEOG advLOSO=+0.068
+  Oblique LEACE r=2  | P3=0.7363±0.113 | VEOG ret=-0.016 froz=-0.035 advLOSO=+0.303 | N2pc=0.6522 HEOG advLOSO=+0.090
+  INLP r=2           | P3=0.7385±0.113 | VEOG ret=+0.761 froz=+0.589 advLOSO=+0.820 | N2pc=0.6521 HEOG advLOSO=+0.070
+  INLP r=8           | P3=0.7383±0.112 | VEOG ret=+0.775 froz=+0.016 advLOSO=+0.809 | N2pc=0.6518 HEOG advLOSO=+0.075
+  INLP r=16          | P3=0.7390±0.112 | VEOG ret=+0.738 froz=-0.005 advLOSO=+0.773 | N2pc=0.6516 HEOG advLOSO=+0.079
+  INLP r=32          | P3=0.7371±0.114 | VEOG ret=+0.660 froz=-0.006 advLOSO=+0.657 | N2pc=0.6519 HEOG advLOSO=+0.092
+  Attention Sinks (No Registers, 418H, unif=0.033): mean_max=0.068, max=0.497, >0.25=2, >0.50=0, ent=0.780
+  Top 5 Sink Heads: [(9, 17, 'P10', 0.497), (4, 12, 'Fp1', 0.44), (13, 2, 'F3', 0.235), (5, 9, 'Cz', 0.229), (12, 17, 'Fz', 0.218)]
+  [P300 Net Patching] gap=+3.758
+    L00: attn: dn=+0.011, ns=+0.000 | mlp: dn=+0.867, ns=+0.869
+    L02: attn: dn=-0.038, ns=-0.087 | mlp: dn=+0.039, ns=+0.044
+    L04: attn: dn=-0.007, ns=-0.021 | mlp: dn=+0.005, ns=+0.022
+    L06: attn: dn=+0.018, ns=-0.001 | mlp: dn=+0.033, ns=+0.044
+    L08: attn: dn=+0.002, ns=+0.003 | mlp: dn=+0.038, ns=+0.045
+    L10: attn: dn=+0.047, ns=+0.048 | mlp: dn=+0.029, ns=+0.041
+    L12: attn: dn=+0.048, ns=+0.046 | mlp: dn=+0.052, ns=+0.045
+    L14: attn: dn=+0.024, ns=-0.025 | mlp: dn=+0.101, ns=+0.081
+    L16: attn: dn=+0.010, ns=-0.001 | mlp: dn=+0.044, ns=+0.043
+    L18: attn: dn=-0.016, ns=-0.024 | mlp: dn=+0.043, ns=+0.042
+    L20: attn: dn=-0.006, ns=-0.021 | mlp: dn=-0.002, ns=+0.003
+    L21: attn: dn=+0.090, ns=+0.090 | mlp: dn=+0.008, ns=+0.008
+  [VEOG Net Patching] gap=+1.378
+    L00: attn: dn=-0.005, ns=-0.010 | mlp: dn=+0.867, ns=+0.787
+    L02: attn: dn=+0.132, ns=+0.019 | mlp: dn=+0.059, ns=+0.027
+    L04: attn: dn=+0.039, ns=+0.003 | mlp: dn=+0.029, ns=+0.025
+    L06: attn: dn=+0.035, ns=+0.030 | mlp: dn=+0.057, ns=+0.058
+    L08: attn: dn=+0.028, ns=+0.005 | mlp: dn=+0.057, ns=+0.107
+    L10: attn: dn=+0.077, ns=+0.077 | mlp: dn=+0.035, ns=+0.064
+    L12: attn: dn=+0.050, ns=+0.041 | mlp: dn=+0.044, ns=+0.077
+    L14: attn: dn=+0.017, ns=+0.001 | mlp: dn=+0.062, ns=+0.073
+    L16: attn: dn=+0.042, ns=+0.027 | mlp: dn=+0.022, ns=+0.016
+    L18: attn: dn=+0.062, ns=+0.041 | mlp: dn=+0.008, ns=+0.022
+    L20: attn: dn=+0.012, ns=+0.008 | mlp: dn=-0.005, ns=-0.007
+    L21: attn: dn=+0.100, ns=+0.095 | mlp: dn=-0.010, ns=-0.010
+
+--- CBRAMOD (12L x 4H) ---
+  Base               | P3=0.6461±0.099 | VEOG ret=+0.836 froz=+0.836 advLOSO=+0.856 | N2pc=0.6169 HEOG advLOSO=+0.035
+  Oblique LEACE r=2  | P3=0.6492±0.097 | VEOG ret=-0.016 froz=-0.064 advLOSO=-0.008 | N2pc=0.6165 HEOG advLOSO=-0.014
+  INLP r=2           | P3=0.6496±0.098 | VEOG ret=+0.087 froz=-1.276 advLOSO=+0.308 | N2pc=0.6163 HEOG advLOSO=+0.005
+  INLP r=8           | P3=0.6408±0.095 | VEOG ret=-0.016 froz=-0.170 advLOSO=-0.052 | N2pc=0.6157 HEOG advLOSO=-0.014
+  INLP r=16          | P3=0.6367±0.094 | VEOG ret=-0.016 froz=-0.099 advLOSO=-0.071 | N2pc=0.6140 HEOG advLOSO=-0.011
+  INLP r=32          | P3=0.6351±0.095 | VEOG ret=-0.016 froz=-0.025 advLOSO=-0.065 | N2pc=0.6136 HEOG advLOSO=-0.010
+  Attention Sinks (No Registers, 48H, unif=0.033): mean_max=0.047, max=0.113, >0.25=0, >0.50=0, ent=0.933
+  Top 5 Sink Heads: [(0, 2, 'Fp2', 0.113), (11, 2, 'FC3', 0.068), (2, 1, 'Fp2', 0.066), (11, 1, 'FC3', 0.066), (1, 1, 'Fp2', 0.06)]
+  [P300 Net Patching] gap=+1.483
+    L00: attn: dn=+0.013, ns=+0.099 | spatial_attn: dn=-0.040, ns=+0.020 | mlp: dn=+0.902, ns=+0.920
+    L01: attn: dn=-0.134, ns=+0.151 | spatial_attn: dn=+0.035, ns=+0.100 | mlp: dn=-0.075, ns=+0.273
+    L02: attn: dn=-0.063, ns=-0.034 | spatial_attn: dn=-0.063, ns=+0.087 | mlp: dn=+0.082, ns=+0.256
+    L03: attn: dn=+0.108, ns=-0.127 | spatial_attn: dn=+0.148, ns=-0.095 | mlp: dn=+0.096, ns=+0.215
+    L04: attn: dn=-0.045, ns=+0.005 | spatial_attn: dn=+0.026, ns=+0.048 | mlp: dn=+0.160, ns=+0.149
+    L05: attn: dn=+0.135, ns=+0.172 | spatial_attn: dn=+0.035, ns=-0.074 | mlp: dn=+0.091, ns=+0.349
+    L06: attn: dn=-0.242, ns=-0.320 | spatial_attn: dn=-0.222, ns=-0.244 | mlp: dn=+0.018, ns=+0.106
+    L07: attn: dn=+0.002, ns=-0.023 | spatial_attn: dn=+0.014, ns=-0.026 | mlp: dn=+0.407, ns=+0.432
+    L08: attn: dn=-0.179, ns=-0.217 | spatial_attn: dn=-0.032, ns=-0.041 | mlp: dn=-0.048, ns=+0.121
+    L09: attn: dn=-0.068, ns=-0.147 | spatial_attn: dn=-0.163, ns=-0.213 | mlp: dn=-0.125, ns=+0.028
+    L10: attn: dn=+0.123, ns=+0.093 | spatial_attn: dn=+0.136, ns=+0.113 | mlp: dn=-0.158, ns=-0.148
+    L11: attn: dn=+0.160, ns=+0.171 | spatial_attn: dn=+0.044, ns=+0.046 | mlp: dn=+0.184, ns=+0.184
+  [VEOG Net Patching] gap=+1.400
+    L00: attn: dn=+0.150, ns=+0.020 | spatial_attn: dn=+0.005, ns=-0.051 | mlp: dn=+0.648, ns=+0.645
+    L01: attn: dn=+0.206, ns=+0.087 | spatial_attn: dn=+0.093, ns=+0.023 | mlp: dn=+0.243, ns=+0.143
+    L02: attn: dn=+0.010, ns=+0.001 | spatial_attn: dn=+0.018, ns=+0.025 | mlp: dn=+0.069, ns=+0.090
+    L03: attn: dn=+0.060, ns=+0.092 | spatial_attn: dn=+0.016, ns=+0.030 | mlp: dn=+0.054, ns=+0.089
+    L04: attn: dn=+0.135, ns=+0.153 | spatial_attn: dn=+0.090, ns=+0.075 | mlp: dn=+0.119, ns=+0.120
+    L05: attn: dn=+0.187, ns=+0.191 | spatial_attn: dn=+0.096, ns=+0.079 | mlp: dn=+0.130, ns=+0.164
+    L06: attn: dn=+0.009, ns=+0.034 | spatial_attn: dn=-0.089, ns=-0.051 | mlp: dn=+0.166, ns=+0.184
+    L07: attn: dn=+0.205, ns=+0.224 | spatial_attn: dn=+0.031, ns=+0.007 | mlp: dn=+0.385, ns=+0.357
+    L08: attn: dn=+0.225, ns=+0.239 | spatial_attn: dn=-0.037, ns=-0.019 | mlp: dn=+0.077, ns=+0.075
+    L09: attn: dn=+0.158, ns=+0.183 | spatial_attn: dn=-0.002, ns=+0.008 | mlp: dn=+0.176, ns=+0.192
+    L10: attn: dn=+0.088, ns=+0.055 | spatial_attn: dn=+0.062, ns=+0.054 | mlp: dn=+0.095, ns=+0.088
+    L11: attn: dn=-0.126, ns=-0.134 | spatial_attn: dn=+0.025, ns=+0.021 | mlp: dn=-0.013, ns=-0.013
+
+====================================================================================
+PILLAR 7 (v3_adversarial_verified): 5-MODALITY INTER-MODAL UNIVERSAL-BRAIN ANATOMY
+====================================================================================
+
+[Projection Ranks & Modality Embed Norms]: {'eeg': {'in_dim': 256, 'eff_rank': 209.304, 'norm_eff_rank': 0.818, 'embed_l2_norm': 0.525, 'proj_fro_norm': 22.941}, 'meg': {'in_dim': 256, 'eff_rank': 209.59, 'norm_eff_rank': 0.819, 'embed_l2_norm': 0.553, 'proj_fro_norm': 22.444}, 'ieeg': {'in_dim': 512, 'eff_rank': 374.891, 'norm_eff_rank': 0.732, 'embed_l2_norm': 0.484, 'proj_fro_norm': 23.312}, 'fmri': {'in_dim': 64, 'eff_rank': 63.393, 'norm_eff_rank': 0.991, 'embed_l2_norm': 0.808, 'proj_fro_norm': 22.167}, 'fnirs': {'in_dim': 20, 'eff_rank': 19.302, 'norm_eff_rank': 0.965, 'embed_l2_norm': 0.961, 'proj_fro_norm': 20.158}}
+
+[5x5 Modality Embed Cosine]
+  eeg   : +1.000 +0.171 +0.096 -0.003 -0.088
+  meg   : +0.171 +1.000 +0.117 +0.020 -0.109
+  ieeg  : +0.096 +0.117 +1.000 +0.004 -0.072
+  fmri  : -0.003 +0.020 +0.004 +1.000 +0.221
+  fnirs : -0.088 -0.109 -0.072 +0.221 +1.000
+
+[5x5 Top-20 Subspace Enrichment vs Random Null]
+  eeg   :  38.40x  14.54x  11.86x   1.49x   1.04x
+  meg   :  14.54x  38.40x   7.90x   1.29x   1.02x
+  ieeg  :  11.86x   7.90x  38.40x   1.00x   1.87x
+  fmri  :   1.49x   1.29x   1.00x  38.40x   3.24x
+  fnirs :   1.04x   1.02x   1.87x   3.24x  38.40x
+
+[Ephys conv0 Parseval FFT (EEG vs MEG vs iEEG)]
+  eeg  : DC=0.0013 Delta=0.0032 Theta=0.0063 Alpha=0.0117 Gamma=0.0160 HighGamma=0.0174
+  meg  : DC=0.0032 Delta=0.0071 Theta=0.0099 Alpha=0.0147 Gamma=0.0160 HighGamma=0.0153
+  ieeg : DC=0.0031 Delta=0.0067 Theta=0.0093 Alpha=0.0137 Gamma=0.0162 HighGamma=0.0159
+
+[Live Causal Modality-Swap & Full MEG-Stem Interventions (Unseen N=8)]
+  base_eeg             | P3 ret=0.7584 froz=0.7584 | VEOG ret=+0.788 froz=+0.788 | CKA=1.000/1.000 | JSD=0.0000 (max=0.0000) | RegSink=0.188
+  swap_embed_meg       | P3 ret=0.7578 froz=0.7580 | VEOG ret=+0.788 froz=+0.791 | CKA=1.000/1.000 | JSD=0.0000 (max=0.0001) | RegSink=0.188
+  swap_embed_ieeg      | P3 ret=0.7586 froz=0.7587 | VEOG ret=+0.790 froz=+0.792 | CKA=1.000/1.000 | JSD=0.0000 (max=0.0001) | RegSink=0.187
+  swap_embed_fmri      | P3 ret=0.7591 froz=0.7582 | VEOG ret=+0.788 froz=+0.792 | CKA=1.000/1.000 | JSD=0.0001 (max=0.0006) | RegSink=0.188
+  swap_embed_fnirs     | P3 ret=0.7599 froz=0.7587 | VEOG ret=+0.790 froz=+0.791 | CKA=1.000/1.000 | JSD=0.0001 (max=0.0011) | RegSink=0.189
+  swap_embed_zero      | P3 ret=0.7589 froz=0.7586 | VEOG ret=+0.789 froz=+0.790 | CKA=1.000/1.000 | JSD=0.0000 (max=0.0001) | RegSink=0.187
+  swap_full_meg_stem   | P3 ret=0.7521 froz=0.6485 | VEOG ret=+0.777 froz=-0.396 | CKA=0.872/0.938 | JSD=0.0739 (max=0.5045) | RegSink=0.247
+
+[144-Head Multimodal vs Pillar 3 Correlations]: {'fmri_jsd_vs_reg_sink': 0.624, 'fmri_jsd_vs_cross_patch': -0.343, 'fmri_jsd_vs_p3_causal_abs': -0.144, 'fmri_jsd_vs_veog_causal_abs': -0.068, 'meg_jsd_vs_reg_sink': 0.19, 'weight_ephys_hemo_vs_reg_sink': -0.475, 'weight_ephys_hemo_vs_fmri_jsd': -0.227}

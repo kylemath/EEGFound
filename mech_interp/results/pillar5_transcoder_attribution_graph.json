@@ -1,0 +1,1011 @@
+{
+  "version": "v3_adversarial_verified",
+  "architecture_note": "4-Stage Single-Layer Sparse MLP Transcoders (Dunefsky et al. 2024) at L2, L5, L8, L11 with exact PyTorch VJP inter-stage causal flow and strictly zero-leakage N=32 attribution -> unseen N=8 pruning.",
+  "stages": [
+    2,
+    5,
+    8,
+    11
+  ],
+  "ch_names": [
+    "Fp1",
+    "F3",
+    "F7",
+    "FC3",
+    "C3",
+    "C5",
+    "P3",
+    "P7",
+    "P9",
+    "PO7",
+    "PO3",
+    "O1",
+    "Oz",
+    "Pz",
+    "CPz",
+    "Fp2",
+    "Fz",
+    "F4",
+    "F8",
+    "FC4",
+    "FCz",
+    "Cz",
+    "C4",
+    "C6",
+    "P4",
+    "P8",
+    "P10",
+    "PO8",
+    "PO4",
+    "O2"
+  ],
+  "attribution_cohort": {
+    "source": "train_N32_within_subject_balanced",
+    "n_trials": 640,
+    "n_subjects": 32
+  },
+  "base_heldout_auroc": 0.73656005859375,
+  "base_heldout_auroc_submean": 0.7583593750000001,
+  "replacement_heldout_auroc": 0.7275878906250001,
+  "replacement_heldout_auroc_submean": 0.7522656249999999,
+  "base_logit_gap": 4.373968124389648,
+  "replacement_logit_gap": 4.129772663116455,
+  "transcoder_metrics": {
+    "L02": {
+      "heldout_mlp_r2": 0.8868508338928223,
+      "jumprelu_theta": 0.494735449552536,
+      "heldout_mean_l0": 16.1373233795166,
+      "n_alive_heldout": 156
+    },
+    "L05": {
+      "heldout_mlp_r2": 0.8105044364929199,
+      "jumprelu_theta": 0.4279092252254486,
+      "heldout_mean_l0": 15.684489250183105,
+      "n_alive_heldout": 211
+    },
+    "L08": {
+      "heldout_mlp_r2": 0.7643879652023315,
+      "jumprelu_theta": 0.46388745307922363,
+      "heldout_mean_l0": 16.404916763305664,
+      "n_alive_heldout": 221
+    },
+    "L11": {
+      "heldout_mlp_r2": 0.7594821453094482,
+      "jumprelu_theta": 0.5745578408241272,
+      "heldout_mean_l0": 16.532854080200195,
+      "n_alive_heldout": 228
+    }
+  },
+  "input_electrode_attribution": {
+    "Fp1": 0.0033733395976014435,
+    "F3": 0.003211460279999301,
+    "F7": 0.002661512160557322,
+    "FC3": 0.0033688250550767407,
+    "C3": 0.004460309661226347,
+    "C5": 0.0027721433943952434,
+    "P3": 0.0034467599689378403,
+    "P7": 0.0027720899670384824,
+    "P9": 0.002461889569531195,
+    "PO7": 0.0026868009445024654,
+    "PO3": 0.003777757054194808,
+    "O1": 0.0036449403123697266,
+    "Oz": 0.002797887609631289,
+    "Pz": 0.0037048723606858402,
+    "CPz": 0.003717521009093616,
+    "Fp2": 0.002803363313432783,
+    "Fz": 0.0039579773001605645,
+    "F4": 0.0031854938133619726,
+    "F8": 0.0024987803044496104,
+    "FC4": 0.00333532206423115,
+    "FCz": 0.003685532181407325,
+    "Cz": 0.003727628689375706,
+    "C4": 0.003463539222138934,
+    "C6": 0.002681377409317065,
+    "P4": 0.0031851230305619538,
+    "P8": 0.002438553514366504,
+    "P10": 0.002291794524353463,
+    "PO8": 0.002659385405422654,
+    "PO4": 0.0027158731390954927,
+    "O2": 0.002302364824572578
+  },
+  "graph_nodes": [
+    {
+      "id": "L02_P300_Evoked",
+      "layer": 2,
+      "supernode": "P300_Evoked",
+      "n_features": 9,
+      "signed_attribution": 0.0022141608646251143,
+      "pos_attribution": 0.002748196779791101,
+      "abs_attribution": 0.003282232694957088
+    },
+    {
+      "id": "L02_Ocular_Blink",
+      "layer": 2,
+      "supernode": "Ocular_Blink",
+      "n_features": 59,
+      "signed_attribution": -0.0003461717868340486,
+      "pos_attribution": 0.0038205396874353426,
+      "abs_attribution": 0.007987251161704734
+    },
+    {
+      "id": "L02_Tonic_Alpha",
+      "layer": 2,
+      "supernode": "Tonic_Alpha",
+      "n_features": 46,
+      "signed_attribution": -0.0008198304773854304,
+      "pos_attribution": 0.001899209761213605,
+      "abs_attribution": 0.00461824999981264
+    },
+    {
+      "id": "L02_Motor_RT",
+      "layer": 2,
+      "supernode": "Motor_RT",
+      "n_features": 8,
+      "signed_attribution": 0.00026085631175476465,
+      "pos_attribution": 0.0005078798267845741,
+      "abs_attribution": 0.0007549033418143836
+    },
+    {
+      "id": "L02_Residual_Other",
+      "layer": 2,
+      "supernode": "Residual_Other",
+      "n_features": 390,
+      "signed_attribution": -0.00011242947482781318,
+      "pos_attribution": 0.0011281530166558085,
+      "abs_attribution": 0.00236873550813943
+    },
+    {
+      "id": "L05_P300_Evoked",
+      "layer": 5,
+      "supernode": "P300_Evoked",
+      "n_features": 23,
+      "signed_attribution": 0.00027168425986090483,
+      "pos_attribution": 0.0015025065272737947,
+      "abs_attribution": 0.0027333287946866847
+    },
+    {
+      "id": "L05_Ocular_Blink",
+      "layer": 5,
+      "supernode": "Ocular_Blink",
+      "n_features": 86,
+      "signed_attribution": -0.0023408553883628724,
+      "pos_attribution": 0.0036657642490338094,
+      "abs_attribution": 0.009672383886430491
+    },
+    {
+      "id": "L05_Tonic_Alpha",
+      "layer": 5,
+      "supernode": "Tonic_Alpha",
+      "n_features": 52,
+      "signed_attribution": 0.0008237595788709307,
+      "pos_attribution": 0.0028599908909376914,
+      "abs_attribution": 0.004896222203004452
+    },
+    {
+      "id": "L05_Motor_RT",
+      "layer": 5,
+      "supernode": "Motor_RT",
+      "n_features": 12,
+      "signed_attribution": 7.066299269631315e-05,
+      "pos_attribution": 0.0005323105339982703,
+      "abs_attribution": 0.0009939580753002275
+    },
+    {
+      "id": "L05_Residual_Other",
+      "layer": 5,
+      "supernode": "Residual_Other",
+      "n_features": 339,
+      "signed_attribution": -0.0007099144768316634,
+      "pos_attribution": 0.0007546784123904082,
+      "abs_attribution": 0.00221927130161248
+    },
+    {
+      "id": "L08_P300_Evoked",
+      "layer": 8,
+      "supernode": "P300_Evoked",
+      "n_features": 8,
+      "signed_attribution": 0.001152917518489005,
+      "pos_attribution": 0.0015864327318269034,
+      "abs_attribution": 0.0020199479451648017
+    },
+    {
+      "id": "L08_Ocular_Blink",
+      "layer": 8,
+      "supernode": "Ocular_Blink",
+      "n_features": 96,
+      "signed_attribution": -0.0008621832163930865,
+      "pos_attribution": 0.0037505034563731776,
+      "abs_attribution": 0.008363190129139442
+    },
+    {
+      "id": "L08_Tonic_Alpha",
+      "layer": 8,
+      "supernode": "Tonic_Alpha",
+      "n_features": 63,
+      "signed_attribution": 0.0009344793986614253,
+      "pos_attribution": 0.0027261151978974496,
+      "abs_attribution": 0.004517750997133474
+    },
+    {
+      "id": "L08_Motor_RT",
+      "layer": 8,
+      "supernode": "Motor_RT",
+      "n_features": 10,
+      "signed_attribution": 6.959068132417201e-05,
+      "pos_attribution": 8.527552389026027e-05,
+      "abs_attribution": 0.00010096036645634854
+    },
+    {
+      "id": "L08_Residual_Other",
+      "layer": 8,
+      "supernode": "Residual_Other",
+      "n_features": 335,
+      "signed_attribution": 8.733510622976892e-05,
+      "pos_attribution": 0.0004805736485986034,
+      "abs_attribution": 0.0008738121909674379
+    },
+    {
+      "id": "L11_P300_Evoked",
+      "layer": 11,
+      "supernode": "P300_Evoked",
+      "n_features": 11,
+      "signed_attribution": 0.0008492519579990088,
+      "pos_attribution": 0.0009437548249211503,
+      "abs_attribution": 0.0010382576918432918
+    },
+    {
+      "id": "L11_Ocular_Blink",
+      "layer": 11,
+      "supernode": "Ocular_Blink",
+      "n_features": 104,
+      "signed_attribution": 0.0011375114989894165,
+      "pos_attribution": 0.003056681472946996,
+      "abs_attribution": 0.004975851446904576
+    },
+    {
+      "id": "L11_Tonic_Alpha",
+      "layer": 11,
+      "supernode": "Tonic_Alpha",
+      "n_features": 44,
+      "signed_attribution": 0.0002678124418533656,
+      "pos_attribution": 0.001024104149076166,
+      "abs_attribution": 0.0017803958562989664
+    },
+    {
+      "id": "L11_Motor_RT",
+      "layer": 11,
+      "supernode": "Motor_RT",
+      "n_features": 17,
+      "signed_attribution": 0.0009710327241614358,
+      "pos_attribution": 0.0010343946656163894,
+      "abs_attribution": 0.001097756607071343
+    },
+    {
+      "id": "L11_Residual_Other",
+      "layer": 11,
+      "supernode": "Residual_Other",
+      "n_features": 336,
+      "signed_attribution": 0.00011297821302358457,
+      "pos_attribution": 0.0003287647512077996,
+      "abs_attribution": 0.0005445512893920146
+    }
+  ],
+  "graph_edges": [
+    {
+      "src": "IN_Central_Motor",
+      "dst": "L02_Motor_RT",
+      "weight": 9.020618490467315e-05,
+      "signed_weight": 7.057831048484788e-08
+    },
+    {
+      "src": "IN_Central_Motor",
+      "dst": "L02_Ocular_Blink",
+      "weight": 0.0003894197099725716,
+      "signed_weight": -2.5185555330153875e-07
+    },
+    {
+      "src": "IN_Central_Motor",
+      "dst": "L02_P300_Evoked",
+      "weight": 6.0696986292896316e-05,
+      "signed_weight": 2.854977360300382e-07
+    },
+    {
+      "src": "IN_Central_Motor",
+      "dst": "L02_Residual_Other",
+      "weight": 0.00029017576816841033,
+      "signed_weight": -8.218265534765125e-08
+    },
+    {
+      "src": "IN_Central_Motor",
+      "dst": "L02_Tonic_Alpha",
+      "weight": 0.00034998302435269586,
+      "signed_weight": 1.739652788046442e-07
+    },
+    {
+      "src": "IN_Frontal_Ocular",
+      "dst": "L02_Motor_RT",
+      "weight": 7.614177957293577e-05,
+      "signed_weight": 3.4615857735786884e-09
+    },
+    {
+      "src": "IN_Frontal_Ocular",
+      "dst": "L02_Ocular_Blink",
+      "weight": 0.0003850544235319831,
+      "signed_weight": 1.1411227927027309e-07
+    },
+    {
+      "src": "IN_Frontal_Ocular",
+      "dst": "L02_P300_Evoked",
+      "weight": 5.1028335292357965e-05,
+      "signed_weight": -6.830485013153976e-08
+    },
+    {
+      "src": "IN_Frontal_Ocular",
+      "dst": "L02_Residual_Other",
+      "weight": 0.0002457937102008145,
+      "signed_weight": 1.133680796794323e-07
+    },
+    {
+      "src": "IN_Frontal_Ocular",
+      "dst": "L02_Tonic_Alpha",
+      "weight": 0.0003067124402150512,
+      "signed_weight": -8.400873241498632e-08
+    },
+    {
+      "src": "IN_Occipital_Visual",
+      "dst": "L02_Motor_RT",
+      "weight": 6.382275751093403e-05,
+      "signed_weight": -5.1720503668750684e-08
+    },
+    {
+      "src": "IN_Occipital_Visual",
+      "dst": "L02_Ocular_Blink",
+      "weight": 0.000326150811451953,
+      "signed_weight": -6.078570429224327e-08
+    },
+    {
+      "src": "IN_Occipital_Visual",
+      "dst": "L02_P300_Evoked",
+      "weight": 8.012011930986772e-05,
+      "signed_weight": 2.406465908710853e-07
+    },
+    {
+      "src": "IN_Occipital_Visual",
+      "dst": "L02_Residual_Other",
+      "weight": 0.0002373561430431437,
+      "signed_weight": 5.564125826751358e-09
+    },
+    {
+      "src": "IN_Occipital_Visual",
+      "dst": "L02_Tonic_Alpha",
+      "weight": 0.000256435495975893,
+      "signed_weight": -1.2085621543533877e-07
+    },
+    {
+      "src": "IN_Parietal_P300",
+      "dst": "L02_Motor_RT",
+      "weight": 6.27801247901516e-05,
+      "signed_weight": -9.766585318260468e-09
+    },
+    {
+      "src": "IN_Parietal_P300",
+      "dst": "L02_Ocular_Blink",
+      "weight": 0.00037389624048955733,
+      "signed_weight": 1.9874127428209933e-07
+    },
+    {
+      "src": "IN_Parietal_P300",
+      "dst": "L02_P300_Evoked",
+      "weight": 6.780091862310656e-05,
+      "signed_weight": -8.409213778648452e-08
+    },
+    {
+      "src": "IN_Parietal_P300",
+      "dst": "L02_Residual_Other",
+      "weight": 0.00025446174113312735,
+      "signed_weight": -1.6420379775894391e-07
+    },
+    {
+      "src": "IN_Parietal_P300",
+      "dst": "L02_Tonic_Alpha",
+      "weight": 0.00029132922500139106,
+      "signed_weight": -1.1410865781158465e-07
+    },
+    {
+      "src": "L02_Motor_RT",
+      "dst": "L05_Motor_RT",
+      "weight": 0.00022700026747770607,
+      "signed_weight": 1.14706068416126e-05
+    },
+    {
+      "src": "L02_Motor_RT",
+      "dst": "L05_Ocular_Blink",
+      "weight": 0.0004576790874125436,
+      "signed_weight": 4.5476554078049944e-05
+    },
+    {
+      "src": "L02_Motor_RT",
+      "dst": "L05_P300_Evoked",
+      "weight": 0.00025633761179051363,
+      "signed_weight": -2.938499947049423e-05
+    },
+    {
+      "src": "L02_Motor_RT",
+      "dst": "L05_Residual_Other",
+      "weight": 0.0002313841920113191,
+      "signed_weight": 8.042795616347575e-06
+    },
+    {
+      "src": "L02_Motor_RT",
+      "dst": "L05_Tonic_Alpha",
+      "weight": 0.0005633298518660012,
+      "signed_weight": 4.5274235162651166e-05
+    },
+    {
+      "src": "L02_Ocular_Blink",
+      "dst": "L05_Motor_RT",
+      "weight": 0.0011854126234538856,
+      "signed_weight": -2.6199102649115944e-05
+    },
+    {
+      "src": "L02_Ocular_Blink",
+      "dst": "L05_Ocular_Blink",
+      "weight": 0.004784867889247836,
+      "signed_weight": -0.00016874013599590398
+    },
+    {
+      "src": "L02_Ocular_Blink",
+      "dst": "L05_P300_Evoked",
+      "weight": 0.0020110686658881606,
+      "signed_weight": 6.771241023670881e-05
+    },
+    {
+      "src": "L02_Ocular_Blink",
+      "dst": "L05_Residual_Other",
+      "weight": 0.0018954584491439163,
+      "signed_weight": 1.7760476475814356e-05
+    },
+    {
+      "src": "L02_Ocular_Blink",
+      "dst": "L05_Tonic_Alpha",
+      "weight": 0.0037371439626440405,
+      "signed_weight": -0.0004220705333864316
+    },
+    {
+      "src": "L02_P300_Evoked",
+      "dst": "L05_Motor_RT",
+      "weight": 0.00018506435153540224,
+      "signed_weight": -1.3224847180026701e-05
+    },
+    {
+      "src": "L02_P300_Evoked",
+      "dst": "L05_Ocular_Blink",
+      "weight": 0.0008261474271421322,
+      "signed_weight": 1.2516079004853959e-05
+    },
+    {
+      "src": "L02_P300_Evoked",
+      "dst": "L05_P300_Evoked",
+      "weight": 0.00039307833649218085,
+      "signed_weight": -4.4026854538969935e-05
+    },
+    {
+      "src": "L02_P300_Evoked",
+      "dst": "L05_Residual_Other",
+      "weight": 0.00034845455593313096,
+      "signed_weight": 2.992335339513378e-06
+    },
+    {
+      "src": "L02_P300_Evoked",
+      "dst": "L05_Tonic_Alpha",
+      "weight": 0.0007356880145380273,
+      "signed_weight": 0.00012091914950360662
+    },
+    {
+      "src": "L02_Residual_Other",
+      "dst": "L05_Motor_RT",
+      "weight": 0.0003235619908082299,
+      "signed_weight": 2.2659832211502365e-05
+    },
+    {
+      "src": "L02_Residual_Other",
+      "dst": "L05_Ocular_Blink",
+      "weight": 0.0013915023184381428,
+      "signed_weight": 8.285541807708797e-05
+    },
+    {
+      "src": "L02_Residual_Other",
+      "dst": "L05_P300_Evoked",
+      "weight": 0.0006553025974426419,
+      "signed_weight": -6.531542421726045e-05
+    },
+    {
+      "src": "L02_Residual_Other",
+      "dst": "L05_Residual_Other",
+      "weight": 0.0006400536425644532,
+      "signed_weight": -4.6755058428971116e-05
+    },
+    {
+      "src": "L02_Residual_Other",
+      "dst": "L05_Tonic_Alpha",
+      "weight": 0.001187616857350804,
+      "signed_weight": -5.158586809557165e-05
+    },
+    {
+      "src": "L02_Tonic_Alpha",
+      "dst": "L05_Motor_RT",
+      "weight": 0.0009770364791620522,
+      "signed_weight": -5.048618386354065e-05
+    },
+    {
+      "src": "L02_Tonic_Alpha",
+      "dst": "L05_Ocular_Blink",
+      "weight": 0.0028143888455815615,
+      "signed_weight": -0.00013002747509744948
+    },
+    {
+      "src": "L02_Tonic_Alpha",
+      "dst": "L05_P300_Evoked",
+      "weight": 0.0015610872418619695,
+      "signed_weight": -2.7782961115008214e-05
+    },
+    {
+      "src": "L02_Tonic_Alpha",
+      "dst": "L05_Residual_Other",
+      "weight": 0.0015383556135930118,
+      "signed_weight": 2.2051982523407803e-05
+    },
+    {
+      "src": "L02_Tonic_Alpha",
+      "dst": "L05_Tonic_Alpha",
+      "weight": 0.0029166686814278363,
+      "signed_weight": 0.00020206283152219843
+    },
+    {
+      "src": "L05_Motor_RT",
+      "dst": "L08_Motor_RT",
+      "weight": 3.873351979564177e-05,
+      "signed_weight": 1.6303202528433768e-06
+    },
+    {
+      "src": "L05_Motor_RT",
+      "dst": "L08_Ocular_Blink",
+      "weight": 0.0003707723641127814,
+      "signed_weight": 3.5450930226943456e-05
+    },
+    {
+      "src": "L05_Motor_RT",
+      "dst": "L08_P300_Evoked",
+      "weight": 0.00018591055049910213,
+      "signed_weight": 5.700237288692733e-05
+    },
+    {
+      "src": "L05_Motor_RT",
+      "dst": "L08_Residual_Other",
+      "weight": 0.00011827151392935776,
+      "signed_weight": -1.2804561447410378e-05
+    },
+    {
+      "src": "L05_Motor_RT",
+      "dst": "L08_Tonic_Alpha",
+      "weight": 0.0003948763660446275,
+      "signed_weight": -0.00012916446189592537
+    },
+    {
+      "src": "L05_Ocular_Blink",
+      "dst": "L08_Motor_RT",
+      "weight": 0.0001747758538840572,
+      "signed_weight": -9.356509576718963e-06
+    },
+    {
+      "src": "L05_Ocular_Blink",
+      "dst": "L08_Ocular_Blink",
+      "weight": 0.00460844098124653,
+      "signed_weight": -0.00023002250745776114
+    },
+    {
+      "src": "L05_Ocular_Blink",
+      "dst": "L08_P300_Evoked",
+      "weight": 0.0012420469691278417,
+      "signed_weight": -0.00017404012396582402
+    },
+    {
+      "src": "L05_Ocular_Blink",
+      "dst": "L08_Residual_Other",
+      "weight": 0.0013293267460539936,
+      "signed_weight": 1.5370675464509985e-05
+    },
+    {
+      "src": "L05_Ocular_Blink",
+      "dst": "L08_Tonic_Alpha",
+      "weight": 0.002846563037019223,
+      "signed_weight": 0.0001896561429020949
+    },
+    {
+      "src": "L05_P300_Evoked",
+      "dst": "L08_Motor_RT",
+      "weight": 6.0629461404460014e-05,
+      "signed_weight": -1.1857539084303425e-05
+    },
+    {
+      "src": "L05_P300_Evoked",
+      "dst": "L08_Ocular_Blink",
+      "weight": 0.0010596228734357283,
+      "signed_weight": 3.4813591264537534e-05
+    },
+    {
+      "src": "L05_P300_Evoked",
+      "dst": "L08_P300_Evoked",
+      "weight": 0.00034455966233508666,
+      "signed_weight": 9.99495205178393e-07
+    },
+    {
+      "src": "L05_P300_Evoked",
+      "dst": "L08_Residual_Other",
+      "weight": 0.000331994012958603,
+      "signed_weight": 3.943620758946054e-05
+    },
+    {
+      "src": "L05_P300_Evoked",
+      "dst": "L08_Tonic_Alpha",
+      "weight": 0.0011879819765454158,
+      "signed_weight": -4.562305293802639e-05
+    },
+    {
+      "src": "L05_Residual_Other",
+      "dst": "L08_Motor_RT",
+      "weight": 5.915919846302131e-05,
+      "signed_weight": -3.857108981719649e-06
+    },
+    {
+      "src": "L05_Residual_Other",
+      "dst": "L08_Ocular_Blink",
+      "weight": 0.0008720287441974507,
+      "signed_weight": -8.254696695075836e-05
+    },
+    {
+      "src": "L05_Residual_Other",
+      "dst": "L08_P300_Evoked",
+      "weight": 0.00024019177508307623,
+      "signed_weight": -3.6724011806654744e-05
+    },
+    {
+      "src": "L05_Residual_Other",
+      "dst": "L08_Residual_Other",
+      "weight": 0.000328948150126962,
+      "signed_weight": -1.9477735713735458e-05
+    },
+    {
+      "src": "L05_Residual_Other",
+      "dst": "L08_Tonic_Alpha",
+      "weight": 0.0010849738493561745,
+      "signed_weight": 8.613752870587633e-05
+    },
+    {
+      "src": "L05_Tonic_Alpha",
+      "dst": "L08_Motor_RT",
+      "weight": 0.00010342660862079356,
+      "signed_weight": 3.2358111411667775e-06
+    },
+    {
+      "src": "L05_Tonic_Alpha",
+      "dst": "L08_Ocular_Blink",
+      "weight": 0.001790508482372388,
+      "signed_weight": -7.838528617867271e-05
+    },
+    {
+      "src": "L05_Tonic_Alpha",
+      "dst": "L08_P300_Evoked",
+      "weight": 0.0006775268659112044,
+      "signed_weight": 1.2879764108220104e-05
+    },
+    {
+      "src": "L05_Tonic_Alpha",
+      "dst": "L08_Residual_Other",
+      "weight": 0.0009722820657771082,
+      "signed_weight": 2.9316178915905757e-05
+    },
+    {
+      "src": "L05_Tonic_Alpha",
+      "dst": "L08_Tonic_Alpha",
+      "weight": 0.0022855527640786026,
+      "signed_weight": 0.00013219069078331815
+    },
+    {
+      "src": "L08_Motor_RT",
+      "dst": "L11_Motor_RT",
+      "weight": 2.147144850823679e-05,
+      "signed_weight": 9.329703630100995e-07
+    },
+    {
+      "src": "L08_Motor_RT",
+      "dst": "L11_Ocular_Blink",
+      "weight": 5.3326744091464196e-05,
+      "signed_weight": 1.3467070698425233e-05
+    },
+    {
+      "src": "L08_Motor_RT",
+      "dst": "L11_P300_Evoked",
+      "weight": 1.9439807374510568e-05,
+      "signed_weight": 1.7132834557287427e-06
+    },
+    {
+      "src": "L08_Motor_RT",
+      "dst": "L11_Residual_Other",
+      "weight": 1.3062277992048622e-05,
+      "signed_weight": 4.629290657476305e-07
+    },
+    {
+      "src": "L08_Motor_RT",
+      "dst": "L11_Tonic_Alpha",
+      "weight": 3.02116530292551e-05,
+      "signed_weight": -2.684025275812016e-07
+    },
+    {
+      "src": "L08_Ocular_Blink",
+      "dst": "L11_Motor_RT",
+      "weight": 0.0008053198194829746,
+      "signed_weight": -5.675106453963963e-05
+    },
+    {
+      "src": "L08_Ocular_Blink",
+      "dst": "L11_Ocular_Blink",
+      "weight": 0.002523021103115753,
+      "signed_weight": 5.1344271014386316e-05
+    },
+    {
+      "src": "L08_Ocular_Blink",
+      "dst": "L11_P300_Evoked",
+      "weight": 0.000938065891386941,
+      "signed_weight": 2.1394245231931565e-05
+    },
+    {
+      "src": "L08_Ocular_Blink",
+      "dst": "L11_Residual_Other",
+      "weight": 0.0005265884989057668,
+      "signed_weight": 2.182174739573383e-06
+    },
+    {
+      "src": "L08_Ocular_Blink",
+      "dst": "L11_Tonic_Alpha",
+      "weight": 0.0012851788400439546,
+      "signed_weight": -8.75837227795273e-05
+    },
+    {
+      "src": "L08_P300_Evoked",
+      "dst": "L11_Motor_RT",
+      "weight": 0.0001466890342271654,
+      "signed_weight": 2.0976503697056612e-05
+    },
+    {
+      "src": "L08_P300_Evoked",
+      "dst": "L11_Ocular_Blink",
+      "weight": 0.00030147477518767125,
+      "signed_weight": 4.155105198151431e-05
+    },
+    {
+      "src": "L08_P300_Evoked",
+      "dst": "L11_P300_Evoked",
+      "weight": 0.00014410577750822998,
+      "signed_weight": 2.4333513124474848e-05
+    },
+    {
+      "src": "L08_P300_Evoked",
+      "dst": "L11_Residual_Other",
+      "weight": 8.87595691892784e-05,
+      "signed_weight": 1.0829513712451442e-05
+    },
+    {
+      "src": "L08_P300_Evoked",
+      "dst": "L11_Tonic_Alpha",
+      "weight": 0.00020248088112566622,
+      "signed_weight": 3.21025645462214e-06
+    },
+    {
+      "src": "L08_Residual_Other",
+      "dst": "L11_Motor_RT",
+      "weight": 0.00011994318738288712,
+      "signed_weight": 1.5759274447191276e-06
+    },
+    {
+      "src": "L08_Residual_Other",
+      "dst": "L11_Ocular_Blink",
+      "weight": 0.000322723895078525,
+      "signed_weight": -1.2615178502528578e-05
+    },
+    {
+      "src": "L08_Residual_Other",
+      "dst": "L11_P300_Evoked",
+      "weight": 0.00013199465065554252,
+      "signed_weight": -6.799542074986676e-06
+    },
+    {
+      "src": "L08_Residual_Other",
+      "dst": "L11_Residual_Other",
+      "weight": 0.00012598076500580646,
+      "signed_weight": -4.338523956448625e-06
+    },
+    {
+      "src": "L08_Residual_Other",
+      "dst": "L11_Tonic_Alpha",
+      "weight": 0.00020973246391804422,
+      "signed_weight": -1.920605973282364e-05
+    },
+    {
+      "src": "L08_Tonic_Alpha",
+      "dst": "L11_Motor_RT",
+      "weight": 0.0005074894157587551,
+      "signed_weight": -5.156791339686606e-05
+    },
+    {
+      "src": "L08_Tonic_Alpha",
+      "dst": "L11_Ocular_Blink",
+      "weight": 0.0013614818744827062,
+      "signed_weight": 4.417954733071383e-05
+    },
+    {
+      "src": "L08_Tonic_Alpha",
+      "dst": "L11_P300_Evoked",
+      "weight": 0.0005109272402478382,
+      "signed_weight": 5.165772563486821e-06
+    },
+    {
+      "src": "L08_Tonic_Alpha",
+      "dst": "L11_Residual_Other",
+      "weight": 0.00041001521458383644,
+      "signed_weight": -3.807510165643186e-06
+    },
+    {
+      "src": "L08_Tonic_Alpha",
+      "dst": "L11_Tonic_Alpha",
+      "weight": 0.0011264185712207108,
+      "signed_weight": -6.423450486181538e-05
+    },
+    {
+      "src": "L11_Motor_RT",
+      "dst": "OUT_P300_Logit",
+      "weight": 0.001097756607071343,
+      "signed_weight": 0.0009710327241614358
+    },
+    {
+      "src": "L11_Ocular_Blink",
+      "dst": "OUT_P300_Logit",
+      "weight": 0.004975851446904576,
+      "signed_weight": 0.0011375114989894165
+    },
+    {
+      "src": "L11_P300_Evoked",
+      "dst": "OUT_P300_Logit",
+      "weight": 0.0010382576918432918,
+      "signed_weight": 0.0008492519579990088
+    },
+    {
+      "src": "L11_Residual_Other",
+      "dst": "OUT_P300_Logit",
+      "weight": 0.0005445512893920146,
+      "signed_weight": 0.00011297821302358457
+    },
+    {
+      "src": "L11_Tonic_Alpha",
+      "dst": "OUT_P300_Logit",
+      "weight": 0.0017803958562989664,
+      "signed_weight": 0.0002678124418533656
+    }
+  ],
+  "faithfulness_curve": [
+    {
+      "keep_frac": 0.0,
+      "n_features_kept": 0,
+      "heldout_auroc": 0.709404296875,
+      "heldout_auroc_submean": 0.7370312499999999,
+      "logit_gap": 3.4970667362213135,
+      "gap_recovery_frac": 0.8467940036956848,
+      "incremental_mlp_recovery_frac": 0.0
+    },
+    {
+      "keep_frac": 0.01,
+      "n_features_kept": 20,
+      "heldout_auroc": 0.71393798828125,
+      "heldout_auroc_submean": 0.7408203125,
+      "logit_gap": 3.7078237533569336,
+      "gap_recovery_frac": 0.8978275674817942,
+      "incremental_mlp_recovery_frac": 0.333104219267898
+    },
+    {
+      "keep_frac": 0.02,
+      "n_features_kept": 41,
+      "heldout_auroc": 0.716376953125,
+      "heldout_auroc_submean": 0.7422656249999999,
+      "logit_gap": 3.717101573944092,
+      "gap_recovery_frac": 0.9000741368020752,
+      "incremental_mlp_recovery_frac": 0.347767935926994
+    },
+    {
+      "keep_frac": 0.05,
+      "n_features_kept": 102,
+      "heldout_auroc": 0.717021484375,
+      "heldout_auroc_submean": 0.7425976562500001,
+      "logit_gap": 3.7140591144561768,
+      "gap_recovery_frac": 0.8993374232517821,
+      "incremental_mlp_recovery_frac": 0.3429592889545233
+    },
+    {
+      "keep_frac": 0.1,
+      "n_features_kept": 205,
+      "heldout_auroc": 0.72119140625,
+      "heldout_auroc_submean": 0.74353515625,
+      "logit_gap": 3.775709390640259,
+      "gap_recovery_frac": 0.9142656725923345,
+      "incremental_mlp_recovery_frac": 0.44039835596662774
+    },
+    {
+      "keep_frac": 0.25,
+      "n_features_kept": 512,
+      "heldout_auroc": 0.7281958007812499,
+      "heldout_auroc_submean": 0.7500390625,
+      "logit_gap": 4.016735553741455,
+      "gap_recovery_frac": 0.9726287308473813,
+      "incremental_mlp_recovery_frac": 0.8213433559202816
+    },
+    {
+      "keep_frac": 0.5,
+      "n_features_kept": 1024,
+      "heldout_auroc": 0.72891845703125,
+      "heldout_auroc_submean": 0.75025390625,
+      "logit_gap": 4.048705101013184,
+      "gap_recovery_frac": 0.9803699674243582,
+      "incremental_mlp_recovery_frac": 0.8718716430873212
+    },
+    {
+      "keep_frac": 1.0,
+      "n_features_kept": 2048,
+      "heldout_auroc": 0.7275878906250001,
+      "heldout_auroc_submean": 0.7522656249999999,
+      "logit_gap": 4.129772663116455,
+      "gap_recovery_frac": 0.9999999975785592,
+      "incremental_mlp_recovery_frac": 0.9999999841948692
+    }
+  ],
+  "random_prune_control": [
+    {
+      "keep_frac": 0.01,
+      "heldout_auroc": 0.7099174804687499,
+      "heldout_auroc_sd": 0.001164634461665301,
+      "gap_recovery_frac": 0.845084431065272,
+      "incremental_mlp_recovery_frac": -0.011158653523046028,
+      "incremental_mlp_recovery_sd": 0.03542248789616275
+    },
+    {
+      "keep_frac": 0.02,
+      "heldout_auroc": 0.7085195312500001,
+      "heldout_auroc_sd": 0.0016936820139736438,
+      "gap_recovery_frac": 0.8403909636088243,
+      "incremental_mlp_recovery_frac": -0.041793665008660025,
+      "incremental_mlp_recovery_sd": 0.02943516289686577
+    },
+    {
+      "keep_frac": 0.05,
+      "heldout_auroc": 0.7094521484375,
+      "heldout_auroc_sd": 0.0016967128823749122,
+      "gap_recovery_frac": 0.8437150479393223,
+      "incremental_mlp_recovery_frac": -0.02009683583302249,
+      "incremental_mlp_recovery_sd": 0.08991591880795408
+    },
+    {
+      "keep_frac": 0.1,
+      "heldout_auroc": 0.71222265625,
+      "heldout_auroc_sd": 0.002865883179726843,
+      "gap_recovery_frac": 0.8569706959963475,
+      "incremental_mlp_recovery_frac": 0.06642489554030598,
+      "incremental_mlp_recovery_sd": 0.11397689462378377
+    },
+    {
+      "keep_frac": 0.25,
+      "heldout_auroc": 0.717577880859375,
+      "heldout_auroc_sd": 0.0042295225147189605,
+      "gap_recovery_frac": 0.8980498920552742,
+      "incremental_mlp_recovery_frac": 0.334555367257161,
+      "incremental_mlp_recovery_sd": 0.12046143783155341
+    }
+  ]
+}

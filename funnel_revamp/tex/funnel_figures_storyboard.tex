@@ -1,0 +1,68 @@
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[margin=0.70in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\input{funnel_macros.tex}
+
+\title{\textbf{Consolidated Four-Stage Progressive Funnel Suite: Adversarially Verified Figures, Captions, and Tables}\\[4pt]
+\large Reproducible End-to-End Pipeline (\texttt{funnel\_revamp/}) --- Zero Simulated Data, Full-$N=40$ Five-Fold White-Box Generalization, Sub-Patch Seam Causality, Symmetric Five-Model Cleaned Adaptation, Operational Decision Flowchart, and Turnkey Custom-Cohort Integration}
+\author{Kyle E.~Mathewson}
+\date{\today}
+
+\begin{document}
+\maketitle
+\setstretch{1.14}
+
+\section*{Consolidated Architecture \& Adversarial Verification Summary}
+
+This standalone compilation unites the empirical psychophysiology benchmark (\texttt{paper/}), the white-box mechanistic interpretability suite (\texttt{mech\_interp/}), and the three-domain Inverse-ICA superposition and causal filter-versus-pattern study (\texttt{inverse\_projection/}) into one cohesive, adversarially verified visual and tabular architecture (\texttt{funnel\_revamp/}). Every number in the five modular tables (\texttt{tab\_T1}--\texttt{tab\_T5}) and ten flagship figure captions (\texttt{fig\_F1}--\texttt{fig\_F10}, including the modern operational decision flowchart \texttt{fig\_F10} visualizing Table~\ref{tab:funnel_t5_guide}) is populated deterministically by Python from real human electroencephalography recordings via \texttt{funnel\_macros.tex} with zero hardcoded statistics, zero simulated data, unique one-to-one visual estimator styles (\texttt{style\_registry.py}), full $N = 40$ ERP CORE waveforms and zero-overlap benchmarks, railed-channel-guarded ocular topographies, symmetric all-five-foundation-model cleaned \texttt{LoRA}/\texttt{LP-FT} adaptation (\texttt{09\_run\_all5\_cleaned\_lora\_lpft.py}), complete five-model norm-audited random-initialization and phase-scrambling triplets, full five-fold $N = 40$ standardized ocular erasure, $800$-pair causal circuit patching, zero-peek Matryoshka Sparse Autoencoder cards, $40/40$-participant state-dependent blink gating, and classical variance decomposition (\texttt{07\_run\_n40\_5fold\_whitebox\_and\_zero\_overlap.py}), inference-time sub-patch token stride and real-EEG onset-shift seam-crossing causality (\texttt{08\_run\_subpatch\_stride\_and\_onset\_shift\_causality.py}), and a zero-simulation integration adapter for the Primary Author Laboratory Cohort (\texttt{03\_custom\_dataset\_pipeline.py}).
+
+\vspace{6pt}
+\input{tab_T1_models_and_cohorts.tex}
+\input{tab_T2_erpcore_7task_and_custom.tex}
+
+\clearpage
+\input{tab_T3_psychometrics_power_specificity.tex}
+\input{tab_T4_whitebox_and_controls.tex}
+\input{tab_T5_practical_decision_guide.tex}
+
+\clearpage
+\input{fig_F10_operational_decision_flowchart.tex}
+
+\clearpage
+\input{fig_F1_stage1a_benchmark_and_crossovers.tex}
+\clearpage
+\input{fig_F2_stage1b_hardware_montage_timing.tex}
+\clearpage
+\input{fig_F3_stage2a_erp_timefreq_psychometrics.tex}
+\clearpage
+\input{fig_F4_stage2b_spatial_ocular_csd.tex}
+\clearpage
+\input{fig_F5_stage3_between_five_fms.tex}
+\clearpage
+\input{fig_F6_stage4_universal_brain_deepdive.tex}
+\clearpage
+\input{fig_F7_stage4b_superposition_sae_and_blink_gating.tex}
+\clearpage
+\input{fig_F8_stage4c_filter_vs_pattern_and_invertibility.tex}
+\clearpage
+\input{fig_F9_custom_cohort_integration.tex}
+
+\end{document}

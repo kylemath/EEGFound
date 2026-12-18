@@ -1,0 +1,25 @@
+{
+  "cohort_id": "primary_author_cohort",
+  "cohort_title": "Primary Author Laboratory EEG Cohort",
+  "data_dir": "data/custom_cohort",
+  "supported_formats": [".set", ".fif", ".vhdr", ".edf", ".bdf", ".npz"],
+  "hardware_amplifier": "[Pending Laboratory Amplifier Specification]",
+  "reference_scheme": "average",
+  "sampling_rate_hz": 200.0,
+  "epoch_window_s": [-0.2, 0.8],
+  "fm_window_s": [0.0, 1.0],
+  "baseline_window_s": [-0.2, 0.0],
+  "canonical_erp_channel": "Pz",
+  "canonical_erp_window_s": [0.30, 0.60],
+  "event_code_to_binary": {},
+  "binary_class_labels": {
+    "0": "Standard / Control Condition",
+    "1": "Target / Experimental Condition"
+  },
+  "eog_channels": {
+    "veog_pair": ["Fp2", "VEOG_lower"],
+    "heog_pair": ["HEOG_left", "HEOG_right"]
+  },
+  "verified_zero_pretraining_overlap": true,
+  "notes": "Drop per-participant recordings (.set, .fif, .vhdr, .edf, .bdf) or pre-bundled .npz files (either continuous raw_volts/X_volts + event_times_s + labels, or epoched 3D X + y) into data/custom_cohort/. When using raw files (.set/.fif/.vhdr/.edf/.bdf), populate event_code_to_binary (e.g. {\"Standard\": 0, \"Target\": 1}) before running ./funnel_revamp/run_all.sh. Zero simulated data are ever substituted when recordings are absent."
+}

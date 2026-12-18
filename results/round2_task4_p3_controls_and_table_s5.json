@@ -1,0 +1,86 @@
+{
+  "table_s5_complete_40sub": {
+    "extended_8s_context": {
+      "ub_base": {
+        "1.0s_T2_cross": 0.8189921874999999,
+        "8.0s_T16_event_patch_cross": 0.8241757812500001
+      },
+      "cbramod": {
+        "1.0s_T1_cross": 0.72969140625,
+        "event_patch_after_8s_attn_cross": 0.7385273437500001,
+        "full_8s_structured_cross": 0.6278437499999999
+      },
+      "labram": {
+        "1.0s_T1_cross": 0.6479609375,
+        "event_patch_after_8s_attn_cross": 0.6781171875,
+        "full_8s_structured_cross": 0.5795546874999999
+      }
+    },
+    "pink_noise_snr_db": {
+      "6": {
+        "Matched_Linear_PSD_cross": 0.5800976562500001,
+        "Recentered_xDAWN_cross": 0.5608984375,
+        "Universal_Brain_cross": 0.553546875,
+        "REVE_Large_cross": 0.54996484375
+      },
+      "0": {
+        "Matched_Linear_PSD_cross": 0.5361484375,
+        "Recentered_xDAWN_cross": 0.52848046875,
+        "Universal_Brain_cross": 0.5115703125,
+        "REVE_Large_cross": 0.50405859375
+      },
+      "-6": {
+        "Matched_Linear_PSD_cross": 0.5064062500000001,
+        "Recentered_xDAWN_cross": 0.496125,
+        "Universal_Brain_cross": 0.5058046875,
+        "REVE_Large_cross": 0.5051484375
+      }
+    },
+    "sparse_montages": {
+      "portable_4ch_midline": {
+        "channels": [
+          "Fz",
+          "Cz",
+          "Pz",
+          "Oz"
+        ],
+        "Matched_Linear_PSD_cross": 0.734578125,
+        "Recentered_xDAWN_cross": 0.7251289062499999,
+        "Universal_Brain_cross": 0.7486328125,
+        "REVE_Large_cross": 0.73301953125
+      },
+      "consumer_4ch_headband": {
+        "channels": [
+          "Fp1",
+          "Fp2",
+          "P7",
+          "P8"
+        ],
+        "Matched_Linear_PSD_cross": 0.76799609375,
+        "Recentered_xDAWN_cross": 0.7273828125,
+        "Universal_Brain_cross": 0.7757578125,
+        "REVE_Large_cross": 0.7645546875
+      },
+      "portable_8ch": {
+        "channels": [
+          "Fz",
+          "Cz",
+          "Pz",
+          "Oz",
+          "P3",
+          "P4",
+          "PO7",
+          "PO8"
+        ],
+        "Matched_Linear_PSD_cross": 0.7514960937499999,
+        "Recentered_xDAWN_cross": 0.7525664062499999,
+        "Universal_Brain_cross": 0.7713828125,
+        "REVE_Large_cross": 0.7573945312499999
+      }
+    },
+    "luna_shared_robust_scaling": {
+      "window_zscore_cross": 0.774310546875,
+      "per_recording_robust_cross": 0.7194648437500001
+    }
+  }
+}

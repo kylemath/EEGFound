@@ -1,0 +1,39 @@
+\begin{table}[h!]
+\centering
+\caption{\textbf{Cohort-Level Distribution and Sign Consistency of Individual-Participant Three-Domain Haufe Back-Projections Across All $N = \FSevenN$ Unseen \emph{P3} Participants.} Each entry summarizes the empirical distribution across individual participants (five-fold out-of-fold probes and zero-peek Matryoshka sparse autoencoders). Sign consistency reports the fraction of participants matching the group-mean polarity together with two-sided Wilcoxon signed-rank $p$-values against zero.}
+\label{tab:s1_fig7_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Figure~7 Node \& Individual-Subject Metric & Unit & Mean $\pm$ SEM & Median (IQR) & Sign Consistency & Wilcoxon $p$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Figure~7A: Composite \emph{P300} Decision Node (\texttt{Universal-Brain} Out-of-Fold Linear Probe)}} \\
+Out-of-fold \emph{P300} decoding AUROC & AUROC & $0.785 \pm 0.013$ & $0.780$ ($0.736$ to $0.838$) & -- & -- \\
+Time domain: \texttt{Pz} evoked $300\text{--}600\text{~ms}$ & $\mu\text{V}/\text{SD}$ & $+2.59 \pm 0.28$ & $+2.54$ ($+1.73$ to $+3.50$) & 38/40 (95.0\%) & $= 3.07 \times 10^{-10}$ \\
+Time--frequency: \texttt{Pz} delta/theta ($2\text{--}7\text{~Hz}$) & $\text{dB}/\text{SD}$ & $+0.34 \pm 0.05$ & $+0.34$ ($+0.15$ to $+0.52$) & 34/40 (85.0\%) & $= 5.06 \times 10^{-8}$ \\
+Time--frequency: \texttt{Pz} alpha/beta ERD ($8\text{--}25\text{~Hz}$) & $\text{dB}/\text{SD}$ & $-0.34 \pm 0.04$ & $-0.37$ ($-0.52$ to $-0.19$) & 36/40 (90.0\%) & $= 1.16 \times 10^{-9}$ \\
+30-ch time waveform LOSO cosine & cos & $+0.410 \pm 0.032$ & $+0.442$ ($+0.312$ to $+0.538$) & 37/40 (92.5\%) & $= 6.00 \times 10^{-11}$ \\
+\texttt{Pz} induced ERSP LOSO cosine & cos & $+0.397 \pm 0.025$ & $+0.442$ ($+0.285$ to $+0.533$) & 40/40 (100.0\%) & $= 1.82 \times 10^{-12}$ \\
+30-ch scalp topography LOSO cosine & cos & $+0.619 \pm 0.045$ & $+0.689$ ($+0.473$ to $+0.833$) & 39/40 (97.5\%) & $= 1.82 \times 10^{-11}$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Figure~7B: Zero-Peek Sparse Autoencoder Blink Latent ($D_{\mathrm{SAE}} = 2048$, 5-Fold Out-of-Fold)}} \\
+Held-out within-subject correlation with \texttt{VEOG} & $r$ & $+0.832 \pm 0.027$ & $+0.900$ ($+0.761$ to $+0.943$) & 40/40 (100.0\%) & $= 1.82 \times 10^{-12}$ \\
+Time domain: \texttt{Fp1} evoked mean ($0\text{--}1000\text{~ms}$) & $\mu\text{V}/\text{SD}$ & $+12.0 \pm 1.4$ & $+10.6$ ($+5.5$ to $+16.4$) & 39/40 (97.5\%) & $= 3.64 \times 10^{-12}$ \\
+Time domain: \texttt{Fp1} post-stimulus peak & $\mu\text{V}/\text{SD}$ & $42.2 \pm 4.0$ & $39.7$ ($23.5$ to $58.1$) & 40/40 (100.0\%) & $= 1.82 \times 10^{-12}$ \\
+Time--frequency: \texttt{Fp1} low-frequency ($2\text{--}8\text{~Hz}$) & $\text{dB}/\text{SD}$ & $+3.84 \pm 0.32$ & $+4.04$ ($+2.02$ to $+5.39$) & 40/40 (100.0\%) & $= 1.82 \times 10^{-12}$ \\
+30-ch time waveform LOSO cosine & cos & $+0.802 \pm 0.032$ & $+0.861$ ($+0.715$ to $+0.937$) & 39/40 (97.5\%) & $= 3.64 \times 10^{-12}$ \\
+\texttt{Fp1} induced ERSP LOSO cosine & cos & $+0.803 \pm 0.029$ & $+0.880$ ($+0.731$ to $+0.939$) & 40/40 (100.0\%) & $= 1.82 \times 10^{-12}$ \\
+30-ch scalp topography LOSO cosine & cos & $+0.905 \pm 0.046$ & $+0.975$ ($+0.937$ to $+0.989$) & 39/40 (97.5\%) & $= 1.82 \times 10^{-11}$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Figure~7C: Zero-Peek Sparse Autoencoder Posterior Alpha Latent ($D_{\mathrm{SAE}} = 2048$, 5-Fold Out-of-Fold)}} \\
+Held-out within-subject correlation with tonic alpha ($n=39$) & $r$ & $+0.234 \pm 0.030$ & $+0.214$ ($+0.091$ to $+0.347$) & 33/39 (84.6\%) & $= 3.29 \times 10^{-9}$ \\
+Held-out ocular leakage correlation with \texttt{VEOG} ($n=39$) & $r$ & $+0.003 \pm 0.018$ & $+0.006$ ($-0.065$ to $+0.063$) & 20/39 (51.3\%) & $= 0.929$ \\
+Time domain: \texttt{Oz} peak absolute voltage & $\mu\text{V}/\text{SD}$ & $3.08 \pm 0.45$ & $2.17$ ($1.67$ to $3.08$) & -- & -- \\
+Time--frequency: \texttt{Oz} induced $8\text{--}13\text{~Hz}$ power & $\text{dB}/\text{SD}$ & $+0.71 \pm 0.11$ & $+0.57$ ($+0.16$ to $+1.12$) & 34/40 (85.0\%) & $= 8.39 \times 10^{-7}$ \\
+30-ch linear time waveform LOSO cosine & cos & $+0.169 \pm 0.032$ & $+0.159$ ($+0.000$ to $+0.346$) & 30/40 (75.0\%) & $= 4.08 \times 10^{-5}$ \\
+\texttt{Oz} induced ERSP LOSO cosine & cos & $+0.425 \pm 0.047$ & $+0.459$ ($+0.167$ to $+0.704$) & 36/40 (90.0\%) & $= 1.80 \times 10^{-7}$ \\
+30-ch induced $8\text{--}13\text{~Hz}$ topography LOSO cosine & cos & $+0.701 \pm 0.084$ & $+0.938$ ($+0.788$ to $+0.978$) & 35/40 (87.5\%) & $= 3.26 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

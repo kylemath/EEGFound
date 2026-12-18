@@ -1,0 +1,58 @@
+{
+  "status": "pending_data",
+  "simulated_data_used": false,
+  "cohort_id": "primary_author_cohort",
+  "cohort_title": "Primary Author Laboratory EEG Cohort",
+  "expected_data_dir": "/Users/fulkanjou/EEGFound/data/custom_cohort",
+  "verified_zero_pretraining_overlap": true,
+  "n_subjects": null,
+  "n_trials": null,
+  "n_channels": null,
+  "hardware_amplifier": "[Pending Laboratory Amplifier Specification]",
+  "stage1_decoding": {
+    "recentered_xdawn_within": null,
+    "recentered_xdawn_within_sem": null,
+    "recentered_xdawn_cross": null,
+    "recentered_xdawn_cross_sem": null,
+    "matched_linear_psd_within": null,
+    "matched_linear_psd_within_sem": null,
+    "matched_linear_psd_cross": null,
+    "matched_linear_psd_cross_sem": null,
+    "universal_brain_within": null,
+    "universal_brain_within_sem": null,
+    "universal_brain_cross": null,
+    "universal_brain_cross_sem": null,
+    "reve_large_cross": null,
+    "reve_large_cross_sem": null,
+    "luna_huge_cross": null,
+    "luna_huge_cross_sem": null,
+    "cbramod_cross": null,
+    "cbramod_cross_sem": null,
+    "labram_cross": null,
+    "labram_cross_sem": null,
+    "per_subject_auroc": {},
+    "within_k_curves": {}
+  },
+  "stage2_neurophysiology_and_cleaning": {
+    "erp_channel": "Pz",
+    "erp_window_ms": [
+      300,
+      600
+    ],
+    "erp_diff_uv_mean": null,
+    "erp_diff_uv_sem": null,
+    "erp_p": null,
+    "cleaning_mode": null,
+    "csd_or_eog_cleaned_ub_cross": null,
+    "csd_or_eog_cleaned_xdawn_cross": null,
+    "cleaned_per_subject_auroc": {},
+    "split_half_rsb_ub_cross": null,
+    "signals_npz_path": null
+  },
+  "stage3_mechanistic_controls": {
+    "ub_random_init_cross": null,
+    "ub_random_init_seed_sd": null,
+    "ub_random_init_norm_audited": null,
+    "ub_phase_scrambled_cross": null
+  }
+}

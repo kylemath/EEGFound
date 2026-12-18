@@ -1,0 +1,193 @@
+{
+  "table3_primary_cleaned_pz_criterion": {
+    "pct_trials_retained": 85.0,
+    "r_sb_bivariate": 0.6960665651042863,
+    "r_sb_residualized": 0.633,
+    "estimators": {
+      "Human_1Feat_Scalar": {
+        "r_sb_bivariate": 0.326999656422815,
+        "r_sb_residualized": 0.326999656422815,
+        "partial_r_vs_cleaned_pz": 0.6861315051827956,
+        "partial_p_vs_cleaned_pz": 2.7651668090822312e-06,
+        "disattenuated_partial_r_bivariate": 1.4381637124347997,
+        "disattenuated_partial_r_residualized": 1.5081059665284995
+      },
+      "Within_Human_MVPA_LDA": {
+        "r_sb_bivariate": 0.9504095486746172,
+        "r_sb_residualized": 0.9504095486746172,
+        "partial_r_vs_cleaned_pz": -0.05080631767429357,
+        "partial_p_vs_cleaned_pz": 0.7652234934697457,
+        "disattenuated_partial_r_bivariate": -0.062465027746708625,
+        "disattenuated_partial_r_residualized": -0.06550289110319238
+      },
+      "Within_Matched_MVPA_PSD": {
+        "r_sb_bivariate": 0.9491553001507745,
+        "r_sb_residualized": 0.9491553001507745,
+        "partial_r_vs_cleaned_pz": -0.05415198425737919,
+        "partial_p_vs_cleaned_pz": 0.7502409174171731,
+        "disattenuated_partial_r_bivariate": -0.06662241164834602,
+        "disattenuated_partial_r_residualized": -0.06986246116673833
+      },
+      "Within_UB_Base": {
+        "r_sb_bivariate": 0.9010536066762519,
+        "r_sb_residualized": 0.9010536066762519,
+        "partial_r_vs_cleaned_pz": 0.07981545172436505,
+        "partial_p_vs_cleaned_pz": 0.638651321190268,
+        "disattenuated_partial_r_bivariate": 0.10078276625555897,
+        "disattenuated_partial_r_residualized": 0.1056841372085073
+      },
+      "Within_REVE_Large": {
+        "r_sb_bivariate": 0.9175469381310516,
+        "r_sb_residualized": 0.9175469381310516,
+        "partial_r_vs_cleaned_pz": 0.08414373737112005,
+        "partial_p_vs_cleaned_pz": 0.6205021165192504,
+        "disattenuated_partial_r_bivariate": 0.10528882185986138,
+        "disattenuated_partial_r_residualized": 0.11040933593491148
+      },
+      "Cross_Human_MVPA_LDA": {
+        "r_sb_bivariate": 0.7401003218475828,
+        "r_sb_residualized": 0.655072,
+        "partial_r_vs_cleaned_pz": 0.5089804587760827,
+        "partial_p_vs_cleaned_pz": 0.0012953035532701218,
+        "disattenuated_partial_r_bivariate": 0.709137457003404,
+        "disattenuated_partial_r_residualized": 0.7904142030293304
+      },
+      "Cross_Matched_MVPA_PSD": {
+        "r_sb_bivariate": 0.8930675817326839,
+        "r_sb_residualized": 0.889357,
+        "partial_r_vs_cleaned_pz": 0.16478476852124452,
+        "partial_p_vs_cleaned_pz": 0.329744976104825,
+        "disattenuated_partial_r_bivariate": 0.20900155493190134,
+        "disattenuated_partial_r_residualized": 0.21962266006874256
+      },
+      "Cross_UB_Base": {
+        "r_sb_bivariate": 0.8631071761244231,
+        "r_sb_residualized": 0.855847,
+        "partial_r_vs_cleaned_pz": 0.3289091508361982,
+        "partial_p_vs_cleaned_pz": 0.04684502191233442,
+        "disattenuated_partial_r_bivariate": 0.42434413701202,
+        "disattenuated_partial_r_residualized": 0.44686468574980837
+      },
+      "Cross_REVE_Large": {
+        "r_sb_bivariate": 0.8857360825599457,
+        "r_sb_residualized": 0.879765,
+        "partial_r_vs_cleaned_pz": 0.1386819623913966,
+        "partial_p_vs_cleaned_pz": 0.41302460619666803,
+        "disattenuated_partial_r_bivariate": 0.1766210341150123,
+        "disattenuated_partial_r_residualized": 0.18583811140830106
+      },
+      "Cross_LUNA_Huge": {
+        "r_sb_bivariate": 0.8731641961020961,
+        "r_sb_residualized": 0.865,
+        "partial_r_vs_cleaned_pz": 0.2228481363122125,
+        "partial_p_vs_cleaned_pz": 0.18492253785196366,
+        "disattenuated_partial_r_bivariate": 0.2858483305402309,
+        "disattenuated_partial_r_residualized": 0.3011612545900379
+      }
+    },
+    "williams_steiger_vs_Cross_Canonical_MVPA": {
+      "Cross_UB_Base": {
+        "r_mvpa": 0.5089804587760827,
+        "r_other": 0.3289091508361982,
+        "delta_r": 0.18007130793988446,
+        "r_inter": 0.8162464679029107,
+        "williams_steiger_t": 2.0411437398486676,
+        "williams_steiger_p": 0.049059834913737
+      },
+      "Cross_Matched_MVPA_PSD": {
+        "r_mvpa": 0.5089804587760827,
+        "r_other": 0.16478476852124452,
+        "delta_r": 0.34419569025483815,
+        "r_inter": 0.7496056771733425,
+        "williams_steiger_t": 3.5572858607447233,
+        "williams_steiger_p": 0.0011278928638605024
+      },
+      "Cross_REVE_Large": {
+        "r_mvpa": 0.5089804587760827,
+        "r_other": 0.1386819623913966,
+        "delta_r": 0.37029849638468604,
+        "r_inter": 0.7537215717432609,
+        "williams_steiger_t": 3.959502773284322,
+        "williams_steiger_p": 0.00036362382412491456
+      }
+    }
+  },
+  "strict_100uv_pz_150uv_cap_sensitivity_criterion": {
+    "Cleaned_Pz_rSB_bivariate": 0.5633332827700629,
+    "Cleaned_Pz_rSB_residualized": 0.4948127450173793,
+    "estimators": {
+      "Cross_Canonical_MVPA": {
+        "rSB_bivariate": 0.740100329881752,
+        "rSB_residualized": 0.6550723912934173,
+        "partial_r_clean_pz": 0.4391761464171709,
+        "partial_p_clean_pz": 0.006539584419565259,
+        "disatt_clean_bivariate_denom": 0.6801594544746699,
+        "disatt_clean_residualized_denom": 0.7713893826367065,
+        "partial_r_raw_pz": 0.5523723039850437,
+        "partial_p_raw_pz": 0.0003930086009089617
+      },
+      "Cross_Matched_Linear_PSD": {
+        "rSB_bivariate": 0.8930754640334732,
+        "rSB_residualized": 0.8893565372749913,
+        "partial_r_clean_pz": 0.14376655668999122,
+        "partial_p_clean_pz": 0.3959338815720628,
+        "disatt_clean_bivariate_denom": 0.2026894231965806,
+        "disatt_clean_residualized_denom": 0.21672024434425508,
+        "partial_r_raw_pz": 0.5329458235782745,
+        "partial_p_raw_pz": 0.0006837342943499802
+      },
+      "Cross_Universal_Brain": {
+        "rSB_bivariate": 0.863141107144252,
+        "rSB_residualized": 0.8558474448945828,
+        "partial_r_clean_pz": 0.2484514199160957,
+        "partial_p_clean_pz": 0.13813750258503288,
+        "disatt_clean_bivariate_denom": 0.356301686032056,
+        "disatt_clean_residualized_denom": 0.38178851980156525,
+        "partial_r_raw_pz": 0.4441083294762498,
+        "partial_p_raw_pz": 0.005895066481417022
+      },
+      "Cross_REVE_Large": {
+        "rSB_bivariate": 0.8857336018377535,
+        "rSB_residualized": 0.8797648212845859,
+        "partial_r_clean_pz": 0.10271728261576119,
+        "partial_p_clean_pz": 0.5452031744513097,
+        "disatt_clean_bivariate_denom": 0.1454150161329397,
+        "disatt_clean_residualized_denom": 0.15568249637857023,
+        "partial_r_raw_pz": 0.4577697062801291,
+        "partial_p_raw_pz": 0.004387474794698809
+      }
+    },
+    "specificity_comparisons_vs_Cross_Canonical_MVPA": {
+      "Cross_Matched_Linear_PSD": {
+        "r_mvpa_clean": 0.4391761464171709,
+        "r_other_clean": 0.14376655668999122,
+        "delta_r": 0.2954095897271797,
+        "r_inter_estimator": 0.7496056771733425,
+        "williams_steiger_t": 2.971772409910966,
+        "williams_steiger_p": 0.005179870497373562,
+        "boot_ci95_low": -0.008777783965238605,
+        "boot_ci95_high": 0.6462096330240598
+      },
+      "Cross_Universal_Brain": {
+        "r_mvpa_clean": 0.4391761464171709,
+        "r_other_clean": 0.2484514199160957,
+        "delta_r": 0.1907247265010752,
+        "r_inter_estimator": 0.8162464679029107,
+        "williams_steiger_t": 2.178190751037208,
+        "williams_steiger_p": 0.035838984251854056,
+        "boot_ci95_low": -0.005817071427384944,
+        "boot_ci95_high": 0.42110616423941366
+      },
+      "Cross_REVE_Large": {
+        "r_mvpa_clean": 0.4391761464171709,
+        "r_other_clean": 0.10271728261576119,
+        "delta_r": 0.3364588638014097,
+        "r_inter_estimator": 0.7537215717432609,
+        "williams_steiger_t": 3.5165772918912728,
+        "williams_steiger_p": 0.0011750074669625299,
+        "boot_ci95_low": 0.06934310746175137,
+        "boot_ci95_high": 0.6251979631591311
+      }
+    }
+  }
+}
