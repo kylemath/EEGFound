@@ -34,6 +34,7 @@ import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import mne
 import numpy as np
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 REVAMP = ROOT / "funnel_revamp"
@@ -1419,11 +1420,13 @@ def make_figF6_stage4_universal_brain_deepdive() -> None:
 
 def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     d40 = np.load(REVAMP_RES / "n40_5fold_whitebox_arrays_v1.npz", allow_pickle=True)
+    dsub = np.load(REVAMP_RES / "fig7_per_subject_arrays_v1.npz", allow_pickle=True)
     j7 = _load(REVAMP_RES / "n40_5fold_whitebox_v1.json")
+    j11 = _load(REVAMP_RES / "fig7_per_subject_analysis_v1.json")
     p4 = j7["part4_inverse_ica_sae_blink_and_subtraction_n40"]
+    subs = j11["per_subject"]
 
     times = d40["times_erp_ms"]
-    times_fm = d40["times_fm_ms"]
     freqs = d40["freqs_hz"]
     ch_names = [str(c) for c in d40["ch_names"]]
     tfr_chs = [str(c) for c in d40["tfr_ch_names"]]
@@ -1433,21 +1436,24 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     col_mvpa = MODELS["canonical_mvpa"].color
     col_blink = MODELS["eog_confound"].color
     col_alpha = "#008B74"
-    col_purple = "#6C5CE7"
     col_dark = "#22272E"
     col_gray = "#6E7781"
 
-    fig = plt.figure(figsize=(14.0, 9.8))
-    outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[2.25, 1.05], hspace=0.36)
-    top_gs = gridspec.GridSpecFromSubplotSpec(3, 3, subplot_spec=outer[0], hspace=0.44, wspace=0.29, width_ratios=[1.15, 1.15, 0.72])
-    bot_gs = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], wspace=0.28)
+    fig = plt.figure(figsize=(14.2, 10.1))
+    outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[2.22, 1.06], hspace=0.35)
+    top_gs = gridspec.GridSpecFromSubplotSpec(
+        3, 3, subplot_spec=outer[0], hspace=0.45, wspace=0.29, width_ratios=[1.15, 1.15, 0.72]
+    )
+    bot_gs = gridspec.GridSpecFromSubplotSpec(
+        1, 3, subplot_spec=outer[1], wspace=0.30, width_ratios=[1.14, 1.04, 0.96]
+    )
 
     rows = [
-        ("A", "ub_p3", "Pz", "Composite Decision Node (P300, N = 40)", col_ub, "evoked"),
-        ("B", "sae_veog", "Fp1", "Zero-Peek SAE Blink Latent (5-Fold N = 40)", col_blink, "blink"),
-        ("C", "sae_alpha", "Oz", "Zero-Peek SAE Alpha Latent (5-Fold N = 40)", col_alpha, "alpha"),
+        ("A", "ub_p3", "ub_p3_wf_pz", "Pz", "Composite Decision Node (P300, N = 40)", col_ub, "evoked", (-4.8, 6.4)),
+        ("B", "sae_veog", "sae_veog_wf_fp1", "Fp1", "Zero-Peek SAE Blink Latent (5-Fold N = 40)", col_blink, "blink", (-5.0, 56.0)),
+        ("C", "sae_alpha", "sae_alpha_wf_oz", "Oz", "Zero-Peek SAE Alpha Latent (5-Fold N = 40)", col_alpha, "alpha", (-3.2, 3.8)),
     ]
-    for r_i, (plbl, key, ch, title_row, col, topo_mode) in enumerate(rows):
+    for r_i, (plbl, key, sub_wf_key, ch, title_row, col, topo_mode, wf_ylim) in enumerate(rows):
         ci = ch_names.index(ch)
         ctfr = tfr_chs.index(ch)
 
@@ -1455,14 +1461,24 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
         _panel(ax0, plbl, x=-0.16, y=1.20)
         vm = d40[f"haufe_{key}_volt_mean"][ci]
         vs = d40[f"haufe_{key}_volt_sem"][ci]
-        ax0.axvline(0, color=col_dark, lw=0.8)
-        ax0.axvline(500, color=col_ub, lw=0.95, ls="--", alpha=0.85)
-        ax0.axhline(0, color=col_gray, lw=0.65)
-        ax0.plot(times, vm, color=col, lw=1.85)
-        ax0.fill_between(times, vm - vs, vm + vs, color=tint(col, 0.22), lw=0)
+        wf_sub = dsub[sub_wf_key]
+        ax0.axvline(0, color=col_dark, lw=0.8, zorder=1)
+        ax0.axvline(500, color=col_ub, lw=0.95, ls="--", alpha=0.85, zorder=1)
+        ax0.axhline(0, color=col_gray, lw=0.65, zorder=1)
+        for si in range(wf_sub.shape[0]):
+            ax0.plot(times, wf_sub[si], color=col, lw=0.52, alpha=0.15, zorder=2)
+        ax0.fill_between(times, vm - vs, vm + vs, color=tint(col, 0.30), lw=0, zorder=3)
+        ax0.plot(times, vm, color=col, lw=2.05, zorder=4)
         ax0.set_xlim(-200, 1000)
+        ax0.set_ylim(*wf_ylim)
         ax0.set_ylabel(f"{ch} (μV/SD)")
         ax0.set_title(f"{title_row}: Time ({ch})", fontsize=8.7)
+        if r_i == 0:
+            leg_wf = [
+                plt.Line2D([0], [0], color=col, lw=0.9, alpha=0.45, label="Individual Participants (N = 40)"),
+                plt.Line2D([0], [0], color=col, lw=2.05, label="Cohort Mean ± SEM"),
+            ]
+            ax0.legend(handles=leg_wf, loc="upper left", ncol=1, fontsize=5.8, handlelength=1.45)
         if r_i == 2:
             ax0.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
 
@@ -1501,18 +1517,18 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
 
     # Panel D: Full N = 40 (40/40 Unseen Participants!) State-Dependent Spatial Reweighting During Eye Blinks
     axD = fig.add_subplot(bot_gs[0, 0])
-    _panel(axD, "D", x=-0.12, y=1.14)
+    _panel(axD, "D", x=-0.14, y=1.14)
     rois_meta = [
-        ("prefrontal", "Prefrontal\n(Fp1, Fp2)"),
-        ("frontal", "Frontal\n(F3, Fz, F4)"),
-        ("central", "Central\n(C3, Cz, C4)"),
-        ("parietal", "Parietal\n(P3, Pz, P4)"),
-        ("occipital", "Occipital\n(O1, Oz, O2)"),
+        ("prefrontal", "Prefrontal\n(Fp1/Fp2)"),
+        ("frontal", "Frontal\n(F3/Fz/F4)"),
+        ("central", "Central\n(C3/Cz/C4)"),
+        ("parietal", "Parietal\n(P3/Pz/P4)"),
+        ("occipital", "Occipital\n(O1/Oz/O2)"),
     ]
     r_dat = p4["state_dependent_nonstationarity_n40"]["blink_rois"]
     x_r = np.arange(len(rois_meta))
     w_r = 0.34
-    ekw = {"elinewidth": 1.1, "capsize": 2.4, "ecolor": col_dark}
+    ekw = {"elinewidth": 1.05, "capsize": 2.2, "ecolor": col_dark}
 
     lo_m = [r_dat[k]["lo_mean"] for k, _ in rois_meta]
     lo_s = [r_dat[k]["lo_sem"] for k, _ in rois_meta]
@@ -1520,16 +1536,16 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     hi_s = [r_dat[k]["hi_sem"] for k, _ in rois_meta]
 
     axD.axhline(1.0, color=col_gray, lw=0.8, ls=":")
-    axD.bar(x_r - w_r / 2, lo_m, yerr=lo_s, width=w_r, color=tint(col_mvpa, 0.72), edgecolor=col_mvpa, lw=0.9, error_kw=ekw, label="Low-Blink Trials (Bottom Quartile)", zorder=2)
-    axD.bar(x_r + w_r / 2, hi_m, yerr=hi_s, width=w_r, color=tint(col_blink, 0.72), edgecolor=col_blink, lw=0.9, error_kw=ekw, label="High-Blink Trials (Top Quartile)", zorder=2)
+    axD.bar(x_r - w_r / 2, lo_m, yerr=lo_s, width=w_r, color=tint(col_mvpa, 0.72), edgecolor=col_mvpa, lw=0.85, error_kw=ekw, label="Low-Blink Trials (Q1)", zorder=2)
+    axD.bar(x_r + w_r / 2, hi_m, yerr=hi_s, width=w_r, color=tint(col_blink, 0.72), edgecolor=col_blink, lw=0.85, error_kw=ekw, label="High-Blink Trials (Q4)", zorder=2)
 
     for ri, (rk, _) in enumerate(rois_meta):
         p_lo = r_dat[rk]["per_sub_lo"]
         p_hi = r_dat[rk]["per_sub_hi"]
         for a, b in zip(p_lo, p_hi):
-            axD.plot([x_r[ri] - w_r / 2, x_r[ri] + w_r / 2], [a, b], color=col_dark, alpha=0.14, lw=0.55, zorder=3)
-        axD.scatter(np.full(len(p_lo), x_r[ri] - w_r / 2), p_lo, s=9, color=col_mvpa, edgecolor="#FFFFFF", lw=0.25, alpha=0.85, zorder=4)
-        axD.scatter(np.full(len(p_hi), x_r[ri] + w_r / 2), p_hi, s=9, color=col_blink, edgecolor="#FFFFFF", lw=0.25, alpha=0.85, zorder=4)
+            axD.plot([x_r[ri] - w_r / 2, x_r[ri] + w_r / 2], [a, b], color=col_dark, alpha=0.14, lw=0.52, zorder=3)
+        axD.scatter(np.full(len(p_lo), x_r[ri] - w_r / 2), p_lo, s=8, color=col_mvpa, edgecolor="#FFFFFF", lw=0.22, alpha=0.85, zorder=4)
+        axD.scatter(np.full(len(p_hi), x_r[ri] + w_r / 2), p_hi, s=8, color=col_blink, edgecolor="#FFFFFF", lw=0.22, alpha=0.85, zorder=4)
         pv = r_dat[rk]["paired_p"]
         sym = "***" if pv < 0.001 else ("**" if pv < 0.01 else ("*" if pv < 0.05 else "ns"))
         y_top = max(max(p_lo), max(p_hi)) + 0.07
@@ -1537,38 +1553,87 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
             [x_r[ri] - w_r / 2, x_r[ri] - w_r / 2, x_r[ri] + w_r / 2, x_r[ri] + w_r / 2],
             [y_top - 0.04, y_top, y_top, y_top - 0.04], color=col_dark, lw=0.8,
         )
-        axD.text(x_r[ri], y_top + 0.015, sym, ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=col_dark)
+        axD.text(x_r[ri], y_top + 0.015, sym, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=col_dark)
 
     axD.set_xticks(x_r)
-    axD.set_xticklabels([lbl for _, lbl in rois_meta], fontsize=7.5)
-    axD.set_ylim(0, 2.25)
+    axD.set_xticklabels([lbl for _, lbl in rois_meta], fontsize=6.65)
+    axD.set_ylim(0, 2.34)
     axD.set_ylabel("Normalized Input Gradient Sensitivity")
-    axD.set_title("State-Dependent Spatial Reweighting During Eye Blinks (N = 40)")
-    axD.legend(loc="upper right", ncol=1, fontsize=6.6)
+    axD.set_title("State-Dependent Blink Gating (N = 40)", fontsize=8.6)
+    axD.legend(loc="upper right", ncol=1, fontsize=6.1)
 
-    # Panel E: Full N = 40 Fast vs. Slow Reaction-Time Temporal Gradient Envelope (Pinned to 500-ms Seam)
+    # Panel E: Single-Subject Dual-Domain Superposition Inside P300 Decision Node (N = 40)
     axE = fig.add_subplot(bot_gs[0, 1])
-    _panel(axE, "E", x=-0.12, y=1.14)
-    fc_m, fc_s = d40["ns_fast_rt_curve_mean"], d40["ns_fast_rt_curve_sem"]
-    sc_m, sc_s = d40["ns_slow_rt_curve_mean"], d40["ns_slow_rt_curve_sem"]
-    kern = np.ones(5) / 5.0
-    fc_sm = np.convolve(fc_m, kern, mode="same")
-    sc_sm = np.convolve(sc_m, kern, mode="same")
-    fc_ss = np.convolve(fc_s, kern, mode="same")
-    sc_ss = np.convolve(sc_s, kern, mode="same")
-    axE.axvline(500, color=col_ub, lw=1.15, ls="--", zorder=1, label="Universal-Brain 500-ms Patch Seam")
-    axE.plot(times_fm, fc_m, color=tint(col_alpha, 0.28), lw=0.7, zorder=2)
-    axE.plot(times_fm, sc_m, color=tint(col_purple, 0.28), lw=0.7, zorder=2)
-    axE.plot(times_fm, fc_sm, color=col_alpha, lw=2.0, label="Fast Reaction-Time Tertile (25 ms Smoothed)", zorder=4)
-    axE.fill_between(times_fm, fc_sm - fc_ss, fc_sm + fc_ss, color=tint(col_alpha, 0.18), lw=0, zorder=3)
-    axE.plot(times_fm, sc_sm, color=col_purple, lw=2.0, ls="-.", label="Slow Reaction-Time Tertile (25 ms Smoothed)", zorder=4)
-    axE.fill_between(times_fm, sc_sm - sc_ss, sc_sm + sc_ss, color=tint(col_purple, 0.18), lw=0, zorder=3)
-    axE.set_xlim(0, 1000)
-    axE.set_ylim(0.55, 1.85)
-    axE.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
-    axE.set_ylabel("Normalized Parietal Gradient RMS")
-    axE.set_title("Temporal Gradient Envelope: Fast Versus Slow Reaction Time (N = 40)")
-    axE.legend(loc="upper right", ncol=1, fontsize=6.5)
+    _panel(axE, "E", x=-0.16, y=1.14)
+    pz_uv = np.array([s["ub_p3"]["pz_300_600_uv"] for s in subs], dtype=np.float64)
+    pz_erd = np.array([s["ub_p3"]["pz_ersp_alpha_beta_db"] for s in subs], dtype=np.float64)
+    auroc = np.array([s["ub_p3"]["auroc"] for s in subs], dtype=np.float64)
+
+    axE.axvline(0.0, color=col_gray, lw=0.8, ls="--", zorder=1)
+    axE.axhline(0.0, color=col_gray, lw=0.8, ls="--", zorder=1)
+    xmax_e = max(float(pz_uv.max()) * 1.12, 9.0)
+    xmin_e = min(float(pz_uv.min()) * 1.22, -2.3)
+    ymax_e = max(float(pz_erd.max()) * 1.55, 0.40)
+    ymin_e = min(float(pz_erd.min()) * 1.15, -0.96)
+    axE.axvspan(0.0, xmax_e, ymin=0.0, ymax=(0.0 - ymin_e) / (ymax_e - ymin_e), color=tint(col_ub, 0.07), zorder=0)
+
+    sc_e = axE.scatter(
+        pz_uv, pz_erd, c=auroc, cmap="viridis",
+        vmin=float(np.percentile(auroc, 5)), vmax=float(np.percentile(auroc, 95)),
+        s=34, edgecolor=col_dark, lw=0.52, zorder=4,
+    )
+    mx, sx = float(pz_uv.mean()), float(np.std(pz_uv, ddof=1) / math.sqrt(len(pz_uv)))
+    my, sy = float(pz_erd.mean()), float(np.std(pz_erd, ddof=1) / math.sqrt(len(pz_erd)))
+    axE.errorbar(
+        [mx], [my], xerr=[sx], yerr=[sy], fmt="D", color=col_ub,
+        markeredgecolor=col_dark, markeredgewidth=0.85, markersize=6.4,
+        ecolor=col_dark, elinewidth=1.15, capsize=2.6, label="Cohort Mean ± SEM", zorder=6,
+    )
+    cbE = fig.colorbar(sc_e, ax=axE, pad=0.022, fraction=0.048)
+    cbE.set_label("Out-of-Fold AUROC", fontsize=7.2)
+    cbE.ax.tick_params(labelsize=6.6)
+    axE.set_xlim(xmin_e, xmax_e)
+    axE.set_ylim(ymin_e, ymax_e)
+    axE.set_xlabel("Pz Evoked 300–600 ms (μV/SD)")
+    axE.set_ylabel("Pz Induced 8–25 Hz (dB/SD)")
+    axE.set_title("Single-Subject Superposition (N = 40)", fontsize=8.6)
+    axE.legend(loc="upper right", fontsize=6.1)
+
+    # Panel F: Spectro-Temporal Alignment Predicts Individual Cross-Participant P300 Decoding (N = 40)
+    axF = fig.add_subplot(bot_gs[0, 2])
+    _panel(axF, "F", x=-0.17, y=1.14)
+    ersp_cos = np.array([s["ub_p3"]["loso_cos_ersp_pz"] for s in subs], dtype=np.float64)
+    railed_flag = np.array([len(s["railed_interpolated"]) > 0 for s in subs], dtype=bool)
+
+    slope, intercept, _, _, _ = stats.linregress(ersp_cos, auroc)
+    xg = np.linspace(float(ersp_cos.min()) - 0.03, float(ersp_cos.max()) + 0.03, 120)
+    yg = slope * xg + intercept
+    n_f = len(ersp_cos)
+    resid = auroc - (slope * ersp_cos + intercept)
+    s_err = math.sqrt(float(np.sum(resid ** 2)) / max(n_f - 2, 1))
+    t_crit = float(stats.t.ppf(0.975, df=max(n_f - 2, 1)))
+    se_line = s_err * np.sqrt(1.0 / n_f + (xg - ersp_cos.mean()) ** 2 / np.sum((ersp_cos - ersp_cos.mean()) ** 2))
+
+    axF.fill_between(xg, yg - t_crit * se_line, yg + t_crit * se_line, color=tint(col_ub, 0.16), lw=0, zorder=1)
+    axF.plot(xg, yg, color=col_ub, lw=1.75, label="Linear Trend (95% CI)", zorder=2)
+    axF.scatter(
+        ersp_cos[~railed_flag], auroc[~railed_flag],
+        s=32, color=col_mvpa, edgecolor=col_dark, lw=0.52, alpha=0.88,
+        label="Uninterpolated (n = 36)", zorder=4,
+    )
+    if railed_flag.any():
+        axF.scatter(
+            ersp_cos[railed_flag], auroc[railed_flag],
+            s=46, marker="D", color=col_blink, edgecolor=col_dark, lw=0.62, alpha=0.95,
+            label="Railed Guarded (n = 4)", zorder=5,
+        )
+    axF.set_xlim(float(ersp_cos.min()) - 0.05, float(ersp_cos.max()) + 0.06)
+    axF.set_ylim(0.50, 1.07)
+    axF.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    axF.set_xlabel("Pz Induced ERSP LOSO Cosine")
+    axF.set_ylabel("Out-of-Fold P300 AUROC")
+    axF.set_title("Spectro-Temporal Alignment vs. Decoding", fontsize=8.6)
+    axF.legend(loc="upper left", fontsize=6.0)
 
     _save(fig, "figF7_stage4b_superposition_sae_and_blink_gating")
 

@@ -1,11 +1,11 @@
 {
   "id": "EEGFound",
-  "title": "EEGFound",
-  "oneLiner": "Foundation Model EEG ANalysis comparison",
+  "title": "EEGFound: Mechanistic and Psychometric Audit of Open EEG Foundation Models",
+  "oneLiner": "Empirical, psychometric, and white-box mechanistic audit of five open-weight EEG foundation models against modern psychophysiological pipelines across human EEG cohorts.",
   "demoUrl": "https://github.com/kylemath/EEGFound",
   "screenshot": "https://raw.githubusercontent.com/kylemath/EEGFound/main/screenshot.png",
   "kind": "project",
-  "categories": [],
-  "tags": [],
+  "categories": ["science", "neuroscience", "eeg", "foundation-models", "interpretability"],
+  "tags": ["science", "neuroscience", "eeg", "foundation-models", "interpretability"],
   "status": "published"
 }

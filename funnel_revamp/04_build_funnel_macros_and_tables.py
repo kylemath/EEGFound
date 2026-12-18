@@ -239,6 +239,7 @@ def main() -> None:
     j8 = json.loads((REVAMP_RES / "subpatch_stride_and_shift_v1.json").read_text())
     j9 = json.loads((REVAMP_RES / "all5_cleaned_adaptation_v1.json").read_text())
     j10 = json.loads((REVAMP_RES / "adversarial_hardening_v1.json").read_text())
+    j11 = json.loads((REVAMP_RES / "fig7_per_subject_analysis_v1.json").read_text())
 
     p3 = json.loads((RESULTS / "erpcore_full40_P3.json").read_text())
     n2pc = json.loads((RESULTS / "erpcore_full40_N2pc.json").read_text())
@@ -718,6 +719,45 @@ def main() -> None:
 
     ub_ns_veog = ubp40["veog"]["noise_net_mean_pct"]["mlp"]
     m["MIPatchUBVEOGMLPNoiseEarlyMaxPct"] = _fmt(max(ub_ns_veog[:6]), ".1f")
+
+    # 15C. Individual-Participant Figure 7 Superposition, Phase Cancellation & ERSP Alignment Macros (j11)
+    cA11 = j11["cardA_ub_p3"]
+    cC11 = j11["cardC_sae_alpha"]
+    cor11 = j11["individual_differences_correlations"]
+    ra11 = j11["railed_channel_guard_audit"]
+    subs11 = j11["per_subject"]
+    s09_11 = next(s for s in subs11 if s["subject"] == "sub-009")
+    s40_11 = next(s for s in subs11 if s["subject"] == "sub-040")
+
+    m["FSevenPzPosN"] = str(cA11["pz_300_600_uv"]["n_consistent"])
+    m["FSevenPzPosPct"] = _fmt(cA11["pz_300_600_uv"]["consistent_pct"], ".1f")
+    m["FSevenPzERDNegN"] = str(cA11["pz_ersp_alpha_beta_db"]["n_consistent"])
+    m["FSevenPzERDNegPct"] = _fmt(cA11["pz_ersp_alpha_beta_db"]["consistent_pct"], ".1f")
+    m["FSevenDualN"] = str(cA11["dual_superposition_n"])
+    m["FSevenDualPct"] = _fmt(cA11["dual_superposition_pct"], ".1f")
+    m["FSevenDualBinomP"] = "< 10^{-12}" if cA11["dual_superposition_binom_p"] < 1e-12 else _fmt_p(cA11["dual_superposition_binom_p"])
+    m["FSevenCorrPzERDr"] = _fmt(cor11["ub_pz_amp_vs_pz_alpha_beta_erd"]["pearson_r"], "+.3f")
+    m["FSevenCorrPzERDp"] = _fmt_p(cor11["ub_pz_amp_vs_pz_alpha_beta_erd"]["pearson_p"])
+    m["FSevenSubNinePz"] = _fmt(s09_11["ub_p3"]["pz_300_600_uv"], "+.2f")
+    m["FSevenSubNineERD"] = _fmt(s09_11["ub_p3"]["pz_ersp_alpha_beta_db"], "+.2f")
+    m["FSevenSubNineAUC"] = _fmt(s09_11["ub_p3"]["auroc"], ".3f")
+    m["FSevenSubFortyPz"] = _fmt(s40_11["ub_p3"]["pz_300_600_uv"], "+.2f")
+    m["FSevenSubFortyERD"] = _fmt(s40_11["ub_p3"]["pz_ersp_alpha_beta_db"], "+.2f")
+    m["FSevenSubFortyAUC"] = _fmt(s40_11["ub_p3"]["auroc"], ".3f")
+    m["FSevenAlphaOzMaxUVMean"] = _fmt(cC11["oz_max_abs_uv"]["mean"], ".2f")
+    m["FSevenAlphaOzMaxUVSEM"] = _fmt(cC11["oz_max_abs_uv"]["sem"], ".2f")
+    m["FSevenAlphaOzMaxUVMax"] = _fmt(cC11["oz_max_abs_uv"]["max"], ".1f")
+    m["FSevenAlphaCosWfMean"] = _fmt(cC11["loso_cos_wf_30ch"]["mean"], "+.3f")
+    m["FSevenAlphaCosWfSEM"] = _fmt(cC11["loso_cos_wf_30ch"]["sem"], ".3f")
+    m["FSevenAlphaCosTopoMed"] = _fmt(cC11["loso_cos_topo"]["median"], "+.3f")
+    m["FSevenCorrAUCERSPr"] = _fmt(cor11["ub_auroc_vs_ersp_loso_cos"]["pearson_r"], "+.3f")
+    m["FSevenCorrAUCERSPp"] = _fmt_p(cor11["ub_auroc_vs_ersp_loso_cos"]["pearson_p"])
+    m["FSevenCorrAUCERSPrho"] = _fmt(cor11["ub_auroc_vs_ersp_loso_cos"]["spearman_rho"], "+.3f")
+    m["FSevenCorrAUCTopor"] = _fmt(cor11["ub_auroc_vs_topo_loso_cos"]["pearson_r"], "+.3f")
+    m["FSevenCorrAUCTopop"] = _fmt_p(cor11["ub_auroc_vs_topo_loso_cos"]["pearson_p"])
+    m["FSevenRailedN"] = str(ra11["n_railed_subs"])
+    m["FSevenRailedAUC"] = _fmt(ra11["ub_auroc_railed_mean"], ".3f")
+    m["FSevenCleanAUC"] = _fmt(ra11["ub_auroc_clean_mean"], ".3f")
 
     # 16. Primary Author Custom Cohort Macros
     m["CustomPendingBadge"] = r"\text{\textcolor{orange!75!black}{\texttt{[PendingData]}}}"

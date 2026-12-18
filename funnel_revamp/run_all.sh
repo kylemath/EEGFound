@@ -55,16 +55,27 @@ else
     echo "  -> Verified adversarial_hardening_v1.json present (pass --recompute-all to rerun)"
 fi
 
-echo "=== [7/10] Running Primary Author Custom Cohort adapter (zero-simulation placeholder or live battery) ==="
+echo "=== [7/12] Computing per-subject Figure 7 3-domain decompositions (N=40) ==="
+if [[ "${RECOMPUTE_ALL}" -eq 1 || ! -f "${REVAMP}/results/fig7_per_subject_analysis_v1.json" ]]; then
+    "${PY}" "${REVAMP}/11_compute_fig7_per_subject.py"
+else
+    echo "  -> Verified fig7_per_subject_analysis_v1.json present (pass --recompute-all to rerun)"
+fi
+
+echo "=== [8/12] Running Primary Author Custom Cohort adapter (zero-simulation placeholder or live battery) ==="
 "${PY}" "${REVAMP}/03_custom_dataset_pipeline.py"
 
-echo "=== [8/10] Generating deterministic LaTeX macros (funnel_macros.tex) & modular Tables T1-T5 ==="
+echo "=== [9/12] Generating deterministic LaTeX macros (funnel_macros.tex) & modular Tables T1-T5 ==="
 "${PY}" "${REVAMP}/04_build_funnel_macros_and_tables.py"
 
-echo "=== [9/10] Rendering Figures F1-F10 (PDF 1.7 TrueType + 300 DPI PNG, atomic replace) ==="
+echo "=== [10/12] Rendering Figures F1-F10 & Supplement S1-S5 (PDF 1.7 TrueType + 300 DPI PNG, atomic replace) ==="
 "${PY}" "${REVAMP}/05_make_funnel_figures.py"
+"${PY}" "${REVAMP}/12_make_fig7_subject_supplement.py"
 
-echo "=== [10/10] Generating modular LaTeX figure/caption templates (F1-F10) & compiling storyboard PDF atomically ==="
+echo "=== [11/12] Compiling Individual-Participant Figure 7 Supplement PDF atomically ==="
+"${PY}" "${REVAMP}/13_build_fig7_subject_supplement_tex.py"
+
+echo "=== [12/12] Generating modular LaTeX figure/caption templates (F1-F10) & compiling storyboard PDF atomically ==="
 "${PY}" "${REVAMP}/06_build_figure_and_table_storyboard.py"
 
 cd "${REVAMP}/tex"

@@ -17,11 +17,11 @@ Produces (PDF 1.7 TrueType + 300 DPI PNG in funnel_revamp/figures/):
        High-resolution full-page tiled plate for Figure 7C (Zero-Peek SAE Posterior Alpha
        Latent, N = 40): Time (Oz), Morlet ERSP (Oz), and Scalp Head Plots (Induced 8-13 Hz).
   5. figS5_fig7_individual_subject_analysis:
-       4-panel quantitative individual-subject analysis across N = 40:
+       4-panel quantitative individual-subject & seam-pinning supplement across N = 40:
          (A) Cross-participant LOSO cosine reproducibility across Time, ERSP, and Head Plots
-         (B) Individual-subject P300 dual-domain superposition (+Evoked Pz vs -Alpha/Beta ERD)
-         (C) Individual-subject zero-peek SAE double dissociation (VEOG r vs Tonic Alpha r)
-         (D) Individual differences: Pz ERSP alignment predicts out-of-fold P300 AUROC
+         (B) Individual-subject zero-peek SAE double dissociation (VEOG r vs Tonic Alpha r)
+         (C) Individual differences control: static scalp topography invariance vs P300 AUROC
+         (D) Native 500-ms reaction-time temporal gradient envelope seam-pinning control
 """
 
 from __future__ import annotations
@@ -458,11 +458,15 @@ def _make_tiled_plate(
 
 
 def _make_quantitative_analysis_figure(stats_j: dict) -> None:
-    """Render Figure S5: Quantitative Individual-Subject Analysis of Figure F7 (N = 40)."""
+    """Render Figure S5: Quantitative Individual-Subject & Seam-Control Analysis of Figure F7 (N = 40)."""
     subs = stats_j["per_subject"]
+    d40 = np.load(RES_DIR / "n40_5fold_whitebox_arrays_v1.npz", allow_pickle=True)
+    times_fm = d40["times_fm_ms"]
+
     col_ub = MODELS["universal_brain"].color
     col_blink = MODELS["eog_confound"].color
     col_alpha = "#008B74"
+    col_purple = "#6C5CE7"
     col_mvpa = MODELS["canonical_mvpa"].color
     col_dark = "#1F2328"
     col_gray = "#6E7781"
@@ -523,58 +527,19 @@ def _make_quantitative_analysis_figure(stats_j: dict) -> None:
     axA.legend(loc="upper left", ncol=3, columnspacing=0.8, handletextpad=0.30, fontsize=6.5)
 
     # ------------------------------------------------------------------
-    # Panel B: Individual-Subject P300 Dual-Domain Superposition Quadrant
+    # Panel B: Single-Subject Zero-Peek SAE Double Dissociation (N = 39 active)
     # ------------------------------------------------------------------
     axB = fig.add_subplot(gs[0, 1])
     _panel_lbl(axB, "B")
-    pz_uv = np.array([s["ub_p3"]["pz_300_600_uv"] for s in subs], dtype=np.float64)
-    pz_erd = np.array([s["ub_p3"]["pz_ersp_alpha_beta_db"] for s in subs], dtype=np.float64)
-    auroc = np.array([s["ub_p3"]["auroc"] for s in subs], dtype=np.float64)
-
-    axB.axvline(0.0, color=col_gray, lw=0.85, ls="--", zorder=1)
-    axB.axhline(0.0, color=col_gray, lw=0.85, ls="--", zorder=1)
-    xmax_b = max(float(pz_uv.max()) * 1.10, 8.8)
-    xmin_b = min(float(pz_uv.min()) * 1.18, -2.2)
-    ymax_b = max(float(pz_erd.max()) * 1.45, 0.36)
-    ymin_b = min(float(pz_erd.min()) * 1.15, -0.98)
-    axB.axvspan(0.0, xmax_b, ymin=0.0, ymax=(0.0 - ymin_b) / (ymax_b - ymin_b), color=tint(col_ub, 0.06), zorder=0)
-
-    sc = axB.scatter(
-        pz_uv, pz_erd, c=auroc, cmap="viridis",
-        vmin=float(np.percentile(auroc, 5)), vmax=float(np.percentile(auroc, 95)),
-        s=44, edgecolor=col_dark, lw=0.55, zorder=4,
-    )
-    mx, sx = float(pz_uv.mean()), float(np.std(pz_uv, ddof=1) / math.sqrt(len(pz_uv)))
-    my, sy = float(pz_erd.mean()), float(np.std(pz_erd, ddof=1) / math.sqrt(len(pz_erd)))
-    axB.errorbar(
-        [mx], [my], xerr=[sx], yerr=[sy], fmt="D", color=col_ub,
-        markeredgecolor=col_dark, markeredgewidth=0.9, markersize=7.0,
-        ecolor=col_dark, elinewidth=1.25, capsize=3.0, label="Cohort Mean ± SEM", zorder=6,
-    )
-    cbB = fig.colorbar(sc, ax=axB, pad=0.025, fraction=0.048)
-    cbB.set_label("Out-of-Fold P300 AUROC", fontsize=7.6)
-    cbB.ax.tick_params(labelsize=6.9)
-    axB.set_xlim(xmin_b, xmax_b)
-    axB.set_ylim(ymin_b, ymax_b)
-    axB.set_xlabel("Pz Evoked 300–600 ms Projection (μV/SD)")
-    axB.set_ylabel("Pz Induced 8–25 Hz Projection (dB/SD)")
-    axB.set_title("Single-Subject P300 & Alpha/Beta Superposition (N = 40)")
-    axB.legend(loc="upper right", fontsize=6.9)
-
-    # ------------------------------------------------------------------
-    # Panel C: Single-Subject Zero-Peek SAE Double Dissociation (N = 39 active)
-    # ------------------------------------------------------------------
-    axC = fig.add_subplot(gs[1, 0])
-    _panel_lbl(axC, "C")
     bl_veog = np.array([s["sae_veog"]["r_veog"] for s in subs], dtype=np.float64)
     al_veog = np.array([s["sae_alpha"]["r_veog_leakage"] for s in subs], dtype=np.float64)
     al_alp = np.array([s["sae_alpha"]["r_alpha"] for s in subs], dtype=np.float64)
 
-    axC.axhline(0.0, color=col_gray, lw=0.8, ls=":", zorder=1)
+    axB.axhline(0.0, color=col_gray, lw=0.8, ls=":", zorder=1)
     x_c = np.array([0.0, 1.0, 2.2])
     for a, b in zip(bl_veog, al_veog):
         if np.isfinite(a) and np.isfinite(b):
-            axC.plot([x_c[0], x_c[1]], [a, b], color=col_dark, alpha=0.14, lw=0.6, zorder=1)
+            axB.plot([x_c[0], x_c[1]], [a, b], color=col_dark, alpha=0.14, lw=0.6, zorder=1)
 
     c_series = [
         (x_c[0], bl_veog, col_blink, "s", "SAE Blink Latent\n(vs. Bipolar VEOG)"),
@@ -584,64 +549,91 @@ def _make_quantitative_analysis_figure(stats_j: dict) -> None:
     for xv, arr, col, mk, _ in c_series:
         fin = arr[np.isfinite(arr)]
         jit = rng.uniform(-0.07, 0.07, size=len(fin))
-        axC.scatter(xv + jit, fin, s=16, color=tint(col, 0.36), edgecolor=col, lw=0.45, zorder=3)
+        axB.scatter(xv + jit, fin, s=16, color=tint(col, 0.36), edgecolor=col, lw=0.45, zorder=3)
         m_v = float(fin.mean())
         s_v = float(np.std(fin, ddof=1) / math.sqrt(len(fin)))
-        axC.errorbar(
+        axB.errorbar(
             [xv], [m_v], yerr=[s_v], fmt=mk, color=col,
             markeredgecolor=col_dark, markeredgewidth=0.8, markersize=7.0,
             ecolor=col_dark, elinewidth=1.2, capsize=3.0, zorder=5,
         )
 
     y_brk = float(np.nanmax(bl_veog)) + 0.07
-    axC.plot([x_c[0], x_c[0], x_c[1], x_c[1]], [y_brk - 0.03, y_brk, y_brk, y_brk - 0.03], color=col_dark, lw=0.85)
-    axC.text(0.5 * (x_c[0] + x_c[1]), y_brk + 0.01, "***", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
+    axB.plot([x_c[0], x_c[0], x_c[1], x_c[1]], [y_brk - 0.03, y_brk, y_brk, y_brk - 0.03], color=col_dark, lw=0.85)
+    axB.text(0.5 * (x_c[0] + x_c[1]), y_brk + 0.01, "***", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
 
-    axC.set_xticks(x_c)
-    axC.set_xticklabels([s[4] for s in c_series], fontsize=7.6)
-    axC.set_xlim(-0.55, 2.75)
-    axC.set_ylim(-0.32, 1.18)
-    axC.set_ylabel("Held-Out Within-Subject Correlation (r)")
-    axC.set_title("Zero-Peek SAE Monosemanticity per Participant (N = 39–40)")
+    axB.set_xticks(x_c)
+    axB.set_xticklabels([s[4] for s in c_series], fontsize=7.6)
+    axB.set_xlim(-0.55, 2.75)
+    axB.set_ylim(-0.32, 1.18)
+    axB.set_ylabel("Held-Out Within-Subject Correlation (r)")
+    axB.set_title("Zero-Peek SAE Monosemanticity per Participant (N = 39–40)")
 
     # ------------------------------------------------------------------
-    # Panel D: Individual Differences — Pz ERSP Alignment Predicts P300 AUROC
+    # Panel C: Static Evoked Scalp Topography Null vs. Out-of-Fold P300 AUROC
+    # ------------------------------------------------------------------
+    axC = fig.add_subplot(gs[1, 0])
+    _panel_lbl(axC, "C")
+    topo_cos = np.array([s["ub_p3"]["loso_cos_topo"] for s in subs], dtype=np.float64)
+    auroc = np.array([s["ub_p3"]["auroc"] for s in subs], dtype=np.float64)
+    railed_flag = np.array([len(s["railed_interpolated"]) > 0 for s in subs], dtype=bool)
+
+    slope, intercept, _, _, _ = stats.linregress(topo_cos, auroc)
+    xg = np.linspace(float(topo_cos.min()) - 0.05, min(1.03, float(topo_cos.max()) + 0.05), 120)
+    yg = slope * xg + intercept
+    n_c = len(topo_cos)
+    resid = auroc - (slope * topo_cos + intercept)
+    s_err = math.sqrt(float(np.sum(resid ** 2)) / max(n_c - 2, 1))
+    t_crit = float(stats.t.ppf(0.975, df=max(n_c - 2, 1)))
+    se_line = s_err * np.sqrt(1.0 / n_c + (xg - topo_cos.mean()) ** 2 / np.sum((topo_cos - topo_cos.mean()) ** 2))
+
+    axC.axvline(0.0, color=col_gray, lw=0.8, ls=":", zorder=1)
+    axC.fill_between(xg, yg - t_crit * se_line, yg + t_crit * se_line, color=tint(col_gray, 0.16), lw=0, zorder=1)
+    axC.plot(xg, yg, color=col_gray, lw=1.65, ls="--", label="Linear Trend (95% CI)", zorder=2)
+    axC.scatter(
+        topo_cos[~railed_flag], auroc[~railed_flag],
+        s=38, color=col_mvpa, edgecolor=col_dark, lw=0.55, alpha=0.88,
+        label="Uninterpolated Participants (n = 36)", zorder=4,
+    )
+    if railed_flag.any():
+        axC.scatter(
+            topo_cos[railed_flag], auroc[railed_flag],
+            s=54, marker="D", color=col_blink, edgecolor=col_dark, lw=0.65, alpha=0.95,
+            label="Railed-Channel Guarded (n = 4)", zorder=5,
+        )
+    axC.set_xlim(float(topo_cos.min()) - 0.08, 1.05)
+    axC.set_ylim(0.50, 1.07)
+    axC.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    axC.set_xlabel("30-Channel Evoked Scalp Topography LOSO Cosine")
+    axC.set_ylabel("Out-of-Fold Universal-Brain P300 AUROC")
+    axC.set_title("Static Evoked Topography Invariance vs. Decoding (N = 40)")
+    axC.legend(loc="upper left", fontsize=6.7)
+
+    # ------------------------------------------------------------------
+    # Panel D: Native 500-ms Reaction-Time Temporal Gradient Envelope Control
     # ------------------------------------------------------------------
     axD = fig.add_subplot(gs[1, 1])
     _panel_lbl(axD, "D")
-    ersp_cos = np.array([s["ub_p3"]["loso_cos_ersp_pz"] for s in subs], dtype=np.float64)
-    railed_flag = np.array([len(s["railed_interpolated"]) > 0 for s in subs], dtype=bool)
-
-    slope, intercept, _, _, _ = stats.linregress(ersp_cos, auroc)
-    xg = np.linspace(float(ersp_cos.min()) - 0.03, float(ersp_cos.max()) + 0.03, 120)
-    yg = slope * xg + intercept
-    n_d = len(ersp_cos)
-    resid = auroc - (slope * ersp_cos + intercept)
-    s_err = math.sqrt(float(np.sum(resid ** 2)) / max(n_d - 2, 1))
-    t_crit = float(stats.t.ppf(0.975, df=max(n_d - 2, 1)))
-    se_line = s_err * np.sqrt(1.0 / n_d + (xg - ersp_cos.mean()) ** 2 / np.sum((ersp_cos - ersp_cos.mean()) ** 2))
-
-    axD.fill_between(xg, yg - t_crit * se_line, yg + t_crit * se_line, color=tint(col_ub, 0.16), lw=0, zorder=1)
-    axD.plot(xg, yg, color=col_ub, lw=1.75, label="Linear Trend (95% CI)", zorder=2)
-
-    axD.scatter(
-        ersp_cos[~railed_flag], auroc[~railed_flag],
-        s=38, color=col_mvpa, edgecolor=col_dark, lw=0.55, alpha=0.88,
-        label="Uninterpolated Participants", zorder=4,
-    )
-    if railed_flag.any():
-        axD.scatter(
-            ersp_cos[railed_flag], auroc[railed_flag],
-            s=54, marker="D", color=col_blink, edgecolor=col_dark, lw=0.65, alpha=0.95,
-            label="Railed-Channel Guarded", zorder=5,
-        )
-
-    axD.set_xlim(float(ersp_cos.min()) - 0.05, float(ersp_cos.max()) + 0.06)
-    axD.set_ylim(min(0.50, float(auroc.min()) - 0.03), min(1.04, float(auroc.max()) + 0.10))
-    axD.set_xlabel("Individual Pz Induced ERSP LOSO Cosine Similarity")
-    axD.set_ylabel("Out-of-Fold Universal-Brain P300 AUROC")
-    axD.set_title("Spectro-Temporal Alignment vs. P300 Decoding (N = 40)")
-    axD.legend(loc="upper left", fontsize=6.8)
+    fc_m, fc_s = d40["ns_fast_rt_curve_mean"], d40["ns_fast_rt_curve_sem"]
+    sc_m, sc_s = d40["ns_slow_rt_curve_mean"], d40["ns_slow_rt_curve_sem"]
+    kern = np.ones(5) / 5.0
+    fc_sm = np.convolve(fc_m, kern, mode="same")
+    sc_sm = np.convolve(sc_m, kern, mode="same")
+    fc_ss = np.convolve(fc_s, kern, mode="same")
+    sc_ss = np.convolve(sc_s, kern, mode="same")
+    axD.axvline(500, color=col_ub, lw=1.15, ls="--", zorder=1, label="Universal-Brain 500-ms Patch Seam")
+    axD.plot(times_fm, fc_m, color=tint(col_alpha, 0.28), lw=0.7, zorder=2)
+    axD.plot(times_fm, sc_m, color=tint(col_purple, 0.28), lw=0.7, zorder=2)
+    axD.plot(times_fm, fc_sm, color=col_alpha, lw=2.0, label="Fast Reaction-Time Tertile (25 ms Smoothed)", zorder=4)
+    axD.fill_between(times_fm, fc_sm - fc_ss, fc_sm + fc_ss, color=tint(col_alpha, 0.18), lw=0, zorder=3)
+    axD.plot(times_fm, sc_sm, color=col_purple, lw=2.0, ls="-.", label="Slow Reaction-Time Tertile (25 ms Smoothed)", zorder=4)
+    axD.fill_between(times_fm, sc_sm - sc_ss, sc_sm + sc_ss, color=tint(col_purple, 0.18), lw=0, zorder=3)
+    axD.set_xlim(0, 1000)
+    axD.set_ylim(0.55, 1.85)
+    axD.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
+    axD.set_ylabel("Normalized Parietal Gradient RMS")
+    axD.set_title("Native 500-ms Reaction-Time Gradient Seam Pinning (N = 40)")
+    axD.legend(loc="upper right", ncol=1, fontsize=6.5)
 
     _save(fig, "figS5_fig7_individual_subject_analysis")
 

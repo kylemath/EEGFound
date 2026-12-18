@@ -2,6 +2,10 @@
 
 **Pretraining, Preprocessing, or Projection? A Mechanistic and Psychometric Audit of Open EEG Foundation Models for Human Psychophysiology**
 
+<p align="center">
+  <img src="screenshot.png" alt="EEGFound: Mechanistic and Psychometric Audit of Open EEG Foundation Models" width="720" />
+</p>
+
 ---
 
 ## Project Goal
