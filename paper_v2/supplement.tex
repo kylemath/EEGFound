@@ -645,6 +645,46 @@ Pretrained / 3-Seed Random Init & \multicolumn{2}{c}{0.748 / $0.562 \pm 0.008$} 
 }
 \end{table}
 
+\clearpage
+\section*{Table S19: Full-$N=40$ White-Box Upgrades --- Smooth Butterworth Band-Stop, Unclamped \emph{VarDecomp}, Closed-Loop Haufe, Latency-Matched VEOG, Real-IG, and Register Sinks}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Batches D--F Final Verification Suite ($N = 40$ Railed-Guarded \emph{P3}, Universal-Brain 85.4M).} Completes every deferred Phase~4/5 robustness audit at full $N = 40$ five-fold scale: smooth zero-phase 4th-order Butterworth band-stop ablations (Panel~A), unclamped inner-\emph{GroupKFold} variance decomposition with spatial-preserving circular time-shift null and within- vs.\ between-class $R^2$ (Panel~B), closed-loop rank-1 Haufe re-injection (Panel~C), latency-matched Block-11 VEOG swap, real-Q1-baseline integrated gradients, 4-register-sink causal clamping (\texttt{reg\_slice = [60:64]}, $\cos = 1.000$ to \texttt{register\_tokens}), and Fold-1 SAE polarity-alignment summary (Panel~D).}
+\label{tab:s19_batchDEF}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Smooth 4th-Order Butterworth Band-Stop Ablations ($0.1\text{--}75\text{~Hz}$, Base $= 0.819 \pm 0.013$, $40 \times 5$ Paired)}} \\
+\midrule
+Band & Delta (0.5--4) & Theta (4--8) & Alpha (8--13) & Beta (13--30) & Gamma (30--75) & $r$ vs.\ Haufe / $|G|^2$ / $|X{\cdot}G|^2$ \\
+\midrule
+Drop ($\Delta$AUROC) & $\mathbf{+0.104 \pm 0.008}$ & $+0.026 \pm 0.003$ & $+0.013 \pm 0.004$ & $+0.004 \pm 0.003$ & $+0.003 \pm 0.001$ & $+0.985$ / $-0.638$ / $+0.628$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Unclamped Inner-\emph{GroupKFold} Variance Decomposition ($R^2$, \texttt{demean\_trials=True}, $75\text{-Hz}$ Cap)}} \\
+\midrule
+Voltage $R^2$ & Bandpower $R^2$ & Combined $R^2$ & Circ.-Shift Null & Within $y{=}1$ $R^2$ & Within $y{=}0$ $R^2$ & Between-Class $R^2$ \\
+\midrule
+\textbf{+0.417} & $-0.039$ & +0.377 & $-0.038$ & +0.304 & +0.218 & $-1.920$ (shrinkage) \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel C: Closed-Loop Rank-1 Haufe Subtraction \& Re-Injection (\emph{S10}, $N = 40$ Out-of-Fold)}} \\
+\midrule
+Base AUROC & \multicolumn{2}{c}{Rank-1 Haufe Subtracted} & \multicolumn{2}{c}{Rank-1 Class-Mean Re-Injected} & \multicolumn{2}{c}{Closed-Loop Recovery} \\
+\midrule
+$0.819 \pm 0.013$ & \multicolumn{2}{c}{0.576 ($-0.244$)} & \multicolumn{2}{c}{\textbf{0.700} ($+0.124$)} & \multicolumn{2}{c}{\textbf{51.0\%}} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel D: \emph{S3} Latency-Matched VEOG Swap, \emph{S4} Real-Baseline IG, \emph{S9} 4-Register Sinks ($N = 40$), and \emph{F-M3.1} SAE Alignment}} \\
+\midrule
+Audit & Condition 1 & Condition 2 & Condition 3 & Delta / Stats & Interpretation & Status \\
+\midrule
+S3 B11 VEOG Swap & Rand (259~ms): 15.5\% & Match (20~ms): 12.1\% & -- & $p = 0.323$ (n.s.) & No latency confound & Complete \\
+S4 IG Fp1/2 Share & Q1 base: $1.013 \pm 0.094$ & Zero base: $0.966 \pm 0.074$ & -- & $\Delta = +0.047$ & Not zero-base artifact & Complete \\
+S9 4-Register Sinks & Intact: 0.819 / 0.831 & Mean: 0.818 / 0.833 & Zero: 0.816 / 0.816 & $\Delta_{\mathrm{mean}}=-0.001/+0.003$ & Passive attn.\ sinks & Complete \\
+F-M3.1 SAE Alpha & Raw $\cos$: 0.719 & Aligned $|\cos|$: \textbf{0.870} & Silent: sub-036 (F5) & F1: 4/8 neg; F2--5: 0/32 & Split F1 polarity & Complete \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \bibliographystyle{apalike}
 \bibliography{references}
 
