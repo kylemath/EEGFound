@@ -288,7 +288,7 @@ Amplitude Scaling Normalization & LUNA-Huge Window $z$-score vs.\ Recording Robu
 \section*{Table S6: Pinned Checkpoint Revision Hashes and Wall-Clock Timing}
 \begin{table}[h!]
 \centering
-\caption{\textbf{Pinned HuggingFace Commit Hashes and Separated End-to-End Runtime Breakdown (NVIDIA L40S / Xeon CPU).}}
+\caption{\textbf{Pinned HuggingFace Commit Hashes and Separated End-to-End Runtime Breakdown (NVIDIA L40S / Xeon CPU; $^\dagger$EEGNet timed on Apple Silicon MPS with shared 47.9~s CPU preprocessing, AUROC $0.776 \pm 0.015$).}}
 \label{tab:s6_hashes}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
@@ -298,6 +298,7 @@ Pipeline / Repository & Commit Hash & Params & P3 Preproc (s) & P3 Fwd (s [ms/tr
 Canonical MVPA (CPU LDA) & zero-pretrain & $<2$~K & 37.9 & 0.0 [0.00] & 4.0 & 41.9 & 74.5 \\
 Matched Linear + PSD (CPU) & zero-pretrain & $<2$~K & 47.9 & 0.0 [0.00] & 28.6 & 76.5 & 331.6 \\
 Recentered xDAWN (CPU) & zero-pretrain & $<2$~K & 47.9 & 0.0 [0.00] & 39.2 & 87.1 & 335.6 \\
+EEGNet Matched (0.1--75~Hz, MPS$^\dagger$) & zero-pretrain & $\sim 2.6$~K & 47.9$^\dagger$ & -- & 107.2$^\dagger$ & 155.1$^\dagger$ & -- \\
 \midrule
 \texttt{facebook/universal-brain-base} & \texttt{dacd78fe5461a9} & 85.4M & 44.4 & 21.8 [2.73] & 166.7 & 232.9 & 367.4 \\
 \texttt{brain-bzh/reve-large} & \texttt{317531c7b8e6d9} & 390.1M & 32.6 & 38.9 [4.87] & 142.3 & 213.8 & 428.5 \\
