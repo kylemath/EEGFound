@@ -1,0 +1,292 @@
+{
+  "device": "mps",
+  "results": {
+    "P3": {
+      "ub_base": {
+        "linear_l2_mean": 0.8190703124999998,
+        "linear_l2_sem": 0.012970650431790146,
+        "default_ap_mean": 0.7820078125000001,
+        "default_ap_sem": 0.013283067548616235,
+        "tuned_ap_3seed_mean": 0.80020703125,
+        "tuned_ap_3seed_sem": 0.014649087739307362,
+        "delta_tuned_vs_default": 0.018199218749999968,
+        "delta_tuned_vs_linear": -0.018863281249999808,
+        "chosen_cfgs": [
+          {
+            "fold": 1,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7650076424758954
+          },
+          {
+            "fold": 2,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7590893422865014
+          },
+          {
+            "fold": 3,
+            "lr": 0.0003,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.7659152892561983
+          },
+          {
+            "fold": 4,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7595426868112947
+          },
+          {
+            "fold": 5,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7907763214531681
+          }
+        ]
+      },
+      "reve_large": {
+        "linear_l2_mean": 0.79515234375,
+        "linear_l2_sem": 0.013737046463750884,
+        "default_ap_mean": 0.7635390624999999,
+        "default_ap_sem": 0.01210470798971731,
+        "tuned_ap_3seed_mean": 0.7787695312499999,
+        "tuned_ap_3seed_sem": 0.014217157459046429,
+        "delta_tuned_vs_default": 0.015230468750000004,
+        "delta_tuned_vs_linear": -0.016382812500000066,
+        "chosen_cfgs": [
+          {
+            "fold": 1,
+            "lr": 0.001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7595444516184573
+          },
+          {
+            "fold": 2,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.7478219567837466
+          },
+          {
+            "fold": 3,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7650333720730028
+          },
+          {
+            "fold": 4,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.749559822658402
+          },
+          {
+            "fold": 5,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.7542776859504131
+          }
+        ]
+      },
+      "luna_huge": {
+        "linear_l2_mean": 0.77331640625,
+        "linear_l2_sem": 0.013410989015974682,
+        "default_ap_mean": 0.68271484375,
+        "default_ap_sem": 0.012610965409200769,
+        "tuned_ap_3seed_mean": 0.6963125,
+        "tuned_ap_3seed_sem": 0.012125587265632058,
+        "delta_tuned_vs_default": 0.013597656249999979,
+        "delta_tuned_vs_linear": -0.07700390624999998,
+        "chosen_cfgs": [
+          {
+            "fold": 1,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.6876262095385676
+          },
+          {
+            "fold": 2,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6833996986914602
+          },
+          {
+            "fold": 3,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.6848194214876034
+          },
+          {
+            "fold": 4,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6669345514807162
+          },
+          {
+            "fold": 5,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.6849345342630855
+          }
+        ]
+      }
+    },
+    "N2pc": {
+      "ub_base": {
+        "linear_l2_mean": 0.7192708094202427,
+        "linear_l2_sem": 0.014013846904147975,
+        "default_ap_mean": 0.6881094198802012,
+        "default_ap_sem": 0.012696568910555971,
+        "tuned_ap_3seed_mean": 0.7000642455508836,
+        "tuned_ap_3seed_sem": 0.013314965385890774,
+        "delta_tuned_vs_default": 0.0119548256706824,
+        "delta_tuned_vs_linear": -0.01920656386935904,
+        "chosen_cfgs": [
+          {
+            "fold": 1,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.6606002335141185
+          },
+          {
+            "fold": 2,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.6804997442203048
+          },
+          {
+            "fold": 3,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.666639356457782
+          },
+          {
+            "fold": 4,
+            "lr": 0.0003,
+            "wd": 0.001,
+            "dropout": 0.15,
+            "inner_val_auc": 0.6730011487711023
+          },
+          {
+            "fold": 5,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6654431545988198
+          }
+        ]
+      },
+      "reve_large": {
+        "linear_l2_mean": 0.7100549773383864,
+        "linear_l2_sem": 0.01329207298430276,
+        "default_ap_mean": 0.6785208834282725,
+        "default_ap_sem": 0.012424218044710127,
+        "tuned_ap_3seed_mean": 0.6959938379202518,
+        "tuned_ap_3seed_sem": 0.012224427502456529,
+        "delta_tuned_vs_default": 0.017472954491979276,
+        "delta_tuned_vs_linear": -0.014061139418134583,
+        "chosen_cfgs": [
+          {
+            "fold": 1,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6733116574121901
+          },
+          {
+            "fold": 2,
+            "lr": 0.001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6723805527435284
+          },
+          {
+            "fold": 3,
+            "lr": 0.0003,
+            "wd": 0.001,
+            "dropout": 0.15,
+            "inner_val_auc": 0.6677240894931771
+          },
+          {
+            "fold": 4,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6847642905931649
+          },
+          {
+            "fold": 5,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.6620665244469736
+          }
+        ]
+      },
+      "luna_huge": {
+        "linear_l2_mean": 0.6356163430525495,
+        "linear_l2_sem": 0.010270895100067571,
+        "default_ap_mean": 0.574121910679791,
+        "default_ap_sem": 0.009059502191130017,
+        "tuned_ap_3seed_mean": 0.5884744848531042,
+        "tuned_ap_3seed_sem": 0.007982204591392688,
+        "delta_tuned_vs_default": 0.014352574173313148,
+        "delta_tuned_vs_linear": -0.047141858199445386,
+        "chosen_cfgs": [
+          {
+            "fold": 1,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.5655058001893939
+          },
+          {
+            "fold": 2,
+            "lr": 0.001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.5861916432739798
+          },
+          {
+            "fold": 3,
+            "lr": 0.0001,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.5782180215651765
+          },
+          {
+            "fold": 4,
+            "lr": 0.001,
+            "wd": 0.05,
+            "dropout": 0.35,
+            "inner_val_auc": 0.5854695833116744
+          },
+          {
+            "fold": 5,
+            "lr": 0.0003,
+            "wd": 0.01,
+            "dropout": 0.25,
+            "inner_val_auc": 0.5793704718876872
+          }
+        ]
+      }
+    }
+  },
+  "total_elapsed_s": 10652.12878941602
+}

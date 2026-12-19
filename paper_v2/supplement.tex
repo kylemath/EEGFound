@@ -584,6 +584,29 @@ $8.0\text{-s}$ Context Slice & \textbf{0.824} ($+0.005$) & \textbf{0.810} ($+0.0
 }
 \end{table}
 
+\clearpage
+\section*{Table S17: Tuned Multi-Seed Inner-GroupKFold \emph{AttentivePoolProbe} Ablation ($N = 40$)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Batch B Fairness Audit: Default Untuned vs.\ Inner-3-Fold \emph{GroupKFold}-Tuned 3-Seed \emph{AttentivePoolProbe} vs.\ Closed-Form $L_2$ Linear Probe ($N = 40$, Railed-Guarded).} Across all six task--model cells, tuning $(\mathrm{lr}, \mathrm{wd}, \mathrm{dropout})$ via inner 3-fold \emph{GroupKFold} with 3-seed ensembling lifts \emph{AttentivePoolProbe} consistently by $+0.012$ to $+0.018$, yet exact closed-form $L_2$ spatiotemporal linear probing still outperforms in every cell ($+0.014$ to $+0.077$).}
+\label{tab:s17_tuned_ap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Task & Encoder & Default AP (Untuned) & Tuned AP (3-Seed Inner-CV) & $\Delta$ (Tuned vs.\ Default) & Closed-Form $L_2$ Linear & $\Delta$ (Tuned vs.\ Linear) \\
+\midrule
+\emph{P3} & Universal-Brain (85.4M) & $0.782 \pm 0.013$ & $0.800 \pm 0.015$ & $+0.018$ & $\mathbf{0.819 \pm 0.013}$ & $-0.019$ \\
+\emph{P3} & REVE-Large (390.1M) & $0.764 \pm 0.012$ & $0.779 \pm 0.014$ & $+0.015$ & $\mathbf{0.795 \pm 0.014}$ & $-0.016$ \\
+\emph{P3} & LUNA-Huge (311.8M) & $0.683 \pm 0.013$ & $0.696 \pm 0.012$ & $+0.014$ & $\mathbf{0.773 \pm 0.013}$ & $-0.077$ \\
+\midrule
+\emph{N2pc} & Universal-Brain (85.4M) & $0.688 \pm 0.013$ & $0.700 \pm 0.013$ & $+0.012$ & $\mathbf{0.719 \pm 0.014}$ & $-0.019$ \\
+\emph{N2pc} & REVE-Large (390.1M) & $0.679 \pm 0.012$ & $0.696 \pm 0.012$ & $+0.018$ & $\mathbf{0.710 \pm 0.013}$ & $-0.014$ \\
+\emph{N2pc} & LUNA-Huge (311.8M) & $0.574 \pm 0.009$ & $0.589 \pm 0.008$ & $+0.014$ & $\mathbf{0.636 \pm 0.010}$ & $-0.047$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \bibliographystyle{apalike}
 \bibliography{references}
 
