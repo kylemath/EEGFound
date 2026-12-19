@@ -493,6 +493,37 @@ N2pc: CMS/DRL / CAR / P9--P10 & -- & 12{,}807 & -- & 0.693 / 0.693 / 0.693 & 0.7
 }
 \end{table}
 
+\clearpage
+\section*{Table S14: Universal-Brain Scaling Ladder and Pooled-$768\text{-D}$ INLP Regularization Sweep ($N = 40$)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Universal-Brain Model-Scale Sensitivity (\emph{P3} vs.\ \emph{N2pc}) and Five-Fold Ridge-INLP Regularization Sweep on Pooled $768\text{-D}$ \emph{P3} Embeddings ($N = 40$).} All runs apply the uniform $>500~\mu\text{V}$ spherical-spline guard. In Panel~A, \emph{P3} scales monotonically with backbone width while brief \emph{N2pc} remains flat across a $6\times$ increase in flattened token dimensionality. In Panel~B, increasing Ridge penalty $\alpha$ inside iterative Euclidean INLP rapidly drives out-of-fold linear VEOG decodability down to the negative intercept-only null floor (baseline rank-0: $R^2 = +0.814$, pooled $r = +0.926$, $\rho = +0.880$, within-participant mean $r = +0.885$, $\rho = +0.650$).}
+\label{tab:s14_scaling_inlp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Universal-Brain Scaling Ladder ($N = 40$, Five-Fold Cross-Participant AUROC, $\mathrm{mean} \pm \mathrm{SEM}$)}} \\
+\midrule
+Checkpoint & Flattened Dim & \multicolumn{2}{c}{\emph{P3} Cross AUROC (Elapsed s)} & \multicolumn{2}{c}{\emph{N2pc} Cross AUROC (Elapsed s)} & Regime \\
+\midrule
+\texttt{ub\_xtiny} & 7{,}680 & \multicolumn{2}{c}{$0.803 \pm 0.014$ (50.6~s)} & \multicolumn{2}{c}{$0.725 \pm 0.015$ (93.2~s)} & Fastest; matches base on N2pc \\
+\texttt{ub\_tiny} & 11{,}520 & \multicolumn{2}{c}{$0.808 \pm 0.013$ (62.6~s)} & \multicolumn{2}{c}{$0.719 \pm 0.014$ (99.4~s)} & +0.005 on P3 vs.\ xtiny \\
+\texttt{ub\_small} & 23{,}040 & \multicolumn{2}{c}{$0.815 \pm 0.013$ (105.3~s)} & \multicolumn{2}{c}{$0.725 \pm 0.015$ (164.8~s)} & +0.012 on P3 vs.\ xtiny \\
+\texttt{ub\_base} & 46{,}080 & \multicolumn{2}{c}{$0.819 \pm 0.013$ (214.0~s)} & \multicolumn{2}{c}{$0.719 \pm 0.014$ (319.3~s)} & +0.016 on P3; flat on N2pc \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Five-Fold Ridge-INLP $\alpha$ Sweep on Pooled $768\text{-D}$ Universal-Brain \emph{P3} (Unseen VEOG $R^2$ / Pooled $r$ / Within-Sub $r$)}} \\
+\midrule
+INLP $\alpha$ & Rank 0 (Base) & Rank 2 & Rank 4 & Rank 8 & Rank 16 & Rank 32 \\
+\midrule
+$\alpha = 100$ & $+0.814 / +0.926 / +0.885$ & $+0.803 / +0.913 / +0.850$ & $+0.666 / +0.856 / +0.779$ & $+0.543 / +0.782 / +0.707$ & $+0.339 / +0.640 / +0.575$ & $+0.088 / +0.371 / +0.336$ \\
+$\alpha = 1{,}000$ & $+0.814 / +0.926 / +0.885$ & $+0.604 / +0.820 / +0.742$ & $+0.406 / +0.689 / +0.624$ & $+0.167 / +0.475 / +0.431$ & $-0.045 / +0.133 / +0.161$ & $-0.072 / -0.161 / -0.121$ \\
+$\alpha = 5{,}000$ & $+0.814 / +0.926 / +0.885$ & $+0.376 / +0.668 / +0.603$ & $+0.130 / +0.432 / +0.389$ & $-0.060 / +0.082 / +0.119$ & $-0.069 / -0.157 / -0.086$ & $-0.052 / -0.150 / +0.011$ \\
+$\alpha = 50{,}000$ & $+0.814 / +0.926 / +0.885$ & $-0.009 / +0.214 / +0.213$ & $-0.075 / -0.102 / -0.078$ & $-0.054 / -0.115 / +0.098$ & $-0.052 / -0.004 / -0.025$ & $-0.061 / -0.026 / +0.000$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \bibliographystyle{apalike}
 \bibliography{references}
 
