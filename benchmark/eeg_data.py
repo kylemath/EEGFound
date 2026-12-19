@@ -218,6 +218,8 @@ def load_erpcore_task(
     task: str,
     subjects: list[int] | None = None,
     data_root: Path = ERP_CORE_ROOT,
+    guard_railed_channels: bool = True,
+    railed_std_uv: float = 500.0,
 ) -> list[SubjectRecording]:
     """Load multi-subject ERP CORE task (P3, N170, ERN, or LRP)."""
     assert task in ERP_CORE_CANONICAL, f"Unknown ERP CORE task: {task}"
@@ -361,6 +363,32 @@ def load_erpcore_task(
         raw_scalp = raw_full.copy().pick(scalp_chs)
         raw_scalp, mni_pos = _standardize_eeg_montage(raw_scalp)
 
+        railed_repaired: list[str] = []
+        if guard_railed_channels:
+            raw_hp = raw_scalp.copy().filter(0.1, None, verbose=False)
+            ch_stds_uv = np.std(raw_hp.get_data(), axis=1) * 1e6
+            bads = [
+                ch for ch, s_uv in zip(raw_scalp.ch_names, ch_stds_uv)
+                if s_uv > railed_std_uv and ch not in ("P9", "P10")
+            ]
+            if len(bads) > 6 and "P9" in raw_scalp.ch_names and "P10" in raw_scalp.ch_names:
+                raw_m = (
+                    raw_scalp.copy()
+                    .set_eeg_reference(["P9", "P10"], projection=False, verbose=False)
+                    .filter(0.1, None, verbose=False)
+                )
+                stds_m = np.std(raw_m.get_data(), axis=1) * 1e6
+                bads_m = [
+                    ch for ch, s_uv in zip(raw_scalp.ch_names, stds_m)
+                    if s_uv > railed_std_uv and ch not in ("P9", "P10")
+                ]
+                bads = bads_m if len(bads_m) <= 6 else []
+            if bads:
+                raw_scalp = raw_scalp.copy()
+                raw_scalp.info["bads"] = list(bads)
+                raw_scalp.interpolate_bads(reset_bads=True, verbose=False)
+                railed_repaired = list(bads)
+
         recordings.append(
             SubjectRecording(
                 subject_id=sub_name,
@@ -376,6 +404,7 @@ def load_erpcore_task(
                     "is_neuralbench_test": sub_num in NEURALBENCH_TEST_SUBJECTS,
                     "seen_in_ub_pretrain": cfg["seen_in_ub_pretrain"]
                     and (sub_num not in NEURALBENCH_TEST_SUBJECTS),
+                    "railed_channels_repaired": railed_repaired,
                 },
             )
         )

@@ -324,8 +324,8 @@ def extract_fm_features(
     n_trials, n_chans, n_times = X_all.shape
 
     # Adaptive batch size for giant models / long sequences on MPS
-    if family == "ub" and context_sec is not None and context_sec >= 8.0:
-        eff_bs = min(batch_size, 8)
+    if context_sec is not None and context_sec >= 8.0:
+        eff_bs = min(batch_size, 8 if family in ("ub", "cbramod", "labram") else 4)
     elif model_key in ("reve_large", "reve_large_rand") and n_chans * (n_times // 200) > 64:
         eff_bs = min(batch_size, 12)
     elif model_key in ("luna_huge", "luna_huge_rand"):
@@ -339,13 +339,19 @@ def extract_fm_features(
     )
     load_s = time.perf_counter() - t_load0
 
-    # Target patch slice indices when using 8-second context window for UB
+    # Uniform target patch slice indices when using context_sec (e.g., 8.0 s) across ALL 5 FM families
     ctx_patch_slice = None
-    if family == "ub" and context_sec is not None:
-        ctx_offset_s = round(((context_sec - duration) / 2.0) * 2.0) / 2.0
-        p0 = int(round(ctx_offset_s * 2.0))
-        p1 = p0 + max(1, int(round(duration * 2.0)))
-        ctx_patch_slice = (p0, p1)
+    if context_sec is not None and context_sec > duration + 1e-6:
+        ctx_start_s = (context_sec - duration) / 2.0
+        if family == "ub":
+            patch_dur_s = 0.5
+        elif family == "luna":
+            patch_dur_s = float(spec["kwargs"]["patch_size"]) / float(spec["sfreq"])
+        else:  # reve, cbramod, labram (all 1.0 s patches)
+            patch_dur_s = 1.0
+        p0 = int(round(ctx_start_s / patch_dur_s))
+        n_tgt = max(1, int(round(duration / patch_dur_s)))
+        ctx_patch_slice = (p0, p0 + n_tgt)
 
     t_inf0 = time.perf_counter()
     mean_chunks = []
@@ -384,6 +390,11 @@ def extract_fm_features(
                 toks_4d = out["features"]  # (B, C, n_patches, D)
                 if toks_4d.ndim == 3:
                     toks_4d = toks_4d.unsqueeze(2)
+                if ctx_patch_slice is not None:
+                    p0, p1 = ctx_patch_slice
+                    p0 = max(0, min(p0, toks_4d.shape[2] - 1))
+                    p1 = max(p0 + 1, min(p1, toks_4d.shape[2]))
+                    toks_4d = toks_4d[:, :, p0:p1, :]
                 feat_mean = toks_4d.mean(dim=(1, 2))
                 n_tp = toks_4d.shape[2]
                 if n_chans <= 32 and n_tp <= 2:
@@ -403,6 +414,11 @@ def extract_fm_features(
                     xb = torch.nn.functional.pad(xb, (0, ps - rem))
                 out = model(xb, pos=pb, return_features=True)
                 toks_3d = out["features"]  # (B, n_patches, Q*D)
+                if ctx_patch_slice is not None:
+                    p0, p1 = ctx_patch_slice
+                    p0 = max(0, min(p0, toks_3d.shape[1] - 1))
+                    p1 = max(p0 + 1, min(p1, toks_3d.shape[1]))
+                    toks_3d = toks_3d[:, p0:p1, :]
                 feat_mean = toks_3d.mean(dim=1)
                 feat_struct = toks_3d.reshape(bs, -1)  # preserves every 156 ms patch!
                 if return_tokens_for_attn:
@@ -413,6 +429,11 @@ def extract_fm_features(
                 toks_4d = out["features"]  # (B, C, n_patches, 200)
                 if toks_4d.ndim == 3:
                     toks_4d = toks_4d.unsqueeze(2)
+                if ctx_patch_slice is not None:
+                    p0, p1 = ctx_patch_slice
+                    p0 = max(0, min(p0, toks_4d.shape[2] - 1))
+                    p1 = max(p0 + 1, min(p1, toks_4d.shape[2]))
+                    toks_4d = toks_4d[:, :, p0:p1, :]
                 feat_mean = toks_4d.mean(dim=(1, 2))
                 n_tp = toks_4d.shape[2]
                 if n_chans <= 32 and n_tp <= 2:
@@ -426,6 +447,11 @@ def extract_fm_features(
             elif family == "labram":
                 out = model(xb, ch_names=labram_ch_names, return_features=True)
                 toks_4d = out["tokens"]  # (B, C, n_patches, 200)
+                if ctx_patch_slice is not None:
+                    p0, p1 = ctx_patch_slice
+                    p0 = max(0, min(p0, toks_4d.shape[2] - 1))
+                    p1 = max(p0 + 1, min(p1, toks_4d.shape[2]))
+                    toks_4d = toks_4d[:, :, p0:p1, :]
                 feat_mean = toks_4d.mean(dim=(1, 2))
                 n_tp = toks_4d.shape[2]
                 if n_chans <= 32 and n_tp <= 2:

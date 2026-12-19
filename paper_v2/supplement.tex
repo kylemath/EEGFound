@@ -550,6 +550,40 @@ Slide-50ms AUROC COM & 373.6 & 408.5 & 441.0 & 468.6 & 497.5 & 519.9 (\textbf{0.
 }
 \end{table}
 
+\clearpage
+\section*{Table S16: Uniform Railed-Channel Guard, Motor-Imagery Token Pooling ($X_{\mathrm{mean}}$ vs.\ $X_{\mathrm{struct}}$), and Uniform $8.0\text{-s}$ Context Slicing}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Batch A Fairness and Robustness Audits: Shared $>500~\mu\text{V}$ Railed Guard, \emph{EEGBCI} 21-Ch Raw/CSD Pooling \& LaBraM $60\text{-Hz}$ Notch, and Uniform $8.0\text{-s}$ Context Slicing Across All Five Foundation Models.} Panel~A confirms that moving the exact $0.1\text{-Hz}$ high-passed spherical-spline guard into \texttt{benchmark/eeg\_data.py} preserves Stage-1 \emph{P3} and \emph{N2pc} ($N = 40$) rankings ($\Delta \le 0.006$). Panel~B ($N = 20$ unseen holdout, 5-fold within-holdout CV) demonstrates that global average pooling ($X_{\mathrm{mean}}$) discards substantial motor-imagery information across every encoder (e.g., CBraMod $+0.226$ on raw, $+0.103$ on CSD). Panel~C shows that $8.0\text{-s}$ surrounding context sliced to the central $1.0\text{-s}$ event patch lifts REVE-Large ($+0.015$) and Universal-Brain ($+0.005$) while hurting CBraMod ($-0.033$) and LUNA-Huge ($-0.016$).}
+\label{tab:s16_batchA}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Uniform $>500~\mu\text{V}$ Guard Stage-1 Check ($N = 40$, \emph{P3}: 4 Sensors; \emph{N2pc}: 3 Sensors; \emph{N170}: sub-029 Oz; \emph{MMN}: None)}} \\
+\midrule
+Task & Canonical MVPA & UB-Base & REVE-Large & LUNA-Huge & CBraMod & LaBraM (notch60) \\
+\midrule
+\emph{P3} Guarded & $0.738 \pm 0.015$ & $0.819 \pm 0.013$ & $0.795 \pm 0.014$ & $0.773 \pm 0.013$ & $0.728 \pm 0.015$ & $0.646 \pm 0.013$ \\
+\emph{N2pc} Guarded & $0.693 \pm 0.013$ & $0.719 \pm 0.014$ & $0.710 \pm 0.013$ & $0.636 \pm 0.010$ & $0.667 \pm 0.012$ & $0.609 \pm 0.009$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: \emph{EEGBCI} 21-Ch Raw vs.\ CSD Token Pooling ($N = 20$ Holdout; $X_{\mathrm{mean}}$ / $X_{\mathrm{struct}}$ AUROC, incl.\ LaBraM $60\text{-Hz}$ Notch)}} \\
+\midrule
+Condition & UB-Base & REVE-Large & LUNA-Huge & CBraMod & LaBraM (notch60) & Pooling Effect \\
+\midrule
+21-Ch Raw & 0.636 / 0.673 & 0.667 / 0.747 & 0.676 / 0.806 & 0.600 / \textbf{0.826} & 0.522 / 0.575 & $+0.037$ to $+0.226$ \\
+21-Ch CSD & 0.571 / 0.611 & 0.557 / 0.569 & 0.514 / 0.580 & 0.555 / \textbf{0.658} & 0.528 / 0.549 & $+0.012$ to $+0.103$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel C: Uniform $8.0\text{-s}$ Context Slicing on \emph{P3} ($N = 40$; $1.0\text{-s} \rightarrow 8.0\text{-s}$ Sliced Central $1.0\text{-s}$ Event Patch)}} \\
+\midrule
+Metric & UB-Base & REVE-Large & LUNA-Huge & CBraMod & LaBraM (notch60) & Dissociation \\
+\midrule
+Native $1.0\text{-s}$ & 0.819 & 0.795 & 0.773 & 0.728 & 0.646 & -- \\
+$8.0\text{-s}$ Context Slice & \textbf{0.824} ($+0.005$) & \textbf{0.810} ($+0.015$) & 0.757 ($-0.016$) & 0.696 ($-0.033$) & 0.642 ($-0.005$) & Long-ctx helps UB/REVE \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \bibliographystyle{apalike}
 \bibliography{references}
 
