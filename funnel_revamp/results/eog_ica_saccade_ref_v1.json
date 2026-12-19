@@ -1,0 +1,196 @@
+{
+  "device": "mps",
+  "P3_railed_repaired": {
+    "sub-009": [
+      "PO8"
+    ],
+    "sub-030": [
+      "Fp1"
+    ],
+    "sub-035": [
+      "PO3"
+    ],
+    "sub-039": [
+      "Oz"
+    ]
+  },
+  "P3_ocular_cleaning_comparison": {
+    "uncleaned": {
+      "fp12_rms_uv": 44.99321746826172,
+      "pz_300_600_diff_uv_mean": 6.107509995117187,
+      "pz_300_600_diff_uv_sem": 0.638205076071421,
+      "canonical_mvpa_cross_mean": 0.7384296875,
+      "canonical_mvpa_cross_sem": 0.014500319203338177,
+      "ub_base_cross_mean": 0.8190703124999998,
+      "ub_base_cross_sem": 0.012970650431790146
+    },
+    "eog_reg_0p3_30_orig": {
+      "fp12_rms_uv": 19.269554138183594,
+      "pz_300_600_diff_uv_mean": 6.581898121875001,
+      "pz_300_600_diff_uv_sem": 0.6401642284738251,
+      "canonical_mvpa_cross_mean": 0.7408828125,
+      "canonical_mvpa_cross_sem": 0.014924286569711925
+    },
+    "eog_reg_0p1_30_matched": {
+      "fp12_rms_uv": 19.210420608520508,
+      "pz_300_600_diff_uv_mean": 6.610209803125,
+      "pz_300_600_diff_uv_sem": 0.6399868526264755,
+      "canonical_mvpa_cross_mean": 0.7387265624999999,
+      "canonical_mvpa_cross_sem": 0.01553286895477606
+    },
+    "eog_reg_0p1_75_matched_cont": {
+      "fp12_rms_uv": 19.243528366088867,
+      "pz_300_600_diff_uv_mean": 6.610996315625,
+      "pz_300_600_diff_uv_sem": 0.6396794114070784,
+      "canonical_mvpa_cross_mean": 0.7386640625,
+      "canonical_mvpa_cross_sem": 0.015551545038111677,
+      "ub_base_cross_mean": 0.8169531250000001,
+      "ub_base_cross_sem": 0.013617127104897916
+    },
+    "eog_reg_0p1_75_matched_blinkwin": {
+      "fp12_rms_uv": 20.826868057250977,
+      "pz_300_600_diff_uv_mean": 6.515554909375,
+      "pz_300_600_diff_uv_sem": 0.6051850778755985,
+      "canonical_mvpa_cross_mean": 0.7370703125,
+      "canonical_mvpa_cross_sem": 0.01594744295918937,
+      "ub_base_cross_mean": 0.8157812499999999,
+      "ub_base_cross_sem": 0.01369853399030618
+    },
+    "ica_fastica_eog": {
+      "mean_components_excluded": 1.975,
+      "fp12_rms_uv": 14.044031143188477,
+      "pz_300_600_diff_uv_mean": 6.632806165625,
+      "pz_300_600_diff_uv_sem": 0.6031404705054831,
+      "canonical_mvpa_cross_mean": 0.72724609375,
+      "canonical_mvpa_cross_sem": 0.014697959492922267,
+      "ub_base_cross_mean": 0.80610546875,
+      "ub_base_cross_sem": 0.013546072293425162
+    }
+  },
+  "P3_reference_comparison": {
+    "cms_drl_native": {
+      "canonical_mvpa_cross_mean": 0.7384296875,
+      "canonical_mvpa_cross_sem": 0.014500319203338177,
+      "ub_base_cross_mean": 0.8190703124999998,
+      "ub_base_cross_sem": 0.012970650431790146
+    },
+    "car": {
+      "canonical_mvpa_cross_mean": 0.7384296875,
+      "canonical_mvpa_cross_sem": 0.014500319203338177,
+      "ub_base_cross_mean": 0.8180156249999999,
+      "ub_base_cross_sem": 0.013057276964235425
+    },
+    "p9_p10": {
+      "canonical_mvpa_cross_mean": 0.7384296875,
+      "canonical_mvpa_cross_sem": 0.014500319203338177,
+      "ub_base_cross_mean": 0.815609375,
+      "ub_base_cross_sem": 0.013188153873615167
+    }
+  },
+  "N2pc_railed_repaired": {
+    "sub-029": [
+      "F8"
+    ],
+    "sub-030": [
+      "F8"
+    ],
+    "sub-032": [
+      "P4"
+    ]
+  },
+  "N2pc_ocular_cleaning_comparison": {
+    "uncleaned": {
+      "fp12_rms_uv": 26.077781677246094,
+      "canonical_mvpa_cross_mean": 0.6932663069867718,
+      "canonical_mvpa_cross_sem": 0.012937389685862999,
+      "ub_base_cross_mean": 0.7192708094202427,
+      "ub_base_cross_sem": 0.014013846904147975
+    },
+    "eog_reg_0p3_30_orig": {
+      "fp12_rms_uv": 28.17010498046875,
+      "canonical_mvpa_cross_mean": 0.6323951333573429,
+      "canonical_mvpa_cross_sem": 0.01228019967967428
+    },
+    "eog_reg_0p1_30_matched": {
+      "fp12_rms_uv": 30.27943229675293,
+      "canonical_mvpa_cross_mean": 0.6378630947899183,
+      "canonical_mvpa_cross_sem": 0.01267596055414888
+    },
+    "eog_reg_0p1_75_matched_cont": {
+      "fp12_rms_uv": 30.18450927734375,
+      "canonical_mvpa_cross_mean": 0.6386533020067305,
+      "canonical_mvpa_cross_sem": 0.012618408790183446,
+      "ub_base_cross_mean": 0.6774959693679606,
+      "ub_base_cross_sem": 0.01167125192306305
+    },
+    "eog_reg_0p1_75_matched_blinkwin": {
+      "fp12_rms_uv": 31.458404541015625,
+      "canonical_mvpa_cross_mean": 0.6389741096646112,
+      "canonical_mvpa_cross_sem": 0.012521628634759164,
+      "ub_base_cross_mean": 0.6778336758294797,
+      "ub_base_cross_sem": 0.01219294050026709
+    },
+    "ica_fastica_eog": {
+      "mean_components_excluded": 2.1,
+      "fp12_rms_uv": 15.805991172790527,
+      "canonical_mvpa_cross_mean": 0.6494411822811995,
+      "canonical_mvpa_cross_sem": 0.011823855537919991,
+      "ub_base_cross_mean": 0.6685587505680184,
+      "ub_base_cross_sem": 0.012167406688580365
+    }
+  },
+  "N2pc_reference_comparison": {
+    "cms_drl_native": {
+      "canonical_mvpa_cross_mean": 0.6932663069867718,
+      "canonical_mvpa_cross_sem": 0.012937389685862999,
+      "ub_base_cross_mean": 0.7192708094202427,
+      "ub_base_cross_sem": 0.014013846904147975
+    },
+    "car": {
+      "canonical_mvpa_cross_mean": 0.6932663069867718,
+      "canonical_mvpa_cross_sem": 0.012937389685862999,
+      "ub_base_cross_mean": 0.7198798062692782,
+      "ub_base_cross_sem": 0.014154176159949666
+    },
+    "p9_p10": {
+      "canonical_mvpa_cross_mean": 0.6932663069867718,
+      "canonical_mvpa_cross_sem": 0.012937389685862999,
+      "ub_base_cross_mean": 0.7084980361360408,
+      "ub_base_cross_sem": 0.013524600711318821
+    }
+  },
+  "n2pc_saccade_rejected": {
+    "all_trials": {
+      "pct_trials_retained": 100.0,
+      "n_trials": 12807,
+      "n_subjects": 40,
+      "canonical_mvpa_cross_mean": 0.6932663069867718,
+      "canonical_mvpa_cross_sem": 0.012937389685862999,
+      "ub_base_cross_mean": 0.7192708094202427,
+      "ub_base_cross_sem": 0.014013846904147975,
+      "pure_heog_cross_auroc": 0.6785999784926966
+    },
+    "heog_lt_32uv": {
+      "pct_trials_retained": 77.75435308815491,
+      "n_trials": 9958,
+      "n_subjects": 40,
+      "canonical_mvpa_cross_mean": 0.6697092679099406,
+      "canonical_mvpa_cross_sem": 0.012159525942311138,
+      "ub_base_cross_mean": 0.6859883498935885,
+      "ub_base_cross_sem": 0.012300647656932449,
+      "pure_heog_cross_auroc": 0.6497894457195494
+    },
+    "heog_lt_16uv": {
+      "pct_trials_retained": 20.395096431638947,
+      "n_trials": 2612,
+      "n_subjects": 40,
+      "canonical_mvpa_cross_mean": 0.567096610253469,
+      "canonical_mvpa_cross_sem": 0.017053508666621333,
+      "ub_base_cross_mean": 0.6276672496730693,
+      "ub_base_cross_sem": 0.01520944902498907,
+      "pure_heog_cross_auroc": 0.5579975389543674
+    }
+  },
+  "total_elapsed_s": 5223.75993624999,
+  "_unit_fix_note": "Divided fp12_rms_uv and pz_300_600_diff_uv_* by 1e6 because extract_erpcore_human_epochs already returns uV."
+}

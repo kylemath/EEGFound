@@ -458,6 +458,41 @@ Summary of the five-fold out-of-fold ($N = 40$) white-box, erasure, adaptation, 
 \clearpage
 \input{../funnel_revamp/tex/tab_S2_fig7_per_subject_full.tex}
 
+\clearpage
+\section*{Table S13: Passband-Matched Ocular Cleaning, Saccade-Rejected \emph{N2pc}, and Reference-Scheme Sensitivity ($N = 40$)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Full-$N=40$ Railed-Guarded Ocular Cleaning, Saccade Rejection, and Reference-Scheme Audit on \emph{P3} and \emph{N2pc}.} All runs apply the uniform $>500~\mu\text{V}$ spherical-spline guard (\emph{P3}: sub-009 PO8, sub-030 Fp1, sub-035 PO3, sub-039 Oz; \emph{N2pc}: sub-029 F8, sub-030 F8, sub-032 P4). Blink-window OLS fits $\beta$ exclusively on $|z| > 2.5\,\mathrm{SD}$ EOG samples. Canonical MVPA re-references internally inside \texttt{extract\_erpcore\_human\_epochs}, explaining its identical reference-scheme column; Universal-Brain receives the re-referenced waveform directly. Note that \emph{N2pc} uncleaned Fp1/Fp2 RMS ($26.1~\mu\text{V}$) rises slightly under continuous bipolar subtraction ($30.2~\mu\text{V}$) while task-locked inflation drops sharply; FastICA lowers Fp1/Fp2 RMS cleanly to $15.8~\mu\text{V}$.}
+\label{tab:s13_eog_ica_ref}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Ocular Cleaning Comparison (Cross-Participant 5-Fold AUROC, $\mathrm{mean} \pm \mathrm{SEM}$)}} \\
+\midrule
+Cleaning Mode & P3 Fp1/2 ($\mu$V) & P3 Pz ($\mu$V) & P3 MVPA & P3 UB-Base & N2pc MVPA & N2pc UB-Base \\
+\midrule
+Uncleaned & 45.0 & $+6.11 \pm 0.64$ & $0.738 \pm 0.015$ & $0.819 \pm 0.013$ & $0.693 \pm 0.013$ & $0.719 \pm 0.014$ \\
+Orig.\ 0.3--30~Hz EOG Reg. & 19.3 & $+6.58 \pm 0.64$ & $0.741 \pm 0.015$ & -- & $0.632 \pm 0.012$ & -- \\
+Matched 0.1--30~Hz EOG Reg. & 19.2 & $+6.61 \pm 0.64$ & $0.739 \pm 0.016$ & -- & $0.638 \pm 0.013$ & -- \\
+Matched 0.1--75~Hz EOG Reg. (cont.) & 19.2 & $+6.61 \pm 0.64$ & $0.739 \pm 0.016$ & $0.817 \pm 0.014$ & $0.639 \pm 0.013$ & $0.677 \pm 0.012$ \\
+Matched 0.1--75~Hz Blink-Win ($>2.5\,\mathrm{SD}$) & 20.8 & $+6.52 \pm 0.61$ & $0.737 \pm 0.016$ & $0.816 \pm 0.014$ & $0.639 \pm 0.013$ & $0.678 \pm 0.012$ \\
+FastICA EOG ($2.0 / 2.1$ comps excl.) & 14.0 & $+6.63 \pm 0.60$ & $0.727 \pm 0.015$ & $0.806 \pm 0.014$ & $0.649 \pm 0.012$ & $0.669 \pm 0.012$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Saccade-Rejected \emph{N2pc} ($[-200, 600]\text{~ms}$ Bipolar HEOG) and Reference Schemes}} \\
+\midrule
+Condition / Reference & Trials Kept & $N_{\mathrm{tr}}$ & Pure HEOG & MVPA & UB-Base & Notes \\
+\midrule
+N2pc All Trials & 100.0\% & 12{,}807 & 0.679 & $0.693 \pm 0.013$ & $0.719 \pm 0.014$ & Uncleaned baseline \\
+N2pc $|{\mathrm{HEOG}}| < 32~\mu\text{V}$ & 77.8\% & 9{,}958 & 0.650 & $0.670 \pm 0.012$ & $0.686 \pm 0.012$ & Standard saccade filter \\
+N2pc $|{\mathrm{HEOG}}| < 16~\mu\text{V}$ & 20.4\% & 2{,}612 & 0.558 & $0.567 \pm 0.017$ & $0.628 \pm 0.015$ & Strict saccade-free subset \\
+\midrule
+P3: CMS/DRL / CAR / P9--P10 & -- & 8{,}000 & -- & 0.738 / 0.738 / 0.738 & 0.819 / 0.818 / 0.816 & Invariant ($\Delta \le 0.003$) \\
+N2pc: CMS/DRL / CAR / P9--P10 & -- & 12{,}807 & -- & 0.693 / 0.693 / 0.693 & 0.719 / 0.720 / 0.708 & Mild posterior dip at P9/P10 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \bibliographystyle{apalike}
 \bibliography{references}
 
