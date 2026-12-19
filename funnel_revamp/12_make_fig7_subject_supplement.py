@@ -418,7 +418,7 @@ def _make_tiled_plate(
     pos_b = outer[1].get_position(fig)
     fig.text(
         pos_b.x0, pos_b.y1 + 0.010,
-        f"B   Time–Frequency Induced Spectral Power at {ch_label}  (−200 to 1000 ms, 2–56 Hz; dotted = 8 & 13 Hz; shared color scale: ±{_fmt_lim(ersp_vlim)} dB/SD)",
+        f"B   Time–Frequency Total Morlet Power at {ch_label}  (−200 to 1000 ms, 2–56 Hz; dotted = 8 & 13 Hz; shared color scale: ±{_fmt_lim(ersp_vlim)} dB/SD)",
         fontsize=8.5, fontweight="bold", color=col_dark, ha="left", va="bottom",
     )
 
@@ -632,7 +632,7 @@ def _make_quantitative_analysis_figure(stats_j: dict) -> None:
     axD.set_ylim(0.55, 1.85)
     axD.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
     axD.set_ylabel("Normalized Parietal Gradient RMS")
-    axD.set_title("Native 500-ms Reaction-Time Gradient Seam Pinning (N = 40)")
+    axD.set_title("Native 500-ms Patch-Uniform Temporal Gradient Envelope (N = 40)")
     axD.legend(loc="upper right", ncol=1, fontsize=6.5)
 
     _save(fig, "figS5_fig7_individual_subject_analysis")
@@ -703,17 +703,15 @@ def main() -> None:
             "ch": "Oz",
             "wf": wf_c, "ersp": ersp_c, "topo": topo_c,
             "wf_ylim": (-y_c, y_c), "ersp_vlim": e_c, "topo_vlim": t_c,
-            "color": col_alpha, "topo_label": "Induced 8–13 Hz", "topo_unit": "dB/SD",
+            "color": col_alpha, "topo_label": "Total 8–13 Hz", "topo_unit": "dB/SD",
         },
     ]
 
-    # 1. Single-page panoramic 360-tile atlas (all 3 rows x 3 domains x 40 subjects!)
-    _make_panoramic_all3_plate(cards, times_ms, freqs_hz, info)
-
-    # 2. High-res full-page tiled plates for each Figure 7 row (S2, S3, S4)
+    # NOTE: 360-tile panoramic figS1 dropped per review (unreadable duplicate of S1-S3).
+    # Keep readable full-page tiled plates (S2->S1, S3->S2, S4->S3) + quantitative S5->S4!
     _make_tiled_plate(
         stem="figS2_fig7A_p300_node_n40_tiles",
-        plate_title="Supplement Figure S2 (Figure 7A) — Composite P300 Decision Node Across All Individual Participants (N = 40)",
+        plate_title="Supplement Figure S1 (Figure 7A) — Composite P300 Decision Node Across All Individual Participants (N = 40)",
         wf_sub=wf_a, ersp_sub=ersp_a, topo_sub=topo_a,
         times_ms=times_ms, freqs_hz=freqs_hz, info=info,
         wf_color=col_ub, ch_label="Pz", topo_label="Evoked 300–600 ms", topo_unit="μV/SD",
@@ -721,7 +719,7 @@ def main() -> None:
     )
     _make_tiled_plate(
         stem="figS3_fig7B_sae_blink_n40_tiles",
-        plate_title="Supplement Figure S3 (Figure 7B) — Zero-Peek SAE Blink Latent Across All Individual Participants (N = 40)",
+        plate_title="Supplement Figure S2 (Figure 7B) — Zero-Peek SAE Blink Latent Across All Individual Participants (N = 40)",
         wf_sub=wf_b, ersp_sub=ersp_b, topo_sub=topo_b,
         times_ms=times_ms, freqs_hz=freqs_hz, info=info,
         wf_color=col_blink, ch_label="Fp1", topo_label="Evoked 0–1000 ms", topo_unit="μV/SD",
@@ -729,16 +727,16 @@ def main() -> None:
     )
     _make_tiled_plate(
         stem="figS4_fig7C_sae_alpha_n40_tiles",
-        plate_title="Supplement Figure S4 (Figure 7C) — Zero-Peek SAE Posterior Alpha Latent Across All Individual Participants (N = 40)",
+        plate_title="Supplement Figure S3 (Figure 7C) — Zero-Peek SAE Posterior Alpha Latent Across All Individual Participants (N = 40)",
         wf_sub=wf_c, ersp_sub=ersp_c, topo_sub=topo_c,
         times_ms=times_ms, freqs_hz=freqs_hz, info=info,
-        wf_color=col_alpha, ch_label="Oz", topo_label="Induced 8–13 Hz", topo_unit="dB/SD",
+        wf_color=col_alpha, ch_label="Oz", topo_label="Total 8–13 Hz", topo_unit="dB/SD",
         wf_ylim=(-y_c, y_c), ersp_vlim=e_c, topo_vlim=t_c,
     )
 
-    # 3. Quantitative Individual-Subject Analysis Figure (S5)
+    # Quantitative Individual-Subject Analysis Figure (now S4)
     _make_quantitative_analysis_figure(stats_j)
-    print("All Figure F7 individual-subject supplement figures generated cleanly!", flush=True)
+    print("Readable Figure F7 individual-subject supplement figures (S1–S4; panoramic dropped) generated cleanly!", flush=True)
 
 
 if __name__ == "__main__":

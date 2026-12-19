@@ -15,7 +15,7 @@ Executes four strictly leak-free cross-participant analyses:
          zero-overlap FM across all N = 40 participants.
   2. Full N = 40 5-Fold Out-of-Fold Standardized Ocular Erasure (Oblique Mahalanobis LEACE r = 2 vs.
      Standardized INLP r = 2, 8, 16, 32) on P3 (VEOG) across Universal-Brain (768-D),
-     REVE-Large (1280-D), and CBraMod (200-D).
+     REVE-Large (1216-D), and CBraMod (200-D).
   3. Full N = 40 Swap-Controlled Causal Activation Patching Inside Universal-Brain (Blocks 1..12,
      20 counterfactual pairs/subject = 800 balanced pairs total for P300 & VEOG, using out-of-fold
      probes fit strictly on each fold's 32 training participants).
@@ -775,7 +775,7 @@ def run_part2_n40_5fold_ocular_erasure(recs_p3: list[SubjectRecording]) -> dict[
     veog_p3, heog_p3 = extract_eog_ptp_from_bids(recs_p3, "P3", tmin=0.0, duration=1.0)
     out: dict[str, Any] = {}
 
-    for model_key, width_d in [("ub_base", 768), ("reve_large", 1280), ("cbramod", 200)]:
+    for model_key, width_d in [("ub_base", 768), ("reve_large", 1216), ("cbramod", 200)]:
         t0 = time.time()
         spec = FM_SPECS[model_key]
         fam = spec["family"]
@@ -1380,14 +1380,14 @@ def _vec_ws_corr(Z: np.ndarray, target: np.ndarray, subs: np.ndarray) -> np.ndar
     return out
 
 
-def _within_sub_corr_per_sub(a: np.ndarray, b: np.ndarray, subs: np.ndarray) -> dict[str, float]:
-    out: dict[str, float] = {}
+def _within_sub_corr_per_sub(a: np.ndarray, b: np.ndarray, subs: np.ndarray) -> dict[str, float | None]:
+    out: dict[str, float | None] = {}
     for sb in sorted(np.unique(subs)):
         m = (subs == sb) & np.isfinite(a) & np.isfinite(b)
         if m.sum() >= 6 and np.std(a[m]) > 1e-12 and np.std(b[m]) > 1e-12:
             out[str(sb)] = float(np.corrcoef(a[m], b[m])[0, 1])
         else:
-            out[str(sb)] = 0.0
+            out[str(sb)] = None
     return out
 
 
@@ -1776,7 +1776,7 @@ def run_part4_n40_5fold_inverse_ica_and_whitebox(recs_p3: list[SubjectRecording]
     print("  [Step 4.4] Extracting REVE-Large tokens, 5-Fold probes & causal band-stop...", flush=True)
     reve, _ = _build_fm_model("reve_large", n_chans=30, n_times=200, device=device)
     reve.eval()
-    reve_flat = np.zeros((n_total, 30 * 1280), dtype=np.float32)
+    reve_flat = np.zeros((n_total, 30 * 1216), dtype=np.float32)
     actual_reve_dim = None
     with torch.no_grad():
         for i in range(0, n_total, 24):
@@ -2377,9 +2377,9 @@ def run_part4_n40_5fold_inverse_ica_and_whitebox(recs_p3: list[SubjectRecording]
     alpha_r_veog_sub = _within_sub_corr_per_sub(oof_sae_alpha_z, veog_bids, s_all)
     p300_r_pz_sub = _within_sub_corr_per_sub(oof_sae_p300_z, pz_p300_all, s_all)
 
-    bl_rv_arr = np.array([blink_r_veog_sub[sb] for sb in u_subs], dtype=np.float64)
-    al_ra_arr = np.array([alpha_r_alp_sub[sb] for sb in u_subs], dtype=np.float64)
-    al_rv_arr = np.array([alpha_r_veog_sub[sb] for sb in u_subs], dtype=np.float64)
+    bl_rv_arr = np.array([blink_r_veog_sub[sb] for sb in u_subs if blink_r_veog_sub[sb] is not None], dtype=np.float64)
+    al_ra_arr = np.array([alpha_r_alp_sub[sb] for sb in u_subs if alpha_r_alp_sub[sb] is not None], dtype=np.float64)
+    al_rv_arr = np.array([alpha_r_veog_sub[sb] for sb in u_subs if alpha_r_veog_sub[sb] is not None], dtype=np.float64)
 
     # Pooled within-subject demeaned correlations across all 8,000 OOF trials (comparable to 01_stage1_summary.json)
     def _pooled_ws_r(a: np.ndarray, b: np.ndarray) -> float:

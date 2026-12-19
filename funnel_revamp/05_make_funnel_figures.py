@@ -526,10 +526,9 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     pw350 = c10["preresponse_windows"]["pre_350ms"]
     pw400 = c10["preresponse_windows"]["pre_400ms"]
 
-    x_c = np.arange(5)
+    x_c = np.arange(4)
     w_bar = 0.24
     c_vals_mvpa = [
-        pw350["Canonical_MVPA"]["cross_auroc"],
         pw350["Canonical_MVPA"]["cross_auroc"],
         pw400["Canonical_MVPA"]["cross_auroc"],
         rtm["Canonical_MVPA"]["cross_auroc"],
@@ -537,13 +536,11 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     ]
     c_sems_mvpa = [
         _sem_from_dict(pw350["Canonical_MVPA"].get("cross_per_sub")),
-        _sem_from_dict(pw350["Canonical_MVPA"].get("cross_per_sub")),
         _sem_from_dict(pw400["Canonical_MVPA"].get("cross_per_sub")),
         _sem_from_dict(rtm["Canonical_MVPA"].get("cross_per_sub")),
         _sem_from_dict(p3["classical"]["Human_MVPA_LDA"]["cross_40sub"].get("per_subject_auroc")),
     ]
     c_vals_psd = [
-        pw350["Matched_Linear_PSD"]["cross_auroc"],
         pw350["Matched_Linear_PSD"]["cross_auroc"],
         pw400["Matched_Linear_PSD"]["cross_auroc"],
         rtm["Matched_Linear_PSD"]["cross_auroc"],
@@ -551,22 +548,19 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     ]
     c_sems_psd = [
         _sem_from_dict(pw350["Matched_Linear_PSD"].get("cross_per_sub")),
-        _sem_from_dict(pw350["Matched_Linear_PSD"].get("cross_per_sub")),
         _sem_from_dict(pw400["Matched_Linear_PSD"].get("cross_per_sub")),
         _sem_from_dict(rtm["Matched_Linear_PSD"].get("cross_per_sub")),
         _sem_from_dict(p3["classical"]["Matched_MVPA_PSD_LR"]["cross_40sub"].get("per_subject_auroc")),
     ]
     c_vals_ub = [
         pw350["UB_Base"]["cross_auroc"],
-        pr["UB_shift_m150_p350_1tok"]["cross_auroc"],
-        pr["UB_shift_m100_p400_1tok"]["cross_auroc"],
+        pw400["UB_Base"]["cross_auroc"],
         rtm["UB_Base"]["cross_auroc"],
         p3["foundation_models_frozen"]["ub_base"]["struct_cross_40sub"]["auroc_mean"],
     ]
     c_sems_ub = [
         _sem_from_dict(pw350["UB_Base"].get("cross_per_sub")),
-        _sem_from_dict(pr["UB_shift_m150_p350_1tok"].get("per_subject_cross")),
-        _sem_from_dict(pr["UB_shift_m100_p400_1tok"].get("per_subject_cross")),
+        _sem_from_dict(pw400["UB_Base"].get("cross_per_sub")),
         _sem_from_dict(rtm["UB_Base"].get("cross_per_sub")),
         _sem_from_dict(p3["foundation_models_frozen"]["ub_base"]["struct_cross_40sub"].get("per_subject_auroc")),
     ]
@@ -574,7 +568,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     for off, skey, vals, sems, lbl_ov in [
         (-w_bar, "canonical_mvpa", c_vals_mvpa, c_sems_mvpa, "Canonical MVPA ([0, Cutoff] ms)"),
         (0.0, "matched_linear_psd", c_vals_psd, c_sems_psd, "Matched Linear & Spectral ([0, Cutoff] ms)"),
-        (+w_bar, "universal_brain", c_vals_ub, c_sems_ub, "Universal-Brain"),
+        (+w_bar, "universal_brain", c_vals_ub, c_sems_ub, "Universal-Brain (0–Cutoff Zero-Mask)"),
     ]:
         st = MODELS[skey]
         ax.bar(
@@ -582,25 +576,38 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
             color=tint(st.color, 0.80), edgecolor="#222222", linewidth=0.7,
             error_kw=ekw, label=lbl_ov, zorder=2,
         )
+    # Overlay UB shifted 500-ms single-token markers (± SEM) and 60-ms cosine taper diamonds (point mean; no per-sub SEM stored)
+    ax.errorbar(
+        [0 + w_bar - 0.06, 1 + w_bar - 0.06],
+        [pr["UB_shift_m150_p350_1tok"]["cross_auroc"], pr["UB_shift_m100_p400_1tok"]["cross_auroc"]],
+        yerr=[
+            _sem_from_dict(pr["UB_shift_m150_p350_1tok"].get("per_subject_cross")),
+            _sem_from_dict(pr["UB_shift_m100_p400_1tok"].get("per_subject_cross")),
+        ],
+        fmt="s", markersize=5.4, color=MODELS["universal_brain"].color,
+        markerfacecolor=tint(MODELS["universal_brain"].color, 0.35),
+        markeredgecolor=MODELS["universal_brain"].color, markeredgewidth=1.3,
+        ecolor="#222222", elinewidth=0.95, capsize=2.0, zorder=5,
+        label="UB Shifted 500-ms Token (± SEM)",
+    )
     ax.scatter(
-        [0 + w_bar, 2 + w_bar],
+        [0 + w_bar + 0.06, 1 + w_bar + 0.06],
         [pr["ub_base_cosine_taper_0_350ms"]["cross_auroc"], pr["ub_base_cosine_taper_0_400ms"]["cross_auroc"]],
-        marker="D", s=46, facecolor="#FFFFFF", edgecolor=MODELS["universal_brain"].color, linewidth=1.6, zorder=5,
-        label="Universal-Brain (0–Cutoff 60 ms Cosine Taper)",
+        marker="D", s=44, facecolor="#FFFFFF", edgecolor=MODELS["universal_brain"].color, linewidth=1.6, zorder=5,
+        label="UB 60-ms Cosine Taper (Mean Only)",
     )
     ax.axhline(0.50, color="#666666", linestyle=":", linewidth=0.85)
     ax.set_xticks(x_c)
     ax.set_xticklabels([
-        "≤350 ms Cutoff\n(0–350 Zero-Mask)",
-        "≤350 ms Cutoff\n(UB [-150, +350] ms)",
-        "≤400 ms Cutoff\n(UB [-100, +400] ms)",
+        "≤350 ms Cutoff\n(vs. [0, 350] ms)",
+        "≤400 ms Cutoff\n(vs. [0, 400] ms)",
         "1:1 RT-Matched\n(ΔRT = 0 ms)",
         "Full [0, 1000] ms\nEpoch",
-    ], fontsize=6.6)
+    ], fontsize=6.9)
     ax.set_ylabel("Cross-Participant P3 Area Under Curve (± SEM)")
-    ax.set_ylim(0.46, 0.95)
+    ax.set_ylim(0.46, 0.96)
     ax.grid(axis="y", alpha=0.20, linewidth=0.6)
-    ax.legend(loc="upper left", ncol=2, fontsize=5.8)
+    ax.legend(loc="upper left", ncol=2, fontsize=5.6)
     ax.set_title("Pre-Response Step-Ringing Resolution and 1:1 Reaction-Time Matching", loc="left", pad=6)
     _panel(ax, "C")
 
@@ -628,7 +635,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
             ],
         ),
         (
-            "Universal-Brain (Frozen Convex L2 Ridge)",
+            "Universal-Brain (Frozen L2 Logistic Probe)",
             "o", "-", MODELS["universal_brain"].color, MODELS["universal_brain"].color, 2.0,
             [
                 (0, b4["frozen_fms_eog_regressed"]["ub_base"]["auroc_mean"], b4["frozen_fms_eog_regressed"]["ub_base"]["auroc_sem"]),
@@ -647,7 +654,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
             ],
         ),
         (
-            "CBraMod (Frozen Convex L2 Ridge)",
+            "CBraMod (Frozen L2 Logistic Probe)",
             MODELS["cbramod"].marker, ":", MODELS["cbramod"].color, "#FFFFFF", 1.5,
             [
                 (0, b4["frozen_fms_eog_regressed"]["cbramod"]["auroc_mean"], b4["frozen_fms_eog_regressed"]["cbramod"]["auroc_sem"]),
@@ -667,13 +674,15 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
             ],
         ),
     ]
-    for lbl, mk, ls, col, mfc, lw, pts in series_d:
+    dodge_x = np.linspace(-0.22, 0.22, len(series_d))
+    for s_idx, (lbl, mk, ls, col, mfc, lw, pts) in enumerate(series_d):
         ms_sz = 7.6 if mk == "*" else 5.8
+        dx = float(dodge_x[s_idx])
         for standalone_x in (0, 3):
             px = [pt for pt in pts if pt[0] == standalone_x]
             if px:
                 ax.errorbar(
-                    [px[0][0]], [px[0][1]], yerr=[px[0][2]], marker=mk, linestyle="none",
+                    [px[0][0] + dx], [px[0][1]], yerr=[px[0][2]], marker=mk, linestyle="none",
                     color=col, markerfacecolor=mfc, markeredgewidth=1.25, markersize=ms_sz, capsize=1.9, elinewidth=0.95,
                 )
         pn = [pt for pt in pts if pt[0] in (1, 2)]
@@ -686,7 +695,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     # Overlay Agent 2's N2pc 100-ms Sub-Patch Stride & Control 2's Exact-L2-Initialized LoRA on cleaned P3!
     ub_s100 = j8["experiment1_focal_transients"]["N2pc"]["universal_brain"]["dense_stride_100ms_7offsets_30ch"]["cross_40sub"]
     ax.errorbar(
-        [1.11], [ub_s100["auroc_mean"]], yerr=[ub_s100["auroc_sem"]],
+        [1.14], [ub_s100["auroc_mean"]], yerr=[ub_s100["auroc_sem"]],
         marker="D", linestyle="none", color=MODELS["universal_brain"].color,
         markerfacecolor="#FFF3E0", markeredgecolor="#222222", markeredgewidth=1.1,
         markersize=6.2, capsize=1.9, elinewidth=0.95, zorder=6,
@@ -694,7 +703,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     )
     ub_ex_lora = j10["control2_head_vs_lora_ablation_p3_eogreg"]["exact_l2_init_plus_lora"]
     ax.errorbar(
-        [0.12], [ub_ex_lora["auroc_mean"]], yerr=[ub_ex_lora["auroc_sem"]],
+        [0.30], [ub_ex_lora["auroc_mean"]], yerr=[ub_ex_lora["auroc_sem"]],
         marker="P", linestyle="none", color=MODELS["universal_brain"].color,
         markerfacecolor="#FFFFFF", markeredgecolor=MODELS["universal_brain"].color, markeredgewidth=1.35,
         markersize=6.4, capsize=1.9, elinewidth=0.95, zorder=6,
@@ -710,11 +719,11 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
         "Passive MMN\n(N = 8 Holdout)",
     ], fontsize=6.6)
     ax.set_ylabel("Cross-Participant Area Under Curve (± SEM)")
-    ax.set_xlim(-0.32, 3.35)
+    ax.set_xlim(-0.38, 3.40)
     ax.set_ylim(0.56, 0.90)
     ax.grid(True, alpha=0.20, linewidth=0.6)
     ax.legend(loc="upper right", ncol=1, fontsize=5.6)
-    ax.set_title("Cleaned Fine-Tuning, Convex L2 Probing, and Sub-Patch Stride", loc="left", pad=6)
+    ax.set_title("Cleaned Fine-Tuning, L2 Logistic Probing, and Sub-Patch Stride", loc="left", pad=6)
     _panel(ax, "D")
 
     _save(fig, "figF2_stage1b_hardware_montage_timing")
@@ -836,7 +845,7 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
     rsb_clean = pm["Cleaned_Textbook_ERP"]["r_sb_mean"]
     rsb_grid = np.linspace(0.65, 1.0, 100)
     ax.plot(rsb_grid, np.sqrt(rsb_grid * rsb_clean), color="#555555", linestyle="--", linewidth=1.1, label="Independent-Error Attenuation Bound")
-    ax.axvline(rsb_clean, color=MODELS["textbook_cleaned"].color, linestyle=":", linewidth=1.3, label=rf"Cleaned Univariate Pz Anchor ($r_{{\mathrm{{SB}}}} = {rsb_clean:.3f}$)")
+    ax.axvline(rsb_clean, color=MODELS["textbook_cleaned"].color, linestyle=":", linewidth=1.3, label="Cleaned Univariate Pz Anchor")
 
     st_raw = MODELS["textbook_raw"]
     ax.scatter(
@@ -1118,29 +1127,54 @@ def make_figF5_stage3_between_five_fms() -> None:
     sem_cb = np.asarray(c5["cbramod_spectral_proj"]["gain_sem"], dtype=np.float64)
 
     ax.axvspan(0.5, 8.0, color=MODELS["canonical_mvpa"].color, alpha=0.11, label="Delta and Theta Band (0.5–8 Hz)")
-    ax.axhline(1.0, color="#555555", linestyle="--", linewidth=1.0, label="Unity Reference (Random / Median = 1.0)")
+    ax.axhline(1.0, color="#555555", linestyle="--", linewidth=1.0, label="Unity Reference (Ratio / Median = 1.0)")
     ax.axvline(50.0, color="#555555", linestyle=":", linewidth=0.95, alpha=0.75)
     ax.axvline(60.0, color="#555555", linestyle=":", linewidth=0.95, alpha=0.75)
 
-    for fx, gx, sx, col, lw, lbl in [
-        (f_ub, gain_ub, sem_ub, MODELS["universal_brain"].color, 2.0, "Universal-Brain Input Conv. (÷ Random, N = 128 ± SEM)"),
-        (f_rv, gain_rv, sem_rv, MODELS["reve_large"].color, 1.75, "REVE-Large Linear Patch Stem (÷ Random, N = 1,216 ± SEM)"),
-        (f_cb, gain_cb, sem_cb, MODELS["cbramod"].color, 1.65, "CBraMod Fourier Stem (1–75 Hz, N = 200 ± SE)"),
-    ]:
-        ax.fill_between(fx, gx - sx, gx + sx, color=col, alpha=0.14, linewidth=0.0, zorder=2)
-        ax.errorbar(
-            fx, gx, yerr=sx, color=col, linewidth=lw,
-            elinewidth=0.72, capsize=1.35, capthick=0.70, alpha=0.93,
-            label=lbl, zorder=3,
-        )
+    # Smooth transfer curve for 9-tap UB conv0 (22.2 Hz Rayleigh resolution -> mark 5 independent knots!)
+    ax.fill_between(f_ub, gain_ub - sem_ub, gain_ub + sem_ub, color=MODELS["universal_brain"].color, alpha=0.13, linewidth=0.0, zorder=2)
+    h_ub = ax.plot(f_ub, gain_ub, color=MODELS["universal_brain"].color, linewidth=2.0, label="Universal-Brain 9-Tap Conv. / Random (N = 128)", zorder=3)[0]
+    knot_freqs = np.array([1.5625, 22.2, 44.4, 66.7, 88.9])
+    knot_idx = [int(np.argmin(np.abs(f_ub - kf))) for kf in knot_freqs]
+    ax.errorbar(
+        f_ub[knot_idx], gain_ub[knot_idx], yerr=sem_ub[knot_idx],
+        fmt="o", markersize=4.4, color=MODELS["universal_brain"].color,
+        elinewidth=1.0, capsize=2.0, capthick=0.9, zorder=4,
+        label="UB Independent Rayleigh Knots (Δf = 22.2 Hz)",
+    )
+
+    # REVE-Large 1,216 linear patch kernels / random init
+    ax.fill_between(f_rv, gain_rv - sem_rv, gain_rv + sem_rv, color=MODELS["reve_large"].color, alpha=0.14, linewidth=0.0, zorder=2)
+    ax.errorbar(
+        f_rv, gain_rv, yerr=sem_rv, color=MODELS["reve_large"].color, linewidth=1.65,
+        elinewidth=0.65, capsize=1.2, capthick=0.65, alpha=0.93,
+        label="REVE-Large Patch Stem / Random (N = 1,216, Left)", zorder=3,
+    )
+
+    # CBraMod Fourier stem on twin right axis (median-normalized L2 norm != Pretrained/Random ratio!)
+    ax_cb = ax.twinx()
+    ax_cb.spines["top"].set_visible(False)
+    ax_cb.spines["right"].set_visible(True)
+    ax_cb.spines["right"].set_color(MODELS["cbramod"].color)
+    ax_cb.fill_between(f_cb, gain_cb - sem_cb, gain_cb + sem_cb, color=MODELS["cbramod"].color, alpha=0.12, linewidth=0.0, zorder=1)
+    h_cb = ax_cb.errorbar(
+        f_cb, gain_cb, yerr=sem_cb, color=MODELS["cbramod"].color, linewidth=1.55, linestyle="--",
+        elinewidth=0.65, capsize=1.2, capthick=0.65, alpha=0.90,
+        label="CBraMod Fourier Stem / Median (N = 200, Right)", zorder=3,
+    )
+    ax_cb.set_ylim(0.0, 2.95)
+    ax_cb.set_ylabel("CBraMod Median-Norm. Gain (± SE)", color=MODELS["cbramod"].color, fontsize=7.6)
+    ax_cb.tick_params(axis="y", colors=MODELS["cbramod"].color, labelsize=7.0)
 
     ax.set_xlim(1, 95)
     ax.set_ylim(0.0, 2.95)
     ax.set_xlabel("Frequency (Hertz)")
-    ax.set_ylabel("Normalized First-Layer Filter Gain (± SEM)")
+    ax.set_ylabel("Pretrained / Random Filter Gain (± SEM)")
     ax.grid(axis="y", alpha=0.20, linewidth=0.6)
-    ax.legend(loc="upper left", ncol=2, fontsize=5.8)
-    ax.set_title("First-Layer Pretrained Spectral Filter Imprints (± Vertical Filter SEM)", loc="left", pad=6)
+    hd_a, lb_a = ax.get_legend_handles_labels()
+    hd_cb, lb_cb = ax_cb.get_legend_handles_labels()
+    ax.legend(hd_a + hd_cb, lb_a + lb_cb, loc="upper left", ncol=2, fontsize=5.3)
+    ax.set_title("First-Layer Pretrained Spectral Filter Imprints (Twin Axis for CBraMod)", loc="left", pad=6)
     _panel(ax, "A")
 
     ax = axes[0, 1]
@@ -1220,7 +1254,7 @@ def make_figF5_stage3_between_five_fms() -> None:
     x_inlp = np.array([2.2, 3.2, 4.2, 5.2, 6.2])
     for mk, st, dim_txt in [
         ("ub_base", MODELS["universal_brain"], "768 Dimensions"),
-        ("reve_large", MODELS["reve_large"], "1280 Dimensions"),
+        ("reve_large", MODELS["reve_large"], "1216 Dimensions"),
         ("cbramod", MODELS["cbramod"], "200 Dimensions"),
     ]:
         ev_b = soe40[mk]["base_unmodified"]
@@ -1264,7 +1298,7 @@ def make_figF5_stage3_between_five_fms() -> None:
     ax.set_ylim(-0.18, 1.24)
     ax.grid(True, alpha=0.20, linewidth=0.6)
     ax.legend(handles=hd_d, loc="upper right", ncol=1, fontsize=6.0)
-    ax.set_title("Encoder-Width Law: Five-Fold Oblique LEACE Versus Nullspace Sweep (N = 40)", loc="left", pad=6)
+    ax.set_title("Post-Hoc Linear Ocular Erasure Across Pretrained Residual Streams (N = 40)", loc="left", pad=6)
     _panel(ax, "D")
 
     _save(fig, "figF5_stage3_between_five_fms")
@@ -1285,32 +1319,7 @@ def make_figF6_stage4_universal_brain_deepdive() -> None:
     fig = plt.figure(figsize=(14.2, 7.7), constrained_layout=True)
     gs = fig.add_gridspec(2, 2, height_ratios=[1.02, 1.0])
 
-    sub_a = gs[0, 0].subgridspec(1, 2, width_ratios=[1.18, 1.02], wspace=0.26)
-    ax_a = fig.add_subplot(sub_a[0, 0])
-    times = np.asarray(pd_["times_ms"])
-    tgm = np.asarray(pd_["tgm_cross_auroc"])
-    tgm_cmap = LinearSegmentedColormap.from_list(
-        "white_to_red",
-        ["#FFFFFF", "#FEE5D9", "#FCAE91", "#FB6A4A", "#DE2D26", "#A50F15", "#67000D"],
-    )
-    im = ax_a.imshow(
-        tgm, origin="lower", extent=[times[0], times[-1], times[0], times[-1]],
-        cmap=tgm_cmap, vmin=0.50, vmax=0.65, aspect="equal",
-    )
-    ax_a.axhline(0, color="k", linewidth=0.75, linestyle="--", alpha=0.65)
-    ax_a.axvline(0, color="k", linewidth=0.75, linestyle="--", alpha=0.65)
-    ax_a.axhline(500, color=MODELS["universal_brain"].color, linewidth=1.3, linestyle=":", alpha=0.95)
-    ax_a.axvline(500, color=MODELS["universal_brain"].color, linewidth=1.3, linestyle=":", alpha=0.95)
-    ax_a.plot([times[0], times[-1]], [times[0], times[-1]], color="k", linewidth=0.65, alpha=0.45)
-    cb = fig.colorbar(im, ax=ax_a, fraction=0.046, pad=0.03)
-    cb.set_ticks([0.50, 0.55, 0.60, 0.65])
-    cb.set_label("Area Under Curve", fontsize=7.2)
-    ax_a.set_xlabel("Testing Time (Milliseconds)")
-    ax_a.set_ylabel("Training Time (Milliseconds)")
-    ax_a.set_title("Temporal Generalization (P3)", loc="left", fontsize=8.8, pad=6)
-    _panel(ax_a, "A", x=-0.18, y=1.12)
-
-    ax_cka = fig.add_subplot(sub_a[0, 1])
+    ax_cka = fig.add_subplot(gs[0, 0])
     cka_keys = d2["platonic_cka"]["keys"]
     cka_mat = np.asarray(d2["platonic_cka"]["matrix"])
     def _cka(k1: str, k2: str) -> float:
@@ -1324,13 +1333,14 @@ def make_figF6_stage4_universal_brain_deepdive() -> None:
     ]
     y_ck = np.arange(len(cka_pairs))
     for yi, (_, val, col) in enumerate(cka_pairs):
-        ax_cka.barh(yi, val, height=0.62, color=col, edgecolor="#222222", linewidth=0.65)
+        ax_cka.barh(yi, val, height=0.60, color=col, edgecolor="#222222", linewidth=0.65)
     ax_cka.set_yticks(y_ck)
-    ax_cka.set_yticklabels([p[0] for p in cka_pairs], fontsize=6.3)
-    ax_cka.set_xlabel("Debiased Linear CKA")
+    ax_cka.set_yticklabels([p[0] for p in cka_pairs], fontsize=7.1)
+    ax_cka.set_xlabel(r"Debiased Linear CKA ($\mathrm{HSIC}_1$, P3)")
     ax_cka.set_xlim(0.0, 0.86)
     ax_cka.grid(axis="x", alpha=0.20, linewidth=0.6)
-    ax_cka.set_title("Debiased Platonic CKA", loc="left", fontsize=8.8, pad=6)
+    ax_cka.set_title("Debiased Platonic CKA Alignment Inside Universal-Brain", loc="left", pad=6)
+    _panel(ax_cka, "A")
 
     sub_b_out = gs[0, 1].subgridspec(2, 1, height_ratios=[0.10, 0.90], hspace=0.05)
     ax_b_hdr = fig.add_subplot(sub_b_out[0, 0])
@@ -1374,12 +1384,12 @@ def make_figF6_stage4_universal_brain_deepdive() -> None:
     ls_ub = [r["layer"] for r in ub_rows]
     h1 = ax.plot(ls_ub, [r["p3_cross_auroc"] for r in ub_rows], marker="o", linestyle="-", color=MODELS["universal_brain"].color, linewidth=2.0, markersize=5.0, label="P3 Oddball Target AUROC (8-Region, Left Axis)")[0]
     h2 = ax.plot(ls_ub, [r["rt_fast_slow_auroc"] for r in ub_rows], marker="s", linestyle="-", color=CONCEPT_COLORS["motor_rt"], linewidth=1.9, markersize=4.8, label="Fast vs. Slow Reaction-Time AUROC (Left Axis)")[0]
-    h3 = ax2.plot(ls_ub, [r["pz_erp_r2"] for r in ub_rows], marker="v", linestyle=":", color=CONCEPT_COLORS["pz_waveform"], linewidth=2.0, markersize=5.2, label="Canonical Electrode Pz Waveform R² (Right Axis)")[0]
+    h3 = ax2.plot(ls_ub, [r["pz_erp_r2"] for r in ub_rows], marker="v", linestyle=":", color=CONCEPT_COLORS["pz_waveform"], linewidth=2.0, markersize=5.2, label="Pz 300–600 ms Mean Amplitude R² (Right Axis)")[0]
     ax.set_xticks(ls_ub)
     ax.set_xticklabels(["Stem"] + [str(b) for b in range(1, 13)], fontsize=7.1)
     ax.set_xlabel("Universal-Brain Representation Stage (Stem and Transformer Blocks 1–12)")
     ax.set_ylabel("Cross-Participant Group-Mean AUROC (N = 40)")
-    ax2.set_ylabel("Canonical Electrode Pz Variance Explained (R²)", color=CONCEPT_COLORS["pz_waveform"])
+    ax2.set_ylabel("Pz 300–600 ms Mean Amplitude R²", color=CONCEPT_COLORS["pz_waveform"])
     ax.set_ylim(0.58, 0.85)
     ax2.set_ylim(0.00, 0.24)
     ax.grid(True, alpha=0.20, linewidth=0.6)
@@ -1445,7 +1455,7 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
         3, 3, subplot_spec=outer[0], hspace=0.45, wspace=0.29, width_ratios=[1.15, 1.15, 0.72]
     )
     bot_gs = gridspec.GridSpecFromSubplotSpec(
-        1, 3, subplot_spec=outer[1], wspace=0.30, width_ratios=[1.14, 1.04, 0.96]
+        1, 2, subplot_spec=outer[1], wspace=0.28, width_ratios=[1.05, 1.0]
     )
 
     rows = [
@@ -1493,7 +1503,7 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
         ax1.set_xlim(-200, 1000)
         ax1.set_ylim(2, 56)
         ax1.set_ylabel("Frequency (Hz)")
-        ax1.set_title(f"Induced Spectral Power ({ch})", fontsize=8.7)
+        ax1.set_title(f"Morlet Time–Frequency Power ({ch})", fontsize=8.7)
         cb = fig.colorbar(im, ax=ax1, pad=0.02, aspect=16)
         cb.set_label("dB/SD", fontsize=7.3)
         if r_i == 2:
@@ -1508,63 +1518,17 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
             t_lbl = "Evoked 0–1000 ms (μV/SD)"
         else:
             tp = d40[f"haufe_{key}_bp30_mean"][:, 2]
-            t_lbl = "Induced 8–13 Hz (dB/SD)"
+            t_lbl = "Total 8–13 Hz (dB/SD)"
         vmt = float(np.abs(tp).max())
         im_t, _ = mne.viz.plot_topomap(tp, info, axes=ax2, show=False, cmap="RdBu_r", vlim=(-vmt, vmt), contours=5, sensors=True)
         ax2.set_title(t_lbl, fontsize=8.2)
         cb_t = fig.colorbar(im_t, ax=ax2, fraction=0.06, pad=0.04)
         cb_t.ax.tick_params(labelsize=6.8)
 
-    # Panel D: Full N = 40 (40/40 Unseen Participants!) State-Dependent Spatial Reweighting During Eye Blinks
-    axD = fig.add_subplot(bot_gs[0, 0])
-    _panel(axD, "D", x=-0.14, y=1.14)
-    rois_meta = [
-        ("prefrontal", "Prefrontal\n(Fp1/Fp2)"),
-        ("frontal", "Frontal\n(F3/Fz/F4)"),
-        ("central", "Central\n(C3/Cz/C4)"),
-        ("parietal", "Parietal\n(P3/Pz/P4)"),
-        ("occipital", "Occipital\n(O1/Oz/O2)"),
-    ]
-    r_dat = p4["state_dependent_nonstationarity_n40"]["blink_rois"]
-    x_r = np.arange(len(rois_meta))
-    w_r = 0.34
-    ekw = {"elinewidth": 1.05, "capsize": 2.2, "ecolor": col_dark}
-
-    lo_m = [r_dat[k]["lo_mean"] for k, _ in rois_meta]
-    lo_s = [r_dat[k]["lo_sem"] for k, _ in rois_meta]
-    hi_m = [r_dat[k]["hi_mean"] for k, _ in rois_meta]
-    hi_s = [r_dat[k]["hi_sem"] for k, _ in rois_meta]
-
-    axD.axhline(1.0, color=col_gray, lw=0.8, ls=":")
-    axD.bar(x_r - w_r / 2, lo_m, yerr=lo_s, width=w_r, color=tint(col_mvpa, 0.72), edgecolor=col_mvpa, lw=0.85, error_kw=ekw, label="Low-Blink Trials (Q1)", zorder=2)
-    axD.bar(x_r + w_r / 2, hi_m, yerr=hi_s, width=w_r, color=tint(col_blink, 0.72), edgecolor=col_blink, lw=0.85, error_kw=ekw, label="High-Blink Trials (Q4)", zorder=2)
-
-    for ri, (rk, _) in enumerate(rois_meta):
-        p_lo = r_dat[rk]["per_sub_lo"]
-        p_hi = r_dat[rk]["per_sub_hi"]
-        for a, b in zip(p_lo, p_hi):
-            axD.plot([x_r[ri] - w_r / 2, x_r[ri] + w_r / 2], [a, b], color=col_dark, alpha=0.14, lw=0.52, zorder=3)
-        axD.scatter(np.full(len(p_lo), x_r[ri] - w_r / 2), p_lo, s=8, color=col_mvpa, edgecolor="#FFFFFF", lw=0.22, alpha=0.85, zorder=4)
-        axD.scatter(np.full(len(p_hi), x_r[ri] + w_r / 2), p_hi, s=8, color=col_blink, edgecolor="#FFFFFF", lw=0.22, alpha=0.85, zorder=4)
-        pv = r_dat[rk]["paired_p"]
-        sym = "***" if pv < 0.001 else ("**" if pv < 0.01 else ("*" if pv < 0.05 else "ns"))
-        y_top = max(max(p_lo), max(p_hi)) + 0.07
-        axD.plot(
-            [x_r[ri] - w_r / 2, x_r[ri] - w_r / 2, x_r[ri] + w_r / 2, x_r[ri] + w_r / 2],
-            [y_top - 0.04, y_top, y_top, y_top - 0.04], color=col_dark, lw=0.8,
-        )
-        axD.text(x_r[ri], y_top + 0.015, sym, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=col_dark)
-
-    axD.set_xticks(x_r)
-    axD.set_xticklabels([lbl for _, lbl in rois_meta], fontsize=6.65)
-    axD.set_ylim(0, 2.34)
-    axD.set_ylabel("Normalized Input Gradient Sensitivity")
-    axD.set_title("State-Dependent Blink Gating (N = 40)", fontsize=8.6)
-    axD.legend(loc="upper right", ncol=1, fontsize=6.1)
-
-    # Panel E: Single-Subject Dual-Domain Superposition Inside P300 Decision Node (N = 40)
-    axE = fig.add_subplot(bot_gs[0, 1])
-    _panel(axE, "E", x=-0.16, y=1.14)
+    # Panel D (ex-E): Single-Subject Dual-Domain Superposition Inside P300 Decision Node (N = 40)
+    # (Old F7D GroupNorm 1/sigma scaling moved to Supplementary Figure figS_groupnorm_blink_scaling)
+    axE = fig.add_subplot(bot_gs[0, 0])
+    _panel(axE, "D", x=-0.14, y=1.14)
     pz_uv = np.array([s["ub_p3"]["pz_300_600_uv"] for s in subs], dtype=np.float64)
     pz_erd = np.array([s["ub_p3"]["pz_ersp_alpha_beta_db"] for s in subs], dtype=np.float64)
     auroc = np.array([s["ub_p3"]["auroc"] for s in subs], dtype=np.float64)
@@ -1580,28 +1544,28 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     sc_e = axE.scatter(
         pz_uv, pz_erd, c=auroc, cmap="viridis",
         vmin=float(np.percentile(auroc, 5)), vmax=float(np.percentile(auroc, 95)),
-        s=34, edgecolor=col_dark, lw=0.52, zorder=4,
+        s=36, edgecolor=col_dark, lw=0.52, zorder=4,
     )
     mx, sx = float(pz_uv.mean()), float(np.std(pz_uv, ddof=1) / math.sqrt(len(pz_uv)))
     my, sy = float(pz_erd.mean()), float(np.std(pz_erd, ddof=1) / math.sqrt(len(pz_erd)))
     axE.errorbar(
         [mx], [my], xerr=[sx], yerr=[sy], fmt="D", color=col_ub,
-        markeredgecolor=col_dark, markeredgewidth=0.85, markersize=6.4,
+        markeredgecolor=col_dark, markeredgewidth=0.85, markersize=6.6,
         ecolor=col_dark, elinewidth=1.15, capsize=2.6, label="Cohort Mean ± SEM", zorder=6,
     )
-    cbE = fig.colorbar(sc_e, ax=axE, pad=0.022, fraction=0.048)
-    cbE.set_label("Out-of-Fold AUROC", fontsize=7.2)
-    cbE.ax.tick_params(labelsize=6.6)
+    cbE = fig.colorbar(sc_e, ax=axE, pad=0.022, fraction=0.044)
+    cbE.set_label("Out-of-Fold AUROC", fontsize=7.4)
+    cbE.ax.tick_params(labelsize=6.8)
     axE.set_xlim(xmin_e, xmax_e)
     axE.set_ylim(ymin_e, ymax_e)
     axE.set_xlabel("Pz Evoked 300–600 ms (μV/SD)")
-    axE.set_ylabel("Pz Induced 8–25 Hz (dB/SD)")
-    axE.set_title("Single-Subject Superposition (N = 40)", fontsize=8.6)
-    axE.legend(loc="upper right", fontsize=6.1)
+    axE.set_ylabel("Pz Total 8–25 Hz Power (dB/SD)")
+    axE.set_title("Single-Subject Dual-Domain Superposition (N = 40)", fontsize=8.8)
+    axE.legend(loc="upper right", fontsize=6.4)
 
-    # Panel F: Spectro-Temporal Alignment Predicts Individual Cross-Participant P300 Decoding (N = 40)
-    axF = fig.add_subplot(bot_gs[0, 2])
-    _panel(axF, "F", x=-0.17, y=1.14)
+    # Panel E (ex-F): Spectro-Temporal Alignment Predicts Individual Cross-Participant P300 Decoding (N = 40)
+    axF = fig.add_subplot(bot_gs[0, 1])
+    _panel(axF, "E", x=-0.14, y=1.14)
     ersp_cos = np.array([s["ub_p3"]["loso_cos_ersp_pz"] for s in subs], dtype=np.float64)
     railed_flag = np.array([len(s["railed_interpolated"]) > 0 for s in subs], dtype=bool)
 
@@ -1618,22 +1582,22 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     axF.plot(xg, yg, color=col_ub, lw=1.75, label="Linear Trend (95% CI)", zorder=2)
     axF.scatter(
         ersp_cos[~railed_flag], auroc[~railed_flag],
-        s=32, color=col_mvpa, edgecolor=col_dark, lw=0.52, alpha=0.88,
+        s=34, color=col_mvpa, edgecolor=col_dark, lw=0.52, alpha=0.88,
         label="Uninterpolated (n = 36)", zorder=4,
     )
     if railed_flag.any():
         axF.scatter(
             ersp_cos[railed_flag], auroc[railed_flag],
-            s=46, marker="D", color=col_blink, edgecolor=col_dark, lw=0.62, alpha=0.95,
+            s=48, marker="D", color=col_blink, edgecolor=col_dark, lw=0.62, alpha=0.95,
             label="Railed Guarded (n = 4)", zorder=5,
         )
     axF.set_xlim(float(ersp_cos.min()) - 0.05, float(ersp_cos.max()) + 0.06)
     axF.set_ylim(0.50, 1.07)
     axF.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
-    axF.set_xlabel("Pz Induced ERSP LOSO Cosine")
+    axF.set_xlabel("Pz Total ERSP LOSO Cosine")
     axF.set_ylabel("Out-of-Fold P300 AUROC")
-    axF.set_title("Spectro-Temporal Alignment vs. Decoding", fontsize=8.6)
-    axF.legend(loc="upper left", fontsize=6.0)
+    axF.set_title("Spectro-Temporal Alignment vs. Decoding (N = 40)", fontsize=8.8)
+    axF.legend(loc="upper left", fontsize=6.4)
 
     _save(fig, "figF7_stage4b_superposition_sae_and_blink_gating")
 
@@ -1690,7 +1654,7 @@ def make_figF8_stage4c_filter_vs_pattern_and_invertibility() -> None:
     axA.axhline(0, color=col_gray, lw=0.75)
     axA.bar(x - 1.5 * w, gt_m, yerr=gt_se, width=w, color=col_dark, error_kw=ekw, label="Ground-Truth Causal Band-Stop (% Gap Drop)")
     axA.bar(x - 0.5 * w, hev_m, yerr=hev_se, width=w, color=col_ub, error_kw=ekw, label="Haufe Forward Evoked Voltage (% Share)")
-    axA.bar(x + 0.5 * w, hin_m, yerr=hin_se, width=w, color=col_ica, error_kw=ekw, label="Haufe Forward Induced Power (% Share)")
+    axA.bar(x + 0.5 * w, hin_m, yerr=hin_se, width=w, color=col_ica, error_kw=ekw, label="Haufe Forward Total Power (% Share)")
     axA.bar(x + 1.5 * w, gr_m, yerr=gr_se, width=w, color=col_reve, error_kw=ekw, label="Exact Backpropagated Gradient (% Share)")
     axA.set_xticks(x)
     axA.set_xticklabels(band_labels, fontsize=7.5)
@@ -1725,7 +1689,7 @@ def make_figF8_stage4c_filter_vs_pattern_and_invertibility() -> None:
         axB.scatter([x_val], [y_val], s=84, marker=mk, color=col, edgecolor=col_dark, lw=0.85, label=lbl, zorder=4)
 
     axB.scatter([], [], s=46, marker="o", facecolor="#FFFFFF", edgecolor=col_dark, lw=1.35, label="Open Symbol: Linear Phase-Locked Voltage Alone")
-    axB.scatter([], [], s=68, marker="o", color=col_dark, label="Filled Symbol: Voltage + Induced Spectral Power (± SEM)")
+    axB.scatter([], [], s=68, marker="o", color=col_dark, label="Filled Symbol: Voltage + Total Spectral Power (± SEM)")
     axB.set_xlim(18, 106)
     axB.set_ylim(0.64, 0.84)
     axB.set_xlabel("Participant-Mean Classical EEG Variance Explained (R², % ± SEM)")
@@ -1772,15 +1736,15 @@ def make_figF8_stage4c_filter_vs_pattern_and_invertibility() -> None:
     c1_off = j10["control1_offgrid_substride_shifts"]
     sh_off = np.asarray(c1_off["P3"]["shifts_ms"], dtype=np.float64)
 
-    axD.plot(sh_ms, sh_ms, color="#444444", linestyle="--", linewidth=1.2, label="Ideal 1:1 Linear Latency Tracking (Slope = 1.00)")
+    axD.plot(sh_ms, sh_ms, color="#444444", linestyle="--", linewidth=1.2, label="Ideal 1:1 Linear Latency Tracking")
 
     lat_series = [
-        (sh_off, c1_off["P3"]["offgrid_unwindowed_com_tracking"], "P300 Off-Grid (+25..225 ms): 50-ms Stride COM (Slope = 0.886)", col_ica, "D", "--", 1.9, "#FFFFFF"),
-        (sh_ms, t_p3["sliding_50ms_unwindowed_500ms_token_com"], "P300 On-Grid (+0..250 ms): 50-ms Stride COM (Slope = 0.868)", col_ica, "o", "-", 2.0, col_ica),
-        (sh_off, c1_off["N170"]["offgrid_cosine_com_tracking"], "N170 Off-Grid (+25..225 ms): 50-ms Cosine COM (Slope = 0.865)", col_purple, "^", "--", 1.8, "#FFFFFF"),
-        (sh_ms, t_n170["sliding_50ms_subpatch_cosine_token_com"], "N170 On-Grid (+0..250 ms): 50-ms Cosine COM (Slope = 0.838)", col_purple, "s", "-.", 1.7, col_purple),
-        (sh_ms, t_p3["native_500ms_input_gradient_window_com"], "P300 Native 500-ms Gradient COM (Slope = 0.022)", col_ub, "o", ":", 1.9, col_ub),
-        (sh_ms, t_n170["native_500ms_input_gradient_window_com"], "N170 Native 500-ms Gradient COM (Slope = 0.019)", MODELS["eog_confound"].color, "D", ":", 1.8, MODELS["eog_confound"].color),
+        (sh_off, c1_off["P3"]["offgrid_unwindowed_com_tracking"], "P300 Off-Grid (+25..225 ms): 50-ms Stride COM", col_ica, "D", "--", 1.9, "#FFFFFF"),
+        (sh_ms, t_p3["sliding_50ms_unwindowed_500ms_token_com"], "P300 On-Grid (+0..250 ms): 50-ms Stride COM", col_ica, "o", "-", 2.0, col_ica),
+        (sh_off, c1_off["N170"]["offgrid_cosine_com_tracking"], "N170 Off-Grid (+25..225 ms): 50-ms Cosine COM", col_purple, "^", "--", 1.8, "#FFFFFF"),
+        (sh_ms, t_n170["sliding_50ms_subpatch_cosine_token_com"], "N170 On-Grid (+0..250 ms): 50-ms Cosine COM", col_purple, "s", "-.", 1.7, col_purple),
+        (sh_ms, t_p3["native_500ms_input_gradient_window_com"], "P300 Native 500-ms Gradient COM", col_ub, "o", ":", 1.9, col_ub),
+        (sh_ms, t_n170["native_500ms_input_gradient_window_com"], "N170 Native 500-ms Gradient COM", MODELS["eog_confound"].color, "D", ":", 1.8, MODELS["eog_confound"].color),
     ]
     for xs_arr, td, lbl, col, mk, ls, lw, mfc in lat_series:
         cm = np.asarray(td["com_mean_ms"], dtype=np.float64)
@@ -2234,10 +2198,10 @@ def make_figF10_operational_decision_flowchart() -> None:
          "0.1–30 Hz zero-pretraining domain leaders"),
         (3, c_ub,   "#FFFFFF", False, [("universal_brain", 0.0)],
          "Universal-Brain (Frozen)",
-         "EOG-reg. · Closed-form L2 ridge (beats SGD head)"),
+         "EOG-reg. · Closed-form L2 logistic (beats SGD)"),
         (4, c_ub,   "#FFFFFF", False, [("universal_brain", 0.0)],
          "Universal-Brain (Frozen)",
-         "EOG-reg. · Convex L2 spatiotemporal ridge"),
+         "EOG-reg. · L2 logistic spatiotemporal probe"),
         (5, c_ub,   "#FFFFFF", False, [("universal_brain", 0.0)],
          "CAR + Universal-Brain",
          "MNI-region readout · Zero interpolation"),
@@ -2399,6 +2363,109 @@ def make_figF10_operational_decision_flowchart() -> None:
     _save(fig, "figF10_operational_decision_flowchart")
 
 
+def make_figS_denoise_noise_validation() -> None:
+    """Supplementary Figure: Full N = 40 (800 pairs) Denoise vs. Noise causal patching validation."""
+    j7 = _load(REVAMP_RES / "n40_5fold_whitebox_v1.json")
+    ubp = j7["part3_ub_causal_patching_n40_800pairs"]
+    blks = np.asarray(ubp["p3"]["blocks_1idx"], dtype=np.int64)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.4), constrained_layout=True)
+    specs = [
+        (axes[0], "A", "p3", "P300 Oddball Causal Patching: Denoise vs. Noise (N = 40, 800 Pairs)", MODELS["matched_linear_psd"].color, MODELS["canonical_mvpa"].color),
+        (axes[1], "B", "veog", "VEOG Blink Causal Patching: Denoise vs. Noise (N = 40, 800 Pairs)", "#E67E22", CONCEPT_COLORS["veog"]),
+    ]
+    for ax, plbl, key, ttl, c_mlp, c_att in specs:
+        d = ubp[key]
+        for mode, lbl_mode, ls in [("denoise", "Denoise", "-"), ("noise", "Noise", "--")]:
+            for comp, lbl_c, col, mk in [("mlp", "MLP", c_mlp, "o"), ("attn", "Attn", c_att, "D")]:
+                ym = np.asarray(d[f"{mode}_net_mean_pct"][comp], dtype=np.float64)
+                yse = np.asarray(d[f"{mode}_net_sub_sem_pct"][comp], dtype=np.float64)
+                ax.plot(blks, ym, marker=mk, linestyle=ls, color=col, linewidth=1.85, markersize=4.5, label=f"{comp} ({lbl_mode} ± SEM)")
+                ax.fill_between(blks, ym - yse, ym + yse, color=col, alpha=0.12)
+        ax.axhline(0.0, color="#444444", linewidth=0.85)
+        ax.set_xticks(blks)
+        ax.set_xlabel("Universal-Brain Transformer Block (1–12)")
+        ax.set_ylabel("Controlled Net Causal Effect (% of Gap ± SEM)")
+        if key == "p3":
+            ax.set_ylim(-5.2, 19.5)
+        else:
+            ax.set_ylim(-9.2, 21.5)
+        ax.grid(axis="y", alpha=0.20, linewidth=0.6)
+        ax.legend(loc="upper left", ncol=2, fontsize=6.4)
+        ax.set_title(ttl, loc="left", pad=6)
+        _panel(ax, plbl)
+    _save(fig, "figS_denoise_noise_validation")
+
+
+def make_figS_groupnorm_blink_scaling() -> None:
+    """Supplementary Figure (ex-F7D): Compositional-closure gradient vs. post-GroupNorm 1/sigma scaling."""
+    j7 = _load(REVAMP_RES / "n40_5fold_whitebox_v1.json")
+    j10 = _load(REVAMP_RES / "adversarial_hardening_v1.json")
+    r_dat = j7["part4_inverse_ica_sae_blink_and_subtraction_n40"]["state_dependent_nonstationarity_n40"]["blink_rois"]
+    bg = j10["control4_blink_gain_decomposition_and_stat_crosschecks"]["blink_gain_decomposition_n40"]
+    raw_pf = bg["raw_input_gradient_dlogit_dX"]
+    post_pf = bg["post_groupnorm_scale_compensated_dlogit_dXhat"]
+
+    col_mvpa = MODELS["canonical_mvpa"].color
+    col_blink = MODELS["eog_confound"].color
+    col_dark = "#22272E"
+    col_gray = "#6E7781"
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.5), constrained_layout=True, gridspec_kw={"width_ratios": [1.35, 0.9]})
+    # Panel A: 5-ROI Compositional-Closure Normalized Input Gradient
+    axD = axes[0]
+    _panel(axD, "A")
+    rois_meta = [
+        ("prefrontal", "Prefrontal\n(Fp1/Fp2)"),
+        ("frontal", "Frontal\n(F3/Fz/F4)"),
+        ("central", "Central\n(C3/Cz/C4)"),
+        ("parietal", "Parietal\n(P3/Pz/P4)"),
+        ("occipital", "Occipital\n(O1/Oz/O2)"),
+    ]
+    x_r = np.arange(len(rois_meta))
+    w_r = 0.34
+    ekw = {"elinewidth": 1.05, "capsize": 2.2, "ecolor": col_dark}
+    lo_m = [r_dat[k]["lo_mean"] for k, _ in rois_meta]
+    lo_s = [r_dat[k]["lo_sem"] for k, _ in rois_meta]
+    hi_m = [r_dat[k]["hi_mean"] for k, _ in rois_meta]
+    hi_s = [r_dat[k]["hi_sem"] for k, _ in rois_meta]
+    axD.axhline(1.0, color=col_gray, lw=0.8, ls=":")
+    axD.bar(x_r - w_r / 2, lo_m, yerr=lo_s, width=w_r, color=tint(col_mvpa, 0.72), edgecolor=col_mvpa, lw=0.85, error_kw=ekw, label="Low-Blink Trials (Q1)", zorder=2)
+    axD.bar(x_r + w_r / 2, hi_m, yerr=hi_s, width=w_r, color=tint(col_blink, 0.72), edgecolor=col_blink, lw=0.85, error_kw=ekw, label="High-Blink Trials (Q4)", zorder=2)
+    for ri, (rk, _) in enumerate(rois_meta):
+        p_lo, p_hi = r_dat[rk]["per_sub_lo"], r_dat[rk]["per_sub_hi"]
+        for a, b in zip(p_lo, p_hi):
+            axD.plot([x_r[ri] - w_r / 2, x_r[ri] + w_r / 2], [a, b], color=col_dark, alpha=0.14, lw=0.52, zorder=3)
+        axD.scatter(np.full(len(p_lo), x_r[ri] - w_r / 2), p_lo, s=9, color=col_mvpa, edgecolor="#FFFFFF", lw=0.22, alpha=0.85, zorder=4)
+        axD.scatter(np.full(len(p_hi), x_r[ri] + w_r / 2), p_hi, s=9, color=col_blink, edgecolor="#FFFFFF", lw=0.22, alpha=0.85, zorder=4)
+    axD.set_xticks(x_r)
+    axD.set_xticklabels([lbl for _, lbl in rois_meta], fontsize=7.4)
+    axD.set_ylim(0, 2.35)
+    axD.set_ylabel("Spatial-Mean-Normalized |∂logit/∂X|")
+    axD.set_title("Spatial-Mean-Normalized Gradient Sensitivity (Closure = 1.0, N = 40)", loc="left", pad=6)
+    axD.legend(loc="upper right", fontsize=6.8)
+
+    # Panel B: Prefrontal Raw Input vs. Post-GroupNorm Scale-Compensated Sensitivity
+    axB = axes[1]
+    _panel(axB, "B")
+    xb = np.array([0.0, 1.0])
+    wb = 0.32
+    lo_vals = [raw_pf["prefrontal_lo_mean"], post_pf["prefrontal_lo_mean"]]
+    hi_vals = [raw_pf["prefrontal_hi_mean"], post_pf["prefrontal_hi_mean"]]
+    lo_errs = [r_dat["prefrontal"]["lo_sem"], post_pf["prefrontal_lo_sem"]]
+    hi_errs = [r_dat["prefrontal"]["hi_sem"], post_pf["prefrontal_hi_sem"]]
+    axB.axhline(1.0, color=col_gray, lw=0.8, ls=":")
+    axB.bar(xb - wb / 2, lo_vals, yerr=lo_errs, width=wb, color=tint(col_mvpa, 0.72), edgecolor=col_mvpa, lw=0.85, error_kw=ekw, label="Low-Blink (Q1)")
+    axB.bar(xb + wb / 2, hi_vals, yerr=hi_errs, width=wb, color=tint(col_blink, 0.72), edgecolor=col_blink, lw=0.85, error_kw=ekw, label="High-Blink (Q4)")
+    axB.set_xticks(xb)
+    axB.set_xticklabels(["Raw Input\n|∂logit/∂X| (Pre-GN)", "Post-GroupNorm\nσ·|∂logit/∂X| (Scaled)"], fontsize=7.6)
+    axB.set_ylim(0, 2.25)
+    axB.set_ylabel("Prefrontal Sensitivity Ratio (Mean ± SEM)")
+    axB.set_title("Mechanical Patch-GroupNorm 1/σ Scaling", loc="left", pad=6)
+    axB.legend(loc="upper left", fontsize=6.8)
+    _save(fig, "figS_groupnorm_blink_scaling")
+
+
 def main() -> None:
     make_figF1_stage1a_benchmark_and_crossovers()
     make_figF2_stage1b_hardware_montage_timing()
@@ -2410,7 +2477,9 @@ def main() -> None:
     make_figF8_stage4c_filter_vs_pattern_and_invertibility()
     make_figF9_custom_cohort_integration()
     make_figF10_operational_decision_flowchart()
-    print("ALL 10 ADVERSARIALLY VERIFIED FUNNEL FIGURES (F1–F10, INCLUDING DECISION FLOWCHART) GENERATED!")
+    make_figS_denoise_noise_validation()
+    make_figS_groupnorm_blink_scaling()
+    print("ALL 10 FUNNEL FIGURES (F1–F10) + 2 SUPPLEMENTARY FIGURES GENERATED!")
 
 
 if __name__ == "__main__":

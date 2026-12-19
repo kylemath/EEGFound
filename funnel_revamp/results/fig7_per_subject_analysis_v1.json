@@ -589,7 +589,18 @@
     },
     "silent_zero_firing_subjects": [
       "sub-036"
-    ]
+    ],
+    "oz_alpha_bandpassed_max_abs_uv": {
+      "n": 40,
+      "mean": 0.7982029311563693,
+      "sd": 0.4750015682136597,
+      "sem": 0.07510434238535013,
+      "median": 0.7544712294620126,
+      "q25": 0.40440119599025404,
+      "q75": 1.0559399896448214,
+      "min": 0.0,
+      "max": 2.030263159167429
+    }
   },
   "individual_differences_correlations": {
     "ub_auroc_vs_pz_300_600_uv": {
@@ -597,77 +608,88 @@
       "pearson_p": 0.008079166937273057,
       "spearman_rho": 0.46660412757973746,
       "spearman_p": 0.0024054625637746478,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.017774167262000724
     },
     "ub_auroc_vs_pz_alpha_beta_erd": {
       "pearson_r": -0.3682943004524812,
       "pearson_p": 0.019371958152547556,
       "spearman_rho": -0.3619136960600376,
       "spearman_p": 0.021746589295190116,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.03551525661300385
     },
     "ub_auroc_vs_topo_loso_cos": {
       "pearson_r": -0.01901591533516002,
       "pearson_p": 0.9072848552125967,
       "spearman_rho": -0.039962476547842414,
       "spearman_p": 0.8065895560317365,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.9072848552125966
     },
     "ub_auroc_vs_wf30_loso_cos": {
       "pearson_r": 0.12885922931784893,
       "pearson_p": 0.4281004019159498,
       "spearman_rho": 0.14015009380863042,
       "spearman_p": 0.3883859194450301,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.47091044210754474
     },
     "ub_auroc_vs_ersp_loso_cos": {
       "pearson_r": 0.494084616105557,
       "pearson_p": 0.0011941354553636498,
       "spearman_rho": 0.5163227016885554,
       "spearman_p": 0.0006483108784534801,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.004378496669666716
     },
     "ub_auroc_vs_blink_pf_drop": {
       "pearson_r": -0.34303286148230094,
       "pearson_p": 0.03023768239780862,
       "spearman_rho": -0.23339587242026272,
       "spearman_p": 0.14721980660744274,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.04751635805369926
     },
     "ub_pz_amp_vs_pz_alpha_beta_erd": {
       "pearson_r": -0.33028908504554877,
       "pearson_p": 0.037387498540945335,
       "spearman_rho": -0.41482176360225154,
       "spearman_p": 0.007779972808279774,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.05140781049379983
     },
     "sae_blink_r_vs_fp1_peak_uv": {
       "pearson_r": 0.3229718766291413,
       "pearson_p": 0.042081049570579836,
       "spearman_rho": 0.29774859287054417,
       "spearman_p": 0.062043394439810495,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 0.05143239391959758
     },
     "sae_blink_r_vs_topo_loso_cos": {
       "pearson_r": 0.6491224019556918,
       "pearson_p": 5.871791594734355e-06,
       "spearman_rho": 0.4883677298311445,
       "spearman_p": 0.0013880627312159739,
-      "n": 40
+      "n": 40,
+      "bh_fdr_q": 3.229485377103895e-05
     },
     "sae_alpha_r_vs_oz_ersp_db": {
       "n": 39,
       "pearson_r": 0.8031149865402627,
       "pearson_p": 7.648172094298094e-10,
       "spearman_rho": 0.8135627530364372,
-      "spearman_p": 3.066895194922316e-10
+      "spearman_p": 3.066895194922316e-10,
+      "bh_fdr_q": 8.412989303727903e-09
     },
     "sae_alpha_r_vs_topo_loso_cos": {
       "n": 39,
       "pearson_r": 0.46052529324052055,
       "pearson_p": 0.0031761045710196763,
       "spearman_rho": 0.7627530364372469,
-      "spearman_p": 1.661853486085946e-08
+      "spearman_p": 1.661853486085946e-08,
+      "bh_fdr_q": 0.00873428757030411
     }
   },
   "railed_channel_guard_audit": {
@@ -738,7 +760,8 @@
         "loso_cos_wf_30ch": 0.3992476750738132,
         "loso_cos_ersp_oz": 0.7047701855533117,
         "loso_cos_topo": 0.9832960733765407,
-        "comb_r2": 0.35869401693344116
+        "comb_r2": 0.35869401693344116,
+        "oz_alpha_bandpassed_max_abs_uv": 2.030263159167429
       }
     },
     {
@@ -791,7 +814,8 @@
         "loso_cos_wf_30ch": -0.03311074443673633,
         "loso_cos_ersp_oz": 0.7057790387237063,
         "loso_cos_topo": 0.9775065266156376,
-        "comb_r2": 0.38064974546432495
+        "comb_r2": 0.38064974546432495,
+        "oz_alpha_bandpassed_max_abs_uv": 0.7367353645696856
       }
     },
     {
@@ -844,7 +868,8 @@
         "loso_cos_wf_30ch": 0.0690480237891447,
         "loso_cos_ersp_oz": 0.6010342450494399,
         "loso_cos_topo": 0.9713277216277175,
-        "comb_r2": 0.34659427404403687
+        "comb_r2": 0.34659427404403687,
+        "oz_alpha_bandpassed_max_abs_uv": 0.9430582749624989
       }
     },
     {
@@ -897,7 +922,8 @@
         "loso_cos_wf_30ch": -0.02855273346921727,
         "loso_cos_ersp_oz": 0.3700581457446323,
         "loso_cos_topo": 0.939075941200185,
-        "comb_r2": 0.1667577028274536
+        "comb_r2": 0.1667577028274536,
+        "oz_alpha_bandpassed_max_abs_uv": 0.28143086171040604
       }
     },
     {
@@ -950,7 +976,8 @@
         "loso_cos_wf_30ch": 0.39376474323054206,
         "loso_cos_ersp_oz": 0.46677680143097616,
         "loso_cos_topo": 0.9418682157594268,
-        "comb_r2": 0.2622455954551697
+        "comb_r2": 0.2622455954551697,
+        "oz_alpha_bandpassed_max_abs_uv": 0.5280805142302174
       }
     },
     {
@@ -1003,7 +1030,8 @@
         "loso_cos_wf_30ch": 0.15341413918976388,
         "loso_cos_ersp_oz": 0.18047695000631594,
         "loso_cos_topo": 0.8560589111700029,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.4161042289140704
       }
     },
     {
@@ -1056,7 +1084,8 @@
         "loso_cos_wf_30ch": 0.2217239041933355,
         "loso_cos_ersp_oz": 0.5188954200349406,
         "loso_cos_topo": 0.955001735577416,
-        "comb_r2": 0.39976340532302856
+        "comb_r2": 0.39976340532302856,
+        "oz_alpha_bandpassed_max_abs_uv": 0.7242309660909637
       }
     },
     {
@@ -1109,7 +1138,8 @@
         "loso_cos_wf_30ch": 0.17748481187060608,
         "loso_cos_ersp_oz": 0.16919412756951463,
         "loso_cos_topo": 0.98946727783387,
-        "comb_r2": 0.579944908618927
+        "comb_r2": 0.579944908618927,
+        "oz_alpha_bandpassed_max_abs_uv": 0.5790799450415536
       }
     },
     {
@@ -1164,7 +1194,8 @@
         "loso_cos_wf_30ch": 0.0006264095069259038,
         "loso_cos_ersp_oz": 0.34687068328300813,
         "loso_cos_topo": 0.8548162082186386,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.6242128168289338
       }
     },
     {
@@ -1217,7 +1248,8 @@
         "loso_cos_wf_30ch": -0.006980031292010482,
         "loso_cos_ersp_oz": -0.030731897962472395,
         "loso_cos_topo": -0.7504626674641263,
-        "comb_r2": 0.14187884330749512
+        "comb_r2": 0.14187884330749512,
+        "oz_alpha_bandpassed_max_abs_uv": 0.9715084072996364
       }
     },
     {
@@ -1270,7 +1302,8 @@
         "loso_cos_wf_30ch": 0.2261642892973147,
         "loso_cos_ersp_oz": -0.06080404850037062,
         "loso_cos_topo": 0.1277353950344608,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.2850527533230511
       }
     },
     {
@@ -1323,7 +1356,8 @@
         "loso_cos_wf_30ch": 0.4777103932127401,
         "loso_cos_ersp_oz": 0.6847588069461483,
         "loso_cos_topo": 0.9657490987462531,
-        "comb_r2": 0.5306916236877441
+        "comb_r2": 0.5306916236877441,
+        "oz_alpha_bandpassed_max_abs_uv": 0.7206349051935248
       }
     },
     {
@@ -1376,7 +1410,8 @@
         "loso_cos_wf_30ch": 0.43325921807915996,
         "loso_cos_ersp_oz": 0.7031620548811153,
         "loso_cos_topo": 0.980059810605427,
-        "comb_r2": 0.4191613793373108
+        "comb_r2": 0.4191613793373108,
+        "oz_alpha_bandpassed_max_abs_uv": 0.8538289688337535
       }
     },
     {
@@ -1429,7 +1464,8 @@
         "loso_cos_wf_30ch": 0.1604966710915936,
         "loso_cos_ersp_oz": 0.12020438370384041,
         "loso_cos_topo": 0.9057210195995543,
-        "comb_r2": 0.17727112770080566
+        "comb_r2": 0.17727112770080566,
+        "oz_alpha_bandpassed_max_abs_uv": 0.27198184119519
       }
     },
     {
@@ -1482,7 +1518,8 @@
         "loso_cos_wf_30ch": 0.36619630336895487,
         "loso_cos_ersp_oz": 0.003311072957753493,
         "loso_cos_topo": 0.6941828901322296,
-        "comb_r2": 0.1167190670967102
+        "comb_r2": 0.1167190670967102,
+        "oz_alpha_bandpassed_max_abs_uv": 0.35820852628452915
       }
     },
     {
@@ -1535,7 +1572,8 @@
         "loso_cos_wf_30ch": 0.4416230376448943,
         "loso_cos_ersp_oz": 0.7591765364821284,
         "loso_cos_topo": 0.9757579078429987,
-        "comb_r2": 0.426755428314209
+        "comb_r2": 0.426755428314209,
+        "oz_alpha_bandpassed_max_abs_uv": 1.2144126992234954
       }
     },
     {
@@ -1588,7 +1626,8 @@
         "loso_cos_wf_30ch": -0.21804561158584743,
         "loso_cos_ersp_oz": 0.5582295628340371,
         "loso_cos_topo": 0.8508788561461109,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.8225746069871694
       }
     },
     {
@@ -1641,7 +1680,8 @@
         "loso_cos_wf_30ch": -0.1400674191936513,
         "loso_cos_ersp_oz": 0.8112640615907897,
         "loso_cos_topo": 0.9925500667271261,
-        "comb_r2": 0.42556214332580566
+        "comb_r2": 0.42556214332580566,
+        "oz_alpha_bandpassed_max_abs_uv": 1.055720864004441
       }
     },
     {
@@ -1694,7 +1734,8 @@
         "loso_cos_wf_30ch": 0.19858487200484848,
         "loso_cos_ersp_oz": 0.8124739614748548,
         "loso_cos_topo": 0.9912377617983577,
-        "comb_r2": 0.5848150253295898
+        "comb_r2": 0.5848150253295898,
+        "oz_alpha_bandpassed_max_abs_uv": 1.5714876595836216
       }
     },
     {
@@ -1747,7 +1788,8 @@
         "loso_cos_wf_30ch": 0.35591238281961657,
         "loso_cos_ersp_oz": 0.3831679958644556,
         "loso_cos_topo": 0.7688533615970053,
-        "comb_r2": 0.23356467485427856
+        "comb_r2": 0.23356467485427856,
+        "oz_alpha_bandpassed_max_abs_uv": 0.7722070943543395
       }
     },
     {
@@ -1800,7 +1842,8 @@
         "loso_cos_wf_30ch": 0.1260771014303692,
         "loso_cos_ersp_oz": 0.06202438815150456,
         "loso_cos_topo": 0.31901593973123527,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.18304870903350529
       }
     },
     {
@@ -1853,7 +1896,8 @@
         "loso_cos_wf_30ch": 0.28198964740751287,
         "loso_cos_ersp_oz": 0.8148153357847899,
         "loso_cos_topo": 0.9374528237708589,
-        "comb_r2": 0.19260716438293457
+        "comb_r2": 0.19260716438293457,
+        "oz_alpha_bandpassed_max_abs_uv": 0.9249538243353447
       }
     },
     {
@@ -1906,7 +1950,8 @@
         "loso_cos_wf_30ch": 0.515936341091572,
         "loso_cos_ersp_oz": 0.8435643537168261,
         "loso_cos_topo": 0.9873758850826031,
-        "comb_r2": 0.4523947834968567
+        "comb_r2": 0.4523947834968567,
+        "oz_alpha_bandpassed_max_abs_uv": 0.8060502293183873
       }
     },
     {
@@ -1959,7 +2004,8 @@
         "loso_cos_wf_30ch": 0.10316557792365444,
         "loso_cos_ersp_oz": 0.31524384375137243,
         "loso_cos_topo": 0.9553836820042237,
-        "comb_r2": 0.4298500418663025
+        "comb_r2": 0.4298500418663025,
+        "oz_alpha_bandpassed_max_abs_uv": 0.33816788754339566
       }
     },
     {
@@ -2012,7 +2058,8 @@
         "loso_cos_wf_30ch": 0.07338437701292956,
         "loso_cos_ersp_oz": 0.08651635397932396,
         "loso_cos_topo": -0.7266360040507502,
-        "comb_r2": 0.06835007667541504
+        "comb_r2": 0.06835007667541504,
+        "oz_alpha_bandpassed_max_abs_uv": 1.1194796045826556
       }
     },
     {
@@ -2065,7 +2112,8 @@
         "loso_cos_wf_30ch": 0.17025147043199346,
         "loso_cos_ersp_oz": 0.45052331241231436,
         "loso_cos_topo": 0.768993715116831,
-        "comb_r2": 0.18002384901046753
+        "comb_r2": 0.18002384901046753,
+        "oz_alpha_bandpassed_max_abs_uv": 1.3008467077378314
       }
     },
     {
@@ -2118,7 +2166,8 @@
         "loso_cos_wf_30ch": 0.0934595308246367,
         "loso_cos_ersp_oz": 0.42655508038338,
         "loso_cos_topo": 0.9785786197042973,
-        "comb_r2": 0.2941831350326538
+        "comb_r2": 0.2941831350326538,
+        "oz_alpha_bandpassed_max_abs_uv": 0.9468792737742893
       }
     },
     {
@@ -2171,7 +2220,8 @@
         "loso_cos_wf_30ch": 0.3127900339394046,
         "loso_cos_ersp_oz": 0.35628952575790507,
         "loso_cos_topo": 0.9189580253509664,
-        "comb_r2": 0.233992338180542
+        "comb_r2": 0.233992338180542,
+        "oz_alpha_bandpassed_max_abs_uv": 0.3875984948084745
       }
     },
     {
@@ -2224,7 +2274,8 @@
         "loso_cos_wf_30ch": -0.07454083888841856,
         "loso_cos_ersp_oz": 0.3220030216427568,
         "loso_cos_topo": 0.9671872610890765,
-        "comb_r2": 0.40275901556015015
+        "comb_r2": 0.40275901556015015,
+        "oz_alpha_bandpassed_max_abs_uv": 0.5844729868170636
       }
     },
     {
@@ -2279,7 +2330,8 @@
         "loso_cos_wf_30ch": 0.14828972725542588,
         "loso_cos_ersp_oz": -0.16844920401807076,
         "loso_cos_topo": -0.6116886101126129,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.3463397594566007
       }
     },
     {
@@ -2332,7 +2384,8 @@
         "loso_cos_wf_30ch": 0.3424595703003845,
         "loso_cos_ersp_oz": 0.4986491737124112,
         "loso_cos_topo": 0.903379606886812,
-        "comb_r2": 0.20427489280700684
+        "comb_r2": 0.20427489280700684,
+        "oz_alpha_bandpassed_max_abs_uv": 1.4229562686377117
       }
     },
     {
@@ -2385,7 +2438,8 @@
         "loso_cos_wf_30ch": -0.09652690369825852,
         "loso_cos_ersp_oz": 0.7217554681339922,
         "loso_cos_topo": 0.9853996362543147,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 1.4101620215059096
       }
     },
     {
@@ -2438,7 +2492,8 @@
         "loso_cos_wf_30ch": 0.111921602722341,
         "loso_cos_ersp_oz": 0.4700632784693159,
         "loso_cos_topo": 0.7937007855870235,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.41000209638418056
       }
     },
     {
@@ -2491,7 +2546,8 @@
         "loso_cos_wf_30ch": 0.4215105360603076,
         "loso_cos_ersp_oz": 0.5251744045333315,
         "loso_cos_topo": 0.9658176688876671,
-        "comb_r2": 0.5503107905387878
+        "comb_r2": 0.5503107905387878,
+        "oz_alpha_bandpassed_max_abs_uv": 0.8450312184239298
       }
     },
     {
@@ -2546,7 +2602,8 @@
         "loso_cos_wf_30ch": -0.2764939562333422,
         "loso_cos_ersp_oz": 0.16001852425710564,
         "loso_cos_topo": 0.8963957366357952,
-        "comb_r2": 0.03972315788269043
+        "comb_r2": 0.03972315788269043,
+        "oz_alpha_bandpassed_max_abs_uv": 0.3396659087186968
       }
     },
     {
@@ -2587,8 +2644,8 @@
         "comb_r2": 0.7041579484939575
       },
       "sae_alpha": {
-        "r_alpha": NaN,
-        "r_veog_leakage": NaN,
+        "r_alpha": null,
+        "r_veog_leakage": null,
         "oz_max_abs_uv": 0.0,
         "oz_post_rms_uv": 0.0,
         "oz_ersp_8_13hz_db": 0.0,
@@ -2599,7 +2656,8 @@
         "loso_cos_wf_30ch": 0.0,
         "loso_cos_ersp_oz": 0.0,
         "loso_cos_topo": 0.0,
-        "comb_r2": 0.0
+        "comb_r2": 0.0,
+        "oz_alpha_bandpassed_max_abs_uv": 0.0
       }
     },
     {
@@ -2652,7 +2710,8 @@
         "loso_cos_wf_30ch": 0.34245631767945284,
         "loso_cos_ersp_oz": 0.7313878871391161,
         "loso_cos_topo": 0.9932284103175683,
-        "comb_r2": 0.3472368121147156
+        "comb_r2": 0.3472368121147156,
+        "oz_alpha_bandpassed_max_abs_uv": 1.0565973665659625
       }
     },
     {
@@ -2705,7 +2764,8 @@
         "loso_cos_wf_30ch": 0.1569699350734562,
         "loso_cos_ersp_oz": 0.6735250153788338,
         "loso_cos_topo": 0.9073574095158368,
-        "comb_r2": 0.32208025455474854
+        "comb_r2": 0.32208025455474854,
+        "oz_alpha_bandpassed_max_abs_uv": 1.2963517574694057
       }
     },
     {
@@ -2760,7 +2820,8 @@
         "loso_cos_wf_30ch": 0.45655016905299745,
         "loso_cos_ersp_oz": 0.8731754302455461,
         "loso_cos_topo": 0.9879221938706723,
-        "comb_r2": 0.6938467025756836
+        "comb_r2": 0.6938467025756836,
+        "oz_alpha_bandpassed_max_abs_uv": 2.0083611763957996
       }
     },
     {
@@ -2813,7 +2874,8 @@
         "loso_cos_wf_30ch": -0.0974592187959968,
         "loso_cos_ersp_oz": 0.028337995890417664,
         "loso_cos_topo": -0.8394296319886266,
-        "comb_r2": 0.004903972148895264
+        "comb_r2": 0.004903972148895264,
+        "oz_alpha_bandpassed_max_abs_uv": 0.44033749694711616
       }
     }
   ],

@@ -990,6 +990,7 @@
 % --- Consolidated 4-Stage Funnel, Full-N=40 White-Box, Sub-Patch Stride, 5-FM Cleaned Adaptation & Custom Cohort Macros ---
 \newcommand{\AdaptCSDLUNA}{0.522}
 \newcommand{\AdaptCSDLUNAStem}{0.583}
+\newcommand{\AdaptCSDLUNAStemVsFBRDiff}{-0.126}
 \newcommand{\AdaptCSDLUNAStemVsFBRP}{0.003}
 \newcommand{\AdaptCSDLUNAStemVsFrozenP}{0.004}
 \newcommand{\AdaptCSDLUNAVsFrozenP}{0.703}
@@ -1025,6 +1026,10 @@
 \newcommand{\BNCINSubs}{10}
 \newcommand{\BNCINTrials}{17{,}280}
 \newcommand{\BNCIZeroCARHalfSecCanonMVPA}{0.494}
+\newcommand{\BNCIZeroCAROneSecLUNA}{0.556}
+\newcommand{\BNCIZeroCAROneSecLinPSD}{0.522}
+\newcommand{\BNCIZeroCAROneSecREVE}{0.541}
+\newcommand{\BNCIZeroCAROneSecUB}{0.529}
 \newcommand{\BNCIZeroUnrefCBraMod}{0.477}
 \newcommand{\BNCIZeroUnrefCanonMVPA}{0.526}
 \newcommand{\BNCIZeroUnrefEEGNet}{0.492}
@@ -1054,6 +1059,9 @@
 \newcommand{\FSevenAlphaCosTopoMed}{+0.938}
 \newcommand{\FSevenAlphaCosWfMean}{+0.169}
 \newcommand{\FSevenAlphaCosWfSEM}{0.032}
+\newcommand{\FSevenAlphaOzBPMaxUVMax}{2.03}
+\newcommand{\FSevenAlphaOzBPMaxUVMean}{0.80}
+\newcommand{\FSevenAlphaOzBPMaxUVSEM}{0.08}
 \newcommand{\FSevenAlphaOzMaxUVMax}{13.4}
 \newcommand{\FSevenAlphaOzMaxUVMean}{3.08}
 \newcommand{\FSevenAlphaOzMaxUVSEM}{0.45}
@@ -1121,7 +1129,9 @@
 \newcommand{\InvSAEAlphaTestP}{<0.0001}
 \newcommand{\InvSAEAlphaTestR}{0.228}
 \newcommand{\InvSAEAlphaTestRSEM}{0.030}
-\newcommand{\InvSAEAlphaTestVEOG}{-0.012}
+\newcommand{\InvSAEAlphaTestVEOG}{+0.003}
+\newcommand{\InvSAEAlphaTestVEOGN}{39}
+\newcommand{\InvSAEAlphaTestVEOGPooled}{-0.012}
 \newcommand{\InvSAEBlinkFpOnePeakUV}{+32.4}
 \newcommand{\InvSAEBlinkSNR}{72.9}
 \newcommand{\InvSAEBlinkTestP}{<0.0001}
@@ -1137,8 +1147,11 @@
 \newcommand{\InvUBDecisionPzUV}{+2.59}
 \newcommand{\InvUBDeltaCausalDropPct}{60.9}
 \newcommand{\InvUBDeltaGradSharePct}{3.0}
+\newcommand{\InvUBFreqGradP}{0.224}
 \newcommand{\InvUBFreqGradR}{-0.66}
+\newcommand{\InvUBFreqHaufeERSPP}{0.046}
 \newcommand{\InvUBFreqHaufeERSPR}{+0.88}
+\newcommand{\InvUBFreqHaufeVoltP}{0.002}
 \newcommand{\InvUBFreqHaufeVoltR}{+0.98}
 \newcommand{\InvUBFreqIGR}{-0.49}
 \newcommand{\InvUBHoldoutAUROC}{0.785}
@@ -1294,6 +1307,7 @@
 \newcommand{\ShiftPThreeUBLSEZero}{0.720}
 \newcommand{\ShiftPThreeUBMeanMaxRetPct}{61.5}
 \newcommand{\ShiftPThreeUBMeanMaxTwoFifty}{0.672}
+\newcommand{\ShiftPThreeUBMeanMaxZero}{0.780}
 \newcommand{\ShiftPThreeUBNatRetPct}{5.0}
 \newcommand{\ShiftPThreeUBNatTwoFifty}{0.516}
 \newcommand{\ShiftPThreeUBNatZero}{0.819}
@@ -1329,9 +1343,9 @@
 \newcommand{\StdEraseUBLEACEPThreeRetPct}{100.0}
 \newcommand{\StdEraseUBLEACERankTwoRSq}{+0.303}
 \newcommand{\StdEraseUBLEACERankTwoSEM}{0.114}
-\newcommand{\StrideMMNUBNative}{0.614}
-\newcommand{\StrideMMNUBOnePatch}{0.620}
-\newcommand{\StrideMMNUBOnePatchP}{0.009}
+\newcommand{\StrideMMNUBNative}{0.620}
+\newcommand{\StrideMMNUBOnePatch}{0.629}
+\newcommand{\StrideMMNUBOnePatchP}{0.248}
 \newcommand{\StrideNOneSeventyUBHOHundred}{0.774}
 \newcommand{\StrideNOneSeventyUBHOHundredP}{0.011}
 \newcommand{\StrideNOneSeventyUBHONat}{0.761}

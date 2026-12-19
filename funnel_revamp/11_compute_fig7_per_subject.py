@@ -40,7 +40,7 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 import mne
 import numpy as np
 import torch
-from scipy import stats
+from scipy import signal, stats
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
@@ -501,6 +501,7 @@ def main() -> None:
     al_r_alpha_arr = np.zeros(n_sub)
     al_r_veog_arr = np.zeros(n_sub)
     al_oz_maxabs_uv_arr = np.zeros(n_sub)
+    al_oz_bp_maxabs_uv_arr = np.zeros(n_sub)
     al_oz_post_rms_uv_arr = np.zeros(n_sub)
     al_oz_alpha_db_arr = np.zeros(n_sub)
     al_oz_early_alpha_db_arr = np.zeros(n_sub)
@@ -551,9 +552,18 @@ def main() -> None:
 
         # Card C: SAE Alpha Latent
         ok_a = np.isfinite(alpha_all[m])
-        r_al_a = float(np.corrcoef(oof_sae_alpha_z[m][ok_a], alpha_all[m][ok_a])[0, 1]) if ok_a.sum() > 3 else 0.0
-        r_al_v = float(np.corrcoef(oof_sae_alpha_z[m][ok_v], veog_bids[m][ok_v])[0, 1]) if ok_v.sum() > 3 else 0.0
+        if ok_a.sum() > 3 and np.std(oof_sae_alpha_z[m][ok_a]) > 1e-12 and np.std(alpha_all[m][ok_a]) > 1e-12:
+            r_al_a = float(np.corrcoef(oof_sae_alpha_z[m][ok_a], alpha_all[m][ok_a])[0, 1])
+        else:
+            r_al_a = float("nan")
+        if ok_v.sum() > 3 and np.std(oof_sae_alpha_z[m][ok_v]) > 1e-12 and np.std(veog_bids[m][ok_v]) > 1e-12:
+            r_al_v = float(np.corrcoef(oof_sae_alpha_z[m][ok_v], veog_bids[m][ok_v])[0, 1])
+        else:
+            r_al_v = float("nan")
         oz_maxabs = float(np.max(np.abs(wf_sae_alpha_oz[si])))
+        sos_alpha = signal.butter(4, [8.0, 13.0], btype="bandpass", fs=200.0, output="sos")
+        oz_alpha_bp = signal.sosfiltfilt(sos_alpha, wf_sae_alpha_oz[si].astype(np.float64))
+        oz_alpha_bp_maxabs = float(np.max(np.abs(oz_alpha_bp)))
         oz_post_rms = float(np.sqrt(np.mean(wf_sae_alpha_oz[si, post_m] ** 2)))
         oz_al_db = float(ersp_sae_alpha_oz[si][f_al, :].mean())
         oz_early_al_db = float(ersp_sae_alpha_oz[si][np.ix_(f_al, t_al_pre)].mean())
@@ -564,6 +574,7 @@ def main() -> None:
         al_r_alpha_arr[si] = r_al_a
         al_r_veog_arr[si] = r_al_v
         al_oz_maxabs_uv_arr[si] = oz_maxabs
+        al_oz_bp_maxabs_uv_arr[si] = oz_alpha_bp_maxabs
         al_oz_post_rms_uv_arr[si] = oz_post_rms
         al_oz_alpha_db_arr[si] = oz_al_db
         al_oz_early_alpha_db_arr[si] = oz_early_al_db
@@ -612,6 +623,7 @@ def main() -> None:
                     "r_alpha": r_al_a,
                     "r_veog_leakage": r_al_v,
                     "oz_max_abs_uv": oz_maxabs,
+                    "oz_alpha_bandpassed_max_abs_uv": oz_alpha_bp_maxabs,
                     "oz_post_rms_uv": oz_post_rms,
                     "oz_ersp_8_13hz_db": oz_al_db,
                     "oz_early_8_13hz_db": oz_early_al_db,
@@ -694,6 +706,7 @@ def main() -> None:
             "r_alpha": _summary_dist(al_r_alpha_arr, test_zero=True, pos_dir="gt"),
             "r_veog_leakage": _summary_dist(al_r_veog_arr, test_zero=True, pos_dir="gt"),
             "oz_max_abs_uv": _summary_dist(al_oz_maxabs_uv_arr, test_zero=False),
+            "oz_alpha_bandpassed_max_abs_uv": _summary_dist(al_oz_bp_maxabs_uv_arr, test_zero=False),
             "oz_post_rms_uv": _summary_dist(al_oz_post_rms_uv_arr, test_zero=False),
             "oz_ersp_8_13hz_db": _summary_dist(al_oz_alpha_db_arr, test_zero=True, pos_dir="gt"),
             "oz_early_8_13hz_db": _summary_dist(al_oz_early_alpha_db_arr, test_zero=True, pos_dir="gt"),
@@ -722,7 +735,47 @@ def main() -> None:
         "elapsed_s": float(time.time() - t0),
     }
 
-    OUT_JSON.write_text(json.dumps(summary, indent=2))
+    # Add Benjamini-Hochberg FDR q-values across the 11 individual-differences correlations
+    corr_dict = summary["individual_differences_correlations"]
+    corr_keys = list(corr_dict.keys())
+    p_vals = np.array([corr_dict[k]["pearson_p"] for k in corr_keys], dtype=np.float64)
+    m_tests = len(p_vals)
+    order = np.argsort(p_vals)
+    q_vals = np.empty(m_tests, dtype=np.float64)
+    running_min = 1.0
+    for rank_rev in range(m_tests - 1, -1, -1):
+        idx_k = order[rank_rev]
+        rank_1 = rank_rev + 1
+        val = min(running_min, float(p_vals[idx_k]) * m_tests / rank_1)
+        running_min = val
+        q_vals[idx_k] = min(1.0, val)
+    for k, qv in zip(corr_keys, q_vals):
+        corr_dict[k]["bh_fdr_q"] = float(qv)
+
+    # Add SAE VEOG double-dissociation paired test (required by 13_build_fig7_subject_supplement_tex.py)
+    ok_dd = np.isfinite(bl_r_veog_arr) & np.isfinite(al_r_veog_arr)
+    dd_t = stats.ttest_rel(bl_r_veog_arr[ok_dd], al_r_veog_arr[ok_dd])
+    dd_w = stats.wilcoxon(bl_r_veog_arr[ok_dd], al_r_veog_arr[ok_dd])
+    summary["sae_double_dissociation_veog_test"] = {
+        "n": int(ok_dd.sum()),
+        "blink_mean": float(bl_r_veog_arr[ok_dd].mean()),
+        "alpha_leak_mean": float(al_r_veog_arr[ok_dd].mean()),
+        "paired_t": float(dd_t.statistic),
+        "paired_p": float(dd_t.pvalue),
+        "wilcoxon_p": float(dd_w.pvalue),
+        "n_blink_gt_alpha": int(np.sum(bl_r_veog_arr[ok_dd] > al_r_veog_arr[ok_dd])),
+    }
+
+    def _sanitize_json(obj: Any) -> Any:
+        if isinstance(obj, float):
+            return obj if math.isfinite(obj) else None
+        if isinstance(obj, dict):
+            return {k: _sanitize_json(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [_sanitize_json(v) for v in obj]
+        return obj
+
+    OUT_JSON.write_text(json.dumps(_sanitize_json(summary), indent=2, allow_nan=False))
     print(f"Saved individual-subject analysis JSON -> {OUT_JSON}", flush=True)
 
     # Print key headline findings

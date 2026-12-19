@@ -1,0 +1,461 @@
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[margin=0.78in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{longtable}
+\emergencystretch=2em
+
+\graphicspath{{../funnel_revamp/figures/}{../mech_interp/figures/}{../inverse_projection/figures/}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\input{../funnel_revamp/tex/funnel_macros.tex}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{\textbf{Supplementary Information}\\[4pt]
+\large Pretraining, Preprocessing, or Projection? A Mechanistic and Psychometric Audit of Open EEG Foundation Models for Human Psychophysiology}
+\author{Kyle E.~Mathewson\textsuperscript{1,*}\\
+\small \textsuperscript{1}Department of Psychology and Neuroscience and Mental Health Institute, University of Alberta, Edmonton, AB, Canada}
+\date{\today}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\section*{Supplementary Figures}
+
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.70\textheight,keepaspectratio]{figF10_operational_decision_flowchart.pdf}
+\caption{\textbf{Operational Decision Flowchart (Visualizing Main-Text Table~\ref{tab:funnel_t5_guide}).}
+Planar left-to-right diagnostic routing tree converting the nine validated psychophysiological regimes of Table~\ref{tab:funnel_t5_guide} into a pre-analysis workflow. Every study passes through explicit referencing/polarity checks, $>500~\mu\text{V}$ railed-sensor spherical-spline repair, bipolar EOG auditing, leakage-free participant folds, and matched preprocessing passbands. Wall-clock compute bars reflect measured timing across 40-participant ERP CORE (\NPThreeTrials\ \emph{P3} and \NMMNTrials\ \emph{MMN} trials; CPU for classical pipelines, single NVIDIA L40S GPU for foundation models).}
+\label{fig:s_flowchart}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.64\textheight,keepaspectratio]{figF9_custom_cohort_integration.pdf}
+\caption{\textbf{Primary Author Laboratory Cohort Integration Blueprint (\CustomCohortStatusText).}
+Zero-simulation four-panel slot wired to \texttt{funnel\_revamp/03\_custom\_dataset\_pipeline.py} and configured by \texttt{funnel\_revamp/custom\_dataset\_spec.json} ($N = \CustomCohortNSubs$, trials $= \CustomCohortNTrials$). Once primary recordings are placed in \texttt{data/custom\_cohort/}, executing \texttt{./funnel\_revamp/run\_all.sh} automatically executes railed-channel guarding, explicit referencing, classical vs.\ five-FM evaluation, EOG/CSD auditing, three-seed norm-audited random initialization, and phase-scrambling controls.}
+\label{fig:s_custom_cohort}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth]{figS_denoise_noise_validation.pdf}
+\caption{\textbf{Full-$N=40$ (800 Counterfactual Pairs) Causal Activation-Patching Validation: Denoise Versus Noise.}
+Complementing main-text Figure~\ref{fig:funnel_f6}D, both denoising (solid: restoring clean activations into corrupted runs) and noising (dashed: injecting corrupted activations into clean runs) converge across Transformer Blocks~$1\text{--}12$ of \texttt{Universal-Brain} for \textbf{(A)}~\emph{P300} oddball discrimination (per-token MLP dominant) and \textbf{(B)}~vertical electrooculogram blink encoding (selective Block-11 spatial self-attention surge). Shaded bands show $\pm 1\,\mathrm{SEM}$ across all $N = 40$ out-of-fold participants.}
+\label{fig:s_denoise_noise}
+\end{figure}
+
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth]{figS_groupnorm_blink_scaling.pdf}
+\caption{\textbf{Mechanical Patch-\texttt{GroupNorm} $1/\sigma$ Blink Scaling Versus Compositional-Closure Gradient Sensitivity ($N = 40$).}
+\textbf{(A)}~Five-ROI spatial-mean-normalized $|\partial \mathrm{logit} / \partial X|$ (enforcing compositional closure $\text{mean} = 1.0$) comparing low-blink (Q1, blue) and high-blink (Q4, crimson) unseen trials inside \texttt{Universal-Brain}. \textbf{(B)}~Side-by-side prefrontal comparison proving that the apparent raw-input drop ($\InvBlinkPrefrontalLo \rightarrow \InvBlinkPrefrontalHi$) arises mechanically from per-channel patch \texttt{GroupNorm} $1/\sigma_{c,p}$ variance division: scale-compensated post-\texttt{GroupNorm} sensitivity $\sigma_{c,p}\cdot |\partial \mathrm{logit} / \partial X|$ \emph{increases} during high-blink trials ($\InvBlinkPostGNLo \rightarrow \InvBlinkPostGNHi$, $+\InvBlinkPostGNFpPzRisePct\%$ frontal-to-parietal ratio, $p \InvBlinkPostGNP$).}
+\label{fig:s_groupnorm_blink}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{figS2_fig7A_p300_node_n40_tiles.pdf}
+\caption{\textbf{Individual-Participant Three-Domain Decomposition of Main-Text Figure~\ref{fig:funnel_f7_stage4b}A: Composite \emph{P300} Decision Node ($N = 40$).}
+All forty strictly unseen participants tiled in row-major order ($01$--$40$) across \textbf{(A)}~\texttt{Pz} evoked voltage ($[-6, +8]~\mu\text{V}/\mathrm{SD}$), \textbf{(B)}~Morlet total time--frequency power at \texttt{Pz} ($\pm 1.5\text{~dB}/\mathrm{SD}$), and \textbf{(C)}~30-channel evoked $300\text{--}600\text{~ms}$ scalp topographies ($\pm 6~\mu\text{V}/\mathrm{SD}$). (The redundant 360-tile panoramic overview was omitted for readability.)}
+\label{fig:s_fig7a_tiles}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{figS3_fig7B_sae_blink_n40_tiles.pdf}
+\caption{\textbf{Individual-Participant Three-Domain Decomposition of Main-Text Figure~\ref{fig:funnel_f7_stage4b}B: Zero-Peek SAE Blink Latent ($N = 40$).}
+Participants $01$--$40$ across \textbf{(A)}~\texttt{Fp1} projections ($[-5, +80]~\mu\text{V}/\mathrm{SD}$), \textbf{(B)}~total Morlet power at \texttt{Fp1} ($\pm 8\text{~dB}/\mathrm{SD}$), and \textbf{(C)}~30-channel evoked $0\text{--}1000\text{~ms}$ head plots ($\pm 15~\mu\text{V}/\mathrm{SD}$). Only low-blink participant $04$ exhibits an inverted dipole.}
+\label{fig:s_fig7b_tiles}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{figS4_fig7C_sae_alpha_n40_tiles.pdf}
+\caption{\textbf{Individual-Participant Three-Domain Decomposition of Main-Text Figure~\ref{fig:funnel_f7_stage4b}C: Zero-Peek SAE Posterior Alpha Latent ($N = 40$).}
+Participants $01$--$40$ across \textbf{(A)}~linear \texttt{Oz} projections ($\pm 5~\mu\text{V}/\mathrm{SD}$; large ramps in participants $09, 29, 30, 35, 40$ reflect slow DC drifts rather than $10\text{-Hz}$ carrier amplitude), \textbf{(B)}~total Morlet power at \texttt{Oz} ($\pm 2.5\text{~dB}/\mathrm{SD}$), and \textbf{(C)}~30-channel total $8\text{--}13\text{-Hz}$ head plots ($\pm 2.5\text{~dB}/\mathrm{SD}$). Participant $36$ illustrates exact zero firing of the Fold-5 JumpReLU specialist latent.}
+\label{fig:s_fig7c_tiles}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.68\textheight,keepaspectratio]{figS5_fig7_individual_subject_analysis.pdf}
+\caption{\textbf{Quantitative Individual-Participant Reproducibility, Zero-Peek SAE Double Dissociation, Topography Invariance, and Patch-Uniform Envelope ($N = 40$).}
+\textbf{(A)}~Leave-one-subject-out cosine similarity across waveform, total Morlet ERSP, and scalp topography domains.
+\textbf{(B)}~Zero-peek SAE double dissociation against held-out vertical electrooculogram ($n = \InvSAEAlphaTestVEOGN$ active participants, mean leakage $r = \InvSAEAlphaTestVEOG$).
+\textbf{(C)}~Invariance of out-of-fold \emph{P300} AUROC to static 30-channel evoked topography cosine, confirming no offset in the four railed-channel-guarded recordings.
+\textbf{(D)}~Native non-overlapping $500\text{-ms}$ patch-uniform temporal gradient envelope control for fast versus slow reaction-time tertiles (complementing sub-patch latency tracking in main-text Figure~\ref{fig:funnel_f8_stage4c}D).}
+\label{fig:s_fig7_quant}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{mi_fig7_cross_model_generalization.pdf}
+\caption{\textbf{Exploratory $N = 8$ Cross-Model Patching, Register-Sink, and Attention Diagnostics (Promoted from \texttt{mech\_interp/}).}
+\emph{Scope note:} These auxiliary diagnostics originate from the earlier $N = 8$ strictly held-out mechanistic suite (pending full $N = 40$ replication tracked in \texttt{paper\_v2/TODO\_RERUNS.md}). Register tokens act primarily as constant-bias attention sinks ($\MIRegMaxSinkMassPct\%$ peak sink mass; mean-clamping preserves accuracy relative to zeroing).}
+\label{fig:s_mi_cross_model}
+\end{figure}
+
+\clearpage
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig3_reinjection_and_variance_decomposition.pdf}
+\caption{\textbf{Exploratory $N = 8$ Closed-Loop Haufe Re-Injection and Variance Decomposition (Promoted from \texttt{inverse\_projection/}).}
+\emph{Scope note:} Originating from the $N = 8$ exploratory inverse-projection suite (full $N = 40$ five-fold closed-loop re-injection queued in \texttt{paper\_v2/TODO\_RERUNS.md}). Complementary full-$N = 40$ classical variance decomposition and rank-1 Haufe subtraction results appear in main-text Figure~\ref{fig:funnel_f8_stage4c}B and Table~\ref{tab:funnel_t4_whitebox}.}
+\label{fig:s_inv_reinjection}
+\end{figure}
+
+\clearpage
+\section*{Supplementary Tables}
+
+\section*{Table S1: Polarity-Aligned Psychometric Generalization to N2pc and ERN ($N = 40$)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Polarity-Aligned $N = 40$ Psychometric Replication on \emph{N2pc} and \emph{ERN}.}}
+\label{tab:s1_psych_n2pc_ern}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Paradigm & Estimator & AUROC & Split-Half $r_{\mathrm{SB}}$ & Group $d_z$ & $\text{SNR}/\text{SME}$ & Convergent $r$ ($p$) \\
+\midrule
+N2pc & Textbook ERP (1-Feat, Polarity-Aligned) & 0.567 & 0.625 & 0.97 & 1.57 & 1.000 (ref) \\
+N2pc & Within Canonical MVPA & 0.672 & 0.956 & 1.25 & 5.85 & 0.484 (0.002) \\
+N2pc & Cross Canonical MVPA & 0.693 & 0.754 & 2.16 & 4.27 & 0.449 (0.004) \\
+N2pc & Within Universal-Brain & 0.690 & 0.960 & 1.29 & 6.27 & 0.452 (0.003) \\
+N2pc & Cross Universal-Brain & 0.720 & 0.939 & 1.94 & 7.76 & 0.510 (0.001) \\
+N2pc & Within REVE-Large & 0.684 & 0.962 & 1.31 & 6.54 & 0.504 (0.001) \\
+N2pc & Cross REVE-Large & 0.712 & 0.919 & 2.11 & 7.29 & 0.565 (0.000) \\
+\midrule
+ERN & Textbook ERP (1-Feat, Polarity-Aligned) & 0.730 & 0.837 & 1.85 & 4.44 & 1.000 (ref) \\
+ERN & Within Canonical MVPA & 0.937 & 0.976 & 1.77 & 11.34 & 0.420 (0.008) \\
+ERN & Cross Canonical MVPA & 0.931 & 0.933 & 3.16 & 12.12 & 0.547 (0.000) \\
+ERN & Within Universal-Brain & 0.939 & 0.960 & 2.26 & 10.99 & 0.512 (0.001) \\
+ERN & Cross Universal-Brain & 0.954 & 0.952 & 3.16 & 14.21 & 0.477 (0.002) \\
+ERN & Within REVE-Large & 0.941 & 0.965 & 2.41 & 12.04 & 0.508 (0.001) \\
+ERN & Cross REVE-Large & 0.952 & 0.972 & 2.49 & 14.82 & 0.343 (0.032) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S2: Between-Participant Standard Errors and Full $N = 40$ Zero-Overlap Cross-Subject Generalization}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Between-Participant Standard Errors ($\text{Mean} \pm \text{SEM}$) Across All Seven ERP CORE Paradigms and Full $N = 40$ Zero-Overlap Cross-Subject Decoding.}}
+\label{tab:s2_n40_cross}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Cross-Subject Standard Errors Matching Main Table~\ref{tab:funnel_t2_benchmark}} ($N = 40$ Unseen \emph{P3}/\emph{N2pc}; $N = 8$ Strictly Held-Out \emph{N170}--\emph{N400})} \\
+\midrule
+Model & P3 ($N=40$) & N2pc ($N=40$) & N170 ($N=8$) & ERN ($N=8$) & LRP ($N=8$) & MMN ($N=8$) & N400 ($N=8$) \\
+\midrule
+\texttt{Textbook ERP} (1-Feature) & 0.648 $\pm$ 0.013 & 0.567 $\pm$ 0.010 & 0.560 $\pm$ 0.038 & 0.679 $\pm$ 0.039 & 0.724 $\pm$ 0.034 & 0.561 $\pm$ 0.009 & 0.666 $\pm$ 0.015 \\
+\texttt{Canonical MVPA} (0.1--30~Hz) & 0.739 $\pm$ 0.014 & 0.693 $\pm$ 0.013 & 0.736 $\pm$ 0.039 & 0.929 $\pm$ 0.016 & 0.850 $\pm$ 0.031 & 0.619 $\pm$ 0.019 & 0.719 $\pm$ 0.020 \\
+\texttt{Matched Linear + PSD} & 0.787 $\pm$ 0.014 & 0.712 $\pm$ 0.014 & 0.752 $\pm$ 0.043 & 0.934 $\pm$ 0.021 & 0.838 $\pm$ 0.028 & 0.615 $\pm$ 0.017 & 0.732 $\pm$ 0.027 \\
+\texttt{Matched xDAWN} + Riemann & 0.764 $\pm$ 0.013 & 0.707 $\pm$ 0.014 & 0.759 $\pm$ 0.049 & 0.923 $\pm$ 0.022 & 0.860 $\pm$ 0.029 & 0.623 $\pm$ 0.016 & 0.760 $\pm$ 0.017 \\
+\texttt{Recentered xDAWN} + Riemann & 0.769 $\pm$ 0.013 & 0.703 $\pm$ 0.015 & 0.749 $\pm$ 0.051 & 0.932 $\pm$ 0.022 & 0.865 $\pm$ 0.031 & 0.623 $\pm$ 0.016 & 0.728 $\pm$ 0.015 \\
+\texttt{EEGNet} (Canonical 0.1--30~Hz) & 0.775 $\pm$ 0.015 & 0.704 $\pm$ 0.015 & 0.750 $\pm$ 0.041 & 0.948 $\pm$ 0.017 & 0.863 $\pm$ 0.032 & 0.637 $\pm$ 0.015 & 0.734 $\pm$ 0.021 \\
+\texttt{EEGNet} (Matched 0.1--75~Hz) & 0.778 $\pm$ 0.014 & 0.720 $\pm$ 0.015 & 0.747 $\pm$ 0.045 & 0.946 $\pm$ 0.018 & 0.852 $\pm$ 0.032 & 0.635 $\pm$ 0.018 & 0.745 $\pm$ 0.024 \\
+\texttt{Universal-Brain} (85.4M) & 0.819 $\pm$ 0.013 & 0.720 $\pm$ 0.014 & 0.759 $\pm$ 0.053 & 0.954 $\pm$ 0.012 & 0.874 $\pm$ 0.029 & 0.604 $\pm$ 0.013 & 0.770 $\pm$ 0.026 \\
+\texttt{REVE-Large} (390.1M) & 0.795 $\pm$ 0.014 & 0.712 $\pm$ 0.013 & 0.733 $\pm$ 0.047 & 0.951 $\pm$ 0.015 & 0.871 $\pm$ 0.029 & 0.608 $\pm$ 0.014 & 0.752 $\pm$ 0.023 \\
+\texttt{LUNA-Huge} (311.8M) & 0.774 $\pm$ 0.013 & 0.642 $\pm$ 0.011 & 0.701 $\pm$ 0.049 & 0.920 $\pm$ 0.018 & 0.730 $\pm$ 0.025 & 0.584 $\pm$ 0.012 & 0.694 $\pm$ 0.022 \\
+\texttt{CBraMod} (4.9M) & 0.730 $\pm$ 0.015 & 0.664 $\pm$ 0.012 & 0.668 $\pm$ 0.038 & 0.898 $\pm$ 0.017 & 0.779 $\pm$ 0.027 & 0.585 $\pm$ 0.009 & 0.721 $\pm$ 0.026 \\
+\texttt{LaBraM} (5.8M) & 0.648 $\pm$ 0.012 & 0.608 $\pm$ 0.008 & 0.637 $\pm$ 0.038 & 0.856 $\pm$ 0.018 & 0.720 $\pm$ 0.021 & 0.546 $\pm$ 0.010 & 0.632 $\pm$ 0.030 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Full $N = 40$ Five-Fold Cross-Subject Generalization on \emph{N170}--\emph{N400} (Zero-Overlap Models Only)}} \\
+\midrule
+Model (Zero ERP CORE Overlap) & \multicolumn{2}{c}{N170 ($N=40$)} & ERN ($N=39$) & LRP ($N=40$) & MMN ($N=40$) & \multicolumn{2}{c}{N400 ($N=40$)} \\
+\midrule
+\texttt{Textbook ERP} (1-Feature) & \multicolumn{2}{c}{0.574 $\pm$ 0.012} & 0.730 $\pm$ 0.015 & 0.731 $\pm$ 0.012 & 0.557 $\pm$ 0.005 & \multicolumn{2}{c}{0.694 $\pm$ 0.011} \\
+\texttt{Canonical MVPA} (0.1--30~Hz) & \multicolumn{2}{c}{0.796 $\pm$ 0.017} & 0.931 $\pm$ 0.008 & 0.881 $\pm$ 0.011 & 0.612 $\pm$ 0.008 & \multicolumn{2}{c}{0.741 $\pm$ 0.012} \\
+\texttt{Matched Linear + PSD} & \multicolumn{2}{c}{0.805 $\pm$ 0.016} & 0.939 $\pm$ 0.008 & 0.875 $\pm$ 0.010 & 0.615 $\pm$ 0.007 & \multicolumn{2}{c}{0.758 $\pm$ 0.013} \\
+\texttt{Matched xDAWN} + Riemann & \multicolumn{2}{c}{0.806 $\pm$ 0.017} & 0.940 $\pm$ 0.008 & 0.872 $\pm$ 0.010 & 0.619 $\pm$ 0.008 & \multicolumn{2}{c}{0.773 $\pm$ 0.013} \\
+\texttt{Recentered xDAWN} + Riemann & \multicolumn{2}{c}{0.812 $\pm$ 0.016} & 0.939 $\pm$ 0.008 & 0.881 $\pm$ 0.010 & 0.619 $\pm$ 0.008 & \multicolumn{2}{c}{0.750 $\pm$ 0.012} \\
+\texttt{EEGNet} (Canonical 0.1--30~Hz) & \multicolumn{2}{c}{0.793 $\pm$ 0.018} & 0.957 $\pm$ 0.006 & 0.890 $\pm$ 0.011 & 0.621 $\pm$ 0.008 & \multicolumn{2}{c}{0.774 $\pm$ 0.013} \\
+\texttt{EEGNet} (Matched 0.1--75~Hz) & \multicolumn{2}{c}{0.820 $\pm$ 0.016} & 0.951 $\pm$ 0.007 & 0.883 $\pm$ 0.011 & 0.623 $\pm$ 0.009 & \multicolumn{2}{c}{0.769 $\pm$ 0.014} \\
+\texttt{REVE-Large} (390.1M) & \multicolumn{2}{c}{0.810 $\pm$ 0.016} & 0.952 $\pm$ 0.007 & 0.898 $\pm$ 0.009 & 0.604 $\pm$ 0.006 & \multicolumn{2}{c}{0.769 $\pm$ 0.012} \\
+\texttt{LUNA-Huge} (311.8M) & \multicolumn{2}{c}{0.766 $\pm$ 0.018} & 0.917 $\pm$ 0.010 & 0.752 $\pm$ 0.010 & 0.590 $\pm$ 0.007 & \multicolumn{2}{c}{0.743 $\pm$ 0.013} \\
+\texttt{CBraMod} (4.9M) & \multicolumn{2}{c}{0.736 $\pm$ 0.014} & 0.911 $\pm$ 0.009 & 0.808 $\pm$ 0.010 & 0.577 $\pm$ 0.005 & \multicolumn{2}{c}{0.746 $\pm$ 0.011} \\
+\texttt{LaBraM} (5.8M) & \multicolumn{2}{c}{0.692 $\pm$ 0.015} & 0.868 $\pm$ 0.012 & 0.739 $\pm$ 0.010 & 0.551 $\pm$ 0.004 & \multicolumn{2}{c}{0.661 $\pm$ 0.011} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S3: Complete Five-Paradigm Pretraining-Exposure Contamination Audit}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Five-Paradigm Pretraining-Exposure Difference-in-Differences Audit (\texttt{Universal-Brain}, $N = 32$ Seen vs.\ $N = 8$ Unseen).}}
+\label{tab:s3_contamination}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Paradigm & DiD vs.\ \texttt{Canon MVPA} & $p$ & DiD vs.\ \texttt{Linear+PSD} [95\% CI] & $p$ & DiD vs.\ \texttt{REVE-Large} [95\% CI] & $p$ \\
+\midrule
+N170 & +0.034 & 0.063 & +0.010 [-0.034, +0.050] & 0.661 & +0.024 [-0.002, +0.054] & 0.193 \\
+ERN & +0.001 & 0.922 & -0.000 [-0.030, +0.031] & 0.981 & -0.008 [-0.038, +0.020] & 0.655 \\
+LRP & +0.013 & 0.330 & +0.016 [-0.015, +0.047] & 0.294 & -0.010 [-0.029, +0.007] & 0.238 \\
+MMN & -0.008 & 0.519 & +0.005 [-0.015, +0.026] & 0.689 & -0.022 [-0.039, -0.006] & 0.032 \\
+N400 & -0.020 & 0.538 & -0.055 [-0.102, -0.012] & 0.032 & -0.030 [-0.085, +0.017] & 0.177 \\
+\midrule
+\textbf{Pooled 5-Paradigm Cluster Bootstrap} ($N_{\text{obs}}=199$) & -- & -- & \textbf{-0.005} [-0.021, +0.012] & n.s. & \textbf{-0.009} [-0.022, +0.005] & n.s. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S4: Referencing, Pre-Stimulus Baseline, and Epoch-Window Alignment Sensitivity ($N = 40$)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Sensitivity of Foundation Models to CAR/Baseline Subtraction and of \texttt{Canonical MVPA} to Exact $[0.0, 1.0]\text{~s}$ Post-Stimulus Window Alignment ($N = 40$).}}
+\label{tab:s4_car_base}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: Foundation Model CAR and Pre-Stimulus Baseline Subtraction} (Within / Cross AUROC)} \\
+\midrule
+Paradigm & Model & Official Recipe & + CAR Only & + Baseline Only & + CAR \& Baseline \\
+\midrule
+P3 & \texttt{Universal-Brain} & 0.761 / 0.819 & 0.774 / 0.817 & 0.768 / 0.818 & 0.781 / 0.817 \\
+P3 & \texttt{REVE-Large} & 0.768 / 0.795 & 0.780 / 0.798 & 0.753 / 0.784 & 0.765 / 0.786 \\
+N170 & \texttt{Universal-Brain} & 0.869 / 0.836 & 0.878 / 0.835 & 0.870 / 0.836 & 0.880 / 0.834 \\
+N170 & \texttt{REVE-Large} & 0.829 / 0.810 & 0.836 / 0.809 & 0.811 / 0.801 & 0.816 / 0.804 \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Panel B: \texttt{Canonical MVPA} Post-Stimulus Window Alignment} ($[-0.2, 0.8]\text{~s}$ vs.\ $[0.0, 1.0]\text{~s}$, $N = 40$)} \\
+\midrule
+Paradigm & Estimator & $[-0.2, 0.8]\text{~s}$ Within & $[-0.2, 0.8]\text{~s}$ Cross & $[0.0, 1.0]\text{~s}$ Within & $[0.0, 1.0]\text{~s}$ Cross \\
+\midrule
+P3 & \texttt{Canonical MVPA} (LDA) & 0.741 & 0.739 & 0.766 & 0.756 \\
+N170 & \texttt{Canonical MVPA} (LDA) & 0.844 & 0.796 & 0.848 & 0.800 \\
+N2pc & \texttt{Canonical MVPA} (LDA) & 0.672 & 0.693 & 0.687 & 0.704 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S5: Complete 40-Participant Steelman Fairness Controls ($N = 40$ P3)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Multi-Patch Context, Pink Noise, Sparse Montages, and Amplitude Scaling Controls on Unseen \emph{P3} (Cross-Subject AUROC).}}
+\label{tab:s5_steelman}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Control Suite ($N = 40$ P3) & Experimental Condition & \texttt{Linear+PSD} & \texttt{Rec.\ xDAWN} & \texttt{Universal-Brain} & Comparator FM \\
+\midrule
+Multi-Patch $8.0\text{~s}$ Context & $1.0\text{~s}$ ($T=1/2$) $\rightarrow$ $8.0\text{~s}$ ($T=8/16$) Event Patch & 0.787 ($1.0\text{~s}$) & 0.769 ($1.0\text{~s}$) & 0.819 $\rightarrow$ 0.824 & CBraMod: 0.730 $\rightarrow$ 0.739; LaBraM: 0.648 $\rightarrow$ 0.678 \\
+Additive $1/f$ Pink Noise & $+6$~dB $1/f$ Pink Noise & 0.580 & 0.561 & 0.554 & REVE-Large: 0.550 \\
+Additive $1/f$ Pink Noise & $0$~dB $1/f$ Pink Noise & 0.536 & 0.528 & 0.512 & REVE-Large: 0.504 \\
+Additive $1/f$ Pink Noise & $-6$~dB $1/f$ Pink Noise & 0.506 & 0.496 & 0.506 & REVE-Large: 0.505 \\
+Sparse Portable Montage & 4-Ch Midline (\texttt{Fz, Cz, Pz, Oz}) & 0.735 & 0.725 & 0.749 & REVE-Large: 0.733 \\
+Sparse Portable Montage & 4-Ch Consumer Headband (\texttt{Fp1, Fp2, P7, P8}) & 0.768 & 0.727 & 0.776 & REVE-Large: 0.765 \\
+Sparse Portable Montage & 8-Ch Portable Cap (\texttt{Fz..PO8}) & 0.751 & 0.753 & 0.771 & REVE-Large: 0.757 \\
+Amplitude Scaling Normalization & \texttt{LUNA-Huge} Window $z$-score vs.\ Recording Robust & 0.787 & 0.769 & 0.819 & LUNA: 0.774 ($z$-score) vs.\ 0.719 (Robust) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S6: Pinned Checkpoint Revision Hashes and Wall-Clock Timing}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Pinned HuggingFace Commit Hashes and Separated End-to-End Runtime Breakdown (NVIDIA L40S / Xeon CPU).}}
+\label{tab:s6_hashes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Pipeline / Repository & Commit Hash & Params & P3 Preproc (s) & P3 Fwd (s [ms/tr]) & P3 Probe (s) & P3 Total (s) & MMN Total (s) \\
+\midrule
+\texttt{Canonical MVPA} (CPU LDA) & zero-pretrain & $<2$~K & 37.9 & 0.0 [0.00] & 4.0 & 41.9 & 74.5 \\
+\texttt{Matched Linear + PSD} (CPU) & zero-pretrain & $<2$~K & 47.9 & 0.0 [0.00] & 28.6 & 76.5 & 331.6 \\
+\texttt{Recentered xDAWN} (CPU) & zero-pretrain & $<2$~K & 47.9 & 0.0 [0.00] & 39.2 & 87.1 & 335.6 \\
+\midrule
+\texttt{facebook/universal-brain-base} & \texttt{dacd78fe5461a9} & 85.4M & 44.4 & 21.8 [2.73] & 166.7 & 232.9 & 367.4 \\
+\texttt{brain-bzh/reve-large} & \texttt{317531c7b8e6d9} & 390.1M & 32.6 & 38.9 [4.87] & 142.3 & 213.8 & 428.5 \\
+\texttt{PulpBio/LUNA} & \texttt{999c1af0fd6fbf} & 311.8M & 40.3 & 21.2 [2.65] & 43.4 & 104.9 & 366.6 \\
+\texttt{braindecode/cbramod-pretrained} & \texttt{f97752d786867c} & 4.9M & 33.0 & 1.1 [0.14] & 49.0 & 83.2 & 206.8 \\
+\texttt{braindecode/labram-pretrained} & \texttt{c644177b77f70f} & 5.8M & 39.5 & 1.0 [0.13] & 56.4 & 96.8 & 221.4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S7: Frozen Attentive-Probe Ablation and \texttt{LaBraM}/\texttt{CBraMod} Scaling Audit}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Frozen Attentive-Probe ($Q=1, Q=4$) Readout Ablation, Warmup-Guarded Adaptation, and \texttt{LaBraM}/\texttt{CBraMod} Scaling Audit ($N = 40$).}}
+\label{tab:s7_ap_and_scaling}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Readout Pooling vs.\ Warmup-Guarded Two-Phase Adaptation} (Five-Fold Cross-Subject AUROC, $N = 40$)} \\
+\midrule
+Paradigm & Condition & Model & Mean-Pool & Frozen AP ($Q=1$) & Frozen AP ($Q=4$) & Frozen Struct.\ Probe & Adapted (FT/LoRA) \\
+\midrule
+P3 & Raw EEG & \texttt{Universal-Brain} & 0.762 & 0.778 & 0.773 & 0.819 & 0.789 \\
+P3 & Raw EEG & \texttt{REVE-Large} & 0.767 & 0.762 & 0.751 & 0.795 & 0.742 \\
+P3 & EOG-Regressed & \texttt{Universal-Brain} & 0.762 & 0.784 & 0.778 & 0.821 & -- \\
+P3 & EOG-Regressed & \texttt{REVE-Large} & 0.769 & 0.757 & 0.755 & 0.802 & -- \\
+N2pc & Raw EEG & \texttt{Universal-Brain} & 0.585 & 0.674 & 0.710 & 0.720 & 0.717 \\
+N2pc & Raw EEG & \texttt{REVE-Large} & 0.630 & 0.680 & 0.686 & 0.712 & 0.664 \\
+N2pc & EOG-Regressed & \texttt{Universal-Brain} & 0.573 & 0.652 & 0.655 & 0.678 & 0.663 \\
+N2pc & EOG-Regressed & \texttt{REVE-Large} & 0.604 & 0.644 & 0.638 & 0.666 & -- \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: \texttt{LaBraM} and \texttt{CBraMod} Amplitude Scaling Quantiles and \emph{P3} Frozen Probing} (30/30 Channels Mapped, 0 \texttt{CLS} Collisions)} \\
+\midrule
+Model & Scaling Regime & \multicolumn{2}{c}{1st / 50th / 99th Input Quantiles} & \multicolumn{2}{c}{Frozen Within AUROC} & \multicolumn{2}{c}{Frozen Cross AUROC} \\
+\midrule
+\texttt{LaBraM} (5.8M) & Official $\div 100~\mu\text{V}$ ($\times 10^4$) & \multicolumn{2}{c}{$[-0.61,\; -0.01,\; 1.02]$} & \multicolumn{2}{c}{0.619} & \multicolumn{2}{c}{0.648} \\
+\texttt{LaBraM} (5.8M) & Epoch-Demeaned $\div 100~\mu\text{V}$ & \multicolumn{2}{c}{$[-0.52,\; -0.01,\; 0.72]$} & \multicolumn{2}{c}{0.629} & \multicolumn{2}{c}{0.667} \\
+\texttt{LaBraM} (5.8M) & Per-Recording RobustScaler & \multicolumn{2}{c}{$[-1.87,\; -0.00,\; 3.16]$} & \multicolumn{2}{c}{0.618} & \multicolumn{2}{c}{0.659} \\
+\texttt{CBraMod} (4.9M) & Official $\div 100~\mu\text{V}$ ($\times 10^4$) & \multicolumn{2}{c}{$[-0.45,\; -0.01,\; 0.85]$} & \multicolumn{2}{c}{0.694} & \multicolumn{2}{c}{0.730} \\
+\texttt{CBraMod} (4.9M) & Epoch-Demeaned $\div 100~\mu\text{V}$ & \multicolumn{2}{c}{$[-0.51,\; -0.01,\; 0.71]$} & \multicolumn{2}{c}{0.728} & \multicolumn{2}{c}{0.745} \\
+\texttt{CBraMod} (4.9M) & Per-Recording RobustScaler & \multicolumn{2}{c}{$[-1.81,\; -0.00,\; 3.55]$} & \multicolumn{2}{c}{0.695} & \multicolumn{2}{c}{0.721} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S8: Sample-Efficiency Crossovers, Cross-Hardware P300, and Disjoint Montage Transfer}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Training Sample-Efficiency Curves on Unseen \emph{P3} ($N = 40$), Cross-Amplifier Transfer (\texttt{BioSemi} $\rightarrow$ \texttt{g.USBamp BNCI2014\_009}), and Disjoint $15\text{-ch} \rightarrow 15\text{-ch}$ Montage Transfer.}}
+\label{tab:s8_crossover_transfer}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Cross-Subject Few-Participant Curve on Unseen \emph{P3}} ($N_{\text{train}} \in \{1, 2, 4, 8, 16, 32\}$ Source Participants)} \\
+\midrule
+Decoder & Metric & $N_{\text{train}}=1$ & $N_{\text{train}}=2$ & $N_{\text{train}}=4$ & $N_{\text{train}}=8$ & $N_{\text{train}}=16$ & $N_{\text{train}}=32$ \\
+\midrule
+\texttt{Canonical MVPA} & Cross AUROC & 0.605 & 0.626 & 0.661 & 0.695 & 0.721 & 0.739 \\
+\texttt{Matched Linear + PSD} & Cross AUROC & 0.634 & 0.678 & 0.710 & 0.746 & 0.771 & 0.787 \\
+\texttt{Recentered xDAWN} & Cross AUROC & 0.609 & 0.648 & 0.689 & 0.721 & 0.747 & 0.769 \\
+\texttt{EEGNet} (Matched) & Cross AUROC & 0.571 & 0.639 & 0.652 & 0.716 & 0.755 & 0.777 \\
+\texttt{Universal-Brain} & Cross AUROC & 0.679 & 0.709 & 0.750 & 0.777 & 0.801 & 0.819 \\
+\texttt{REVE-Large} & Cross AUROC & 0.646 & 0.680 & 0.729 & 0.759 & 0.780 & 0.795 \\
+\texttt{CBraMod} & Cross AUROC & 0.582 & 0.597 & 0.642 & 0.678 & 0.702 & 0.730 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Within-Subject Few-Trial Calibration Curve on Unseen \emph{P3}} ($K_{\text{train}} \in \{10, 20, 40, 80, 160\}$ Trials/Participant)} \\
+\midrule
+Decoder & Metric & $K_{\text{train}}=10$ & $K_{\text{train}}=20$ & $K_{\text{train}}=40$ & $K_{\text{train}}=80$ & $K_{\text{train}}=160$ & Crossover Note \\
+\midrule
+\texttt{Canonical MVPA} & Within AUROC & 0.561 & 0.609 & 0.671 & 0.708 & 0.741 & Linear shrinkage \\
+\texttt{Matched Linear + PSD} & Within AUROC & 0.565 & 0.588 & 0.640 & 0.694 & 0.751 & Broadband ridge \\
+\texttt{Matched xDAWN} + Riemann & Within AUROC & 0.523 & 0.596 & 0.652 & 0.712 & 0.770 & Leads at $K=160$ \\
+\texttt{EEGNet} (Matched) & Within AUROC & 0.551 & 0.564 & 0.571 & 0.603 & 0.639 & Scratch CNN \\
+\texttt{Universal-Brain} & Within AUROC & 0.587 & 0.631 & 0.665 & 0.714 & 0.761 & Leads at $K=10\text{--}80$ \\
+\texttt{REVE-Large} & Within AUROC & 0.583 & 0.624 & 0.647 & 0.716 & 0.767 & Leads at $K=80$ \\
+\texttt{CBraMod} & Within AUROC & 0.574 & 0.576 & 0.610 & 0.650 & 0.694 & Frozen 1-patch \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel C: Cross-Amplifier \texttt{BioSemi} $\rightarrow$ \texttt{g.USBamp} (\texttt{BNCI2014\_009}, 10 Subjects, 17,280 Trials) \& Disjoint $15\rightarrow 15$~Ch Montage}} \\
+\midrule
+Transfer Experiment & Condition & \texttt{Canon MVPA} & \texttt{Linear+PSD} & \texttt{Rec.\ xDAWN} & \texttt{Universal-Brain} & \texttt{REVE-Large} & \texttt{LUNA-Huge} \\
+\midrule
+Zero-Shot \texttt{BioSemi}$\rightarrow$\texttt{g.USBamp} & Unreferenced $1.0\text{~s}$ (14~ch) & 0.526 & 0.422 & 0.497 & 0.463 & 0.437 & 0.451 \\
+Zero-Shot \texttt{BioSemi}$\rightarrow$\texttt{g.USBamp} & CAR-Harmonized $1.0\text{~s}$ Full & 0.486 & \BNCIZeroCAROneSecLinPSD & 0.515 & \BNCIZeroCAROneSecUB & \BNCIZeroCAROneSecREVE & \BNCIZeroCAROneSecLUNA \\
+Zero-Shot \texttt{BioSemi}$\rightarrow$\texttt{g.USBamp} & CAR-Harmonized $0.5\text{~s}$ Flash & 0.494 & 0.494 & 0.556 & 0.543 & -- & 0.584 \\
+In-Domain \texttt{g.USBamp} ($N_{\text{train}}=1$) & 16-Ch \texttt{BNCI2014\_009} Cross & 0.731 & 0.778 & 0.798 & 0.779 & 0.782 & 0.721 \\
+In-Domain \texttt{g.USBamp} ($N_{\text{train}}=2$) & 16-Ch \texttt{BNCI2014\_009} Cross & 0.763 & 0.819 & 0.840 & 0.829 & 0.825 & 0.767 \\
+In-Domain \texttt{g.USBamp} ($N_{\text{train}}=9$) & 16-Ch \texttt{BNCI2014\_009} Cross & 0.843 & 0.894 & 0.888 & 0.901 & 0.898 & 0.838 \\
+Disjoint $15\text{-ch} \rightarrow 15\text{-ch}$ (P3) & Montage $A \rightarrow B$ (0 Shared Ch) & Naive: 0.669 & 3D Spline: 0.766 & 3D Spline: 0.761 & MNI-8Reg: \textbf{0.782} & MNI-8Reg: 0.758 & AP($Q=4$): 0.761 \\
+Disjoint $15\text{-ch} \rightarrow 15\text{-ch}$ (P3) & Montage $B \rightarrow A$ (0 Shared Ch) & Naive: 0.695 & 3D Spline: 0.764 & 3D Spline: 0.749 & MNI-8Reg: \textbf{0.779} & MNI-8Reg: 0.760 & AP($Q=4$): 0.754 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{Table S9: Imbalanced Precision--Recall, Nested-Platt Calibration, and Stratified EEGBCI}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Panel A: Precision--Recall and Fold-Internal Platt Calibration on Imbalanced ERP CORE Tasks. Panel B: Complete PhysioNet EEGBCI Benchmark ($N = 20$ Unseen Holdout / $N = 103$ Valid Cohort).}}
+\label{tab:s9_calibration_eegbci}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Imbalanced ERP CORE Precision--Recall and Nested-Platt Probability Calibration}} \\
+\midrule
+Paradigm (Pos.\ Prior) & Decoder & AUROC & Per-Subj.\ AUPRC & Raw Brier & Platt Brier & Raw ECE & Platt ECE \\
+\midrule
+P3 (0.200) & \texttt{Canonical MVPA} & 0.739 & 0.477 & 0.199 & 0.144 & 0.204 & 0.026 \\
+P3 (0.200) & \texttt{Matched Linear + PSD} & 0.787 & 0.542 & 0.194 & 0.137 & 0.222 & 0.009 \\
+P3 (0.200) & \texttt{Recentered xDAWN} & 0.769 & 0.523 & 0.190 & 0.135 & 0.208 & 0.014 \\
+P3 (0.200) & \texttt{Universal-Brain} & 0.819 & 0.597 & 0.158 & 0.128 & 0.131 & 0.009 \\
+P3 (0.200) & \texttt{REVE-Large} & 0.795 & 0.552 & 0.172 & 0.134 & 0.154 & 0.009 \\
+\midrule
+ERN (0.116) & \texttt{Canonical MVPA} & 0.929 & 0.683 & 0.101 & 0.067 & 0.136 & 0.013 \\
+ERN (0.116) & \texttt{Matched Linear + PSD} & 0.934 & 0.722 & 0.088 & 0.060 & 0.122 & 0.016 \\
+ERN (0.116) & \texttt{Recentered xDAWN} & 0.932 & 0.756 & 0.101 & 0.060 & 0.143 & 0.014 \\
+ERN (0.116) & \texttt{Universal-Brain} & 0.954 & 0.790 & 0.064 & 0.060 & 0.075 & 0.016 \\
+ERN (0.116) & \texttt{REVE-Large} & 0.951 & 0.798 & 0.069 & 0.064 & 0.073 & 0.018 \\
+\midrule
+MMN (0.200) & \texttt{Canonical MVPA} & 0.619 & 0.301 & 0.239 & 0.158 & 0.277 & 0.010 \\
+MMN (0.200) & \texttt{Matched Linear + PSD} & 0.615 & 0.294 & 0.242 & 0.159 & 0.286 & 0.012 \\
+MMN (0.200) & \texttt{Recentered xDAWN} & 0.623 & 0.317 & 0.240 & 0.156 & 0.283 & 0.004 \\
+MMN (0.200) & \texttt{Universal-Brain} & 0.604 & 0.288 & 0.229 & 0.159 & 0.223 & 0.004 \\
+MMN (0.200) & \texttt{REVE-Large} & 0.608 & 0.296 & 0.231 & 0.158 & 0.236 & 0.011 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Stratified PhysioNet EEGBCI Motor Imagery} (Unseen Holdout $N = 20$ [Trained on $N = 83$] / Full 5-Fold $N = 103$)} \\
+\midrule
+Decoder & Corpus Status & \multicolumn{2}{c}{64-Ch Broadband ($N=20 / 103$)} & \multicolumn{2}{c}{64-Ch 8--30~Hz ($N=20 / 103$)} & 21-Ch Raw ($N=20 / 103$) & 21-Ch CSD ($N=20 / 103$) \\
+\midrule
+Pure Frontal Eye (9-ch, 0.3--4~Hz) & Zero-pretrain & \multicolumn{2}{c}{0.930 / 0.893} & \multicolumn{2}{c}{--} & -- & -- \\
+\texttt{CSP + LDA} (8--30~Hz) & Zero-pretrain & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{0.642 / 0.707} & 0.641 / 0.707 & 0.617 / 0.702 \\
+\texttt{Recentered CSP + LDA} (8--30~Hz) & Zero-pretrain & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{0.694 / 0.728} & 0.650 / 0.722 & 0.662 / 0.720 \\
+\texttt{Recentered FB-Riemann} (0.5--75~Hz) & Zero-pretrain & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{--} & 0.722 / 0.767 & 0.709 / 0.754 \\
+\texttt{ShallowFBCSPNet} (8--30~Hz) & Zero-pretrain & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{--} & 0.728 / 0.760 & 0.716 / 0.740 \\
+\texttt{Matched Linear + PSD} & Zero-pretrain & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{--} & 0.894 / 0.849 & 0.724 / 0.717 \\
+\texttt{Universal-Brain} (85.4M) & Unseen $N=20$ & \multicolumn{2}{c}{0.853 / 0.850} & \multicolumn{2}{c}{0.698 / 0.742} & 0.779 / 0.777 & 0.686 / 0.740 \\
+\texttt{LUNA-Huge} (311.8M) & Zero overlap & \multicolumn{2}{c}{0.887 / 0.837} & \multicolumn{2}{c}{0.492 / 0.503} & 0.869 / 0.798 & 0.516 / 0.567 \\
+\texttt{CBraMod} (4.9M, Frozen) & Zero overlap & \multicolumn{2}{c}{0.904 / 0.869} & \multicolumn{2}{c}{0.545 / 0.609} & 0.839 / 0.794 & 0.676 / 0.697 \\
+\texttt{CBraMod LP-FT} (4.9M, Adapted) & Zero overlap & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{--} & 0.925 / 0.893 & 0.714 / 0.747 \\
+\texttt{REVE-Large}$^*$ (390.1M) & In corpus$^*$ & \multicolumn{2}{c}{0.883 / 0.850} & \multicolumn{2}{c}{0.651 / 0.683} & 0.837 / 0.798 & 0.654 / 0.688 \\
+\texttt{LaBraM}$^*$ (5.8M) & In corpus$^*$ & \multicolumn{2}{c}{0.738 / 0.735} & \multicolumn{2}{c}{0.572 / 0.591} & 0.630 / 0.640 & 0.640 / 0.665 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\clearpage
+\section*{Table S10: Consolidated Full-$N=40$ White-Box Controls, Erasure, Adaptation, and Sub-Patch Audits}
+Replaces the superseded $N = 8$ unstandardized INLP table with the macro-wired five-fold out-of-fold ($N = 40$) summary directly generated by \texttt{funnel\_revamp/04\_build\_funnel\_macros\_and\_tables.py} (\texttt{REVE-Large} true width $D = 1216$; \texttt{MMN} stride strictly on zero-overlap $N = 8$ holdout; \texttt{LUNA-Huge} and \texttt{LaBraM} white-box rows queued in \texttt{paper\_v2/TODO\_RERUNS.md}).
+\input{../funnel_revamp/tex/tab_T4_whitebox_and_controls.tex}
+
+\clearpage
+\section*{Tables S11--S12: Per-Participant Figure~7 Quantitative Summary and Full $N = 40$ Audit}
+\input{../funnel_revamp/tex/fig7_subject_macros.tex}
+\input{../funnel_revamp/tex/tab_S1_fig7_subject_summary.tex}
+\clearpage
+\input{../funnel_revamp/tex/tab_S2_fig7_per_subject_full.tex}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

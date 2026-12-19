@@ -35,7 +35,7 @@ from typing import Any
 
 import mne
 import numpy as np
-from scipy import stats
+from scipy import linalg, signal, stats
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -454,6 +454,52 @@ def _sem_of_map(d: dict[str, float]) -> float:
     return float(vals.std(ddof=1) / math.sqrt(len(vals))) if len(vals) > 1 else 0.0
 
 
+def _extract_custom_epochs_200(
+    recs: list[SubjectRecording], tmin: float, duration: float, l_freq: float = 0.1, h_freq: float = 75.0
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Extract 200 Hz bandpassed 3D epochs (n_trials, n_ch, n_samples), labels, and subject IDs."""
+    sfreq = 200.0
+    n_win = int(round(duration * sfreq))
+    s_pre = int(round(-tmin * sfreq))
+    shared_chs = list(recs[0].ch_names)
+    for r in recs[1:]:
+        shared_chs = [c for c in shared_chs if c in r.ch_names]
+    all_ep, all_y, all_s = [], [], []
+    for r in recs:
+        raw = r.raw_eeg.copy().resample(sfreq, verbose=False).filter(l_freq, h_freq, verbose=False)
+        data = raw.get_data()
+        sh_idx = [r.ch_names.index(c) for c in shared_chs]
+        for t_ev, lb in zip(r.event_times_s, r.labels):
+            c = int(round(float(t_ev) * sfreq))
+            i0 = c - s_pre
+            i1 = i0 + n_win
+            if i0 >= 0 and i1 <= data.shape[1]:
+                seg = data[sh_idx, i0:i1]
+                all_ep.append(seg)
+                all_y.append(int(lb))
+                all_s.append(str(r.subject_id))
+    return (
+        np.asarray(all_ep, dtype=np.float32),
+        np.asarray(all_y, dtype=np.int64),
+        np.asarray(all_s, dtype=object),
+    )
+
+
+def _recenter_epochs_per_subject(epochs: np.ndarray, subject_ids: np.ndarray, reg: float = 1e-6) -> np.ndarray:
+    """Euclidean Alignment (EA) per-subject covariance whitening for Recentered xDAWN Riemannian."""
+    out = np.empty_like(epochs, dtype=np.float64)
+    n_ch = epochs.shape[1]
+    eye = np.eye(n_ch, dtype=np.float64)
+    for sb in np.unique(subject_ids):
+        m = subject_ids == sb
+        X_s = epochs[m].astype(np.float64)
+        covs = np.einsum("nct,ndt->ncd", X_s, X_s) / max(1, X_s.shape[-1])
+        r_bar = covs.mean(axis=0) + reg * eye
+        inv_sqrt = np.real(linalg.fractional_matrix_power(r_bar, -0.5))
+        out[m] = np.einsum("cd,ndt->nct", inv_sqrt, X_s)
+    return out.astype(np.float32)
+
+
 def _run_live_custom_battery(recs: list[SubjectRecording], spec: dict[str, Any], data_dir: Path) -> dict[str, Any]:
     """Execute the complete, symmetric 4-stage empirical battery when custom recordings are present."""
     fm_tmin, fm_tmax = float(spec["fm_window_s"][0]), float(spec["fm_window_s"][1])
@@ -463,11 +509,13 @@ def _run_live_custom_battery(recs: list[SubjectRecording], spec: dict[str, Any],
     n_chans = len(recs[0].ch_names)
 
     print(f"[Custom Cohort LIVE] Running 4-stage funnel battery on N={n_subs} subjects ({n_trials} trials, {n_chans} channels)...")
-    bp = extract_bandpower_features(recs, tmin=fm_tmin, duration=fm_dur)
-    psd_w = evaluate_feature_matrix(bp["X_psd"], bp["y"], bp["subject_ids"], mode="within_subject")
-    psd_c = evaluate_feature_matrix(bp["X_psd"], bp["y"], bp["subject_ids"], mode="cross_subject")
-    rxd_w = evaluate_xdawn_riemannian(recs, tmin=fm_tmin, duration=fm_dur, mode="within_subject", recenter=True)
-    rxd_c = evaluate_xdawn_riemannian(recs, tmin=fm_tmin, duration=fm_dur, mode="cross_subject", recenter=True)
+    X_ep, y_ep, s_ep = _extract_custom_epochs_200(recs, tmin=fm_tmin, duration=fm_dur)
+    X_psd = extract_bandpower_features(X_ep, sfreq=200.0)
+    psd_w = evaluate_feature_matrix(X_psd, y_ep, s_ep, mode="within_subject")
+    psd_c = evaluate_feature_matrix(X_psd, y_ep, s_ep, mode="cross_subject")
+    X_ep_ea = _recenter_epochs_per_subject(X_ep, s_ep)
+    rxd_w = evaluate_xdawn_riemannian(X_ep_ea, y_ep, s_ep, mode="within_subject")
+    rxd_c = evaluate_xdawn_riemannian(X_ep_ea, y_ep, s_ep, mode="cross_subject")
 
     fm_scores: dict[str, dict[str, Any]] = {}
     ub_feat_cache: dict[str, Any] = {}
@@ -501,14 +549,16 @@ def _run_live_custom_battery(recs: list[SubjectRecording], spec: dict[str, Any],
 
     # Symmetric EOG-regression / Surface Laplacian CSD audit
     recs_cln, cln_mode = _clean_custom_recs_eog_or_csd(recs, spec)
-    rxd_c_cln = evaluate_xdawn_riemannian(recs_cln, tmin=fm_tmin, duration=fm_dur, mode="cross_subject", recenter=True)
+    X_ep_cln, y_ep_cln, s_ep_cln = _extract_custom_epochs_200(recs_cln, tmin=fm_tmin, duration=fm_dur)
+    X_ep_cln_ea = _recenter_epochs_per_subject(X_ep_cln, s_ep_cln)
+    rxd_c_cln = evaluate_xdawn_riemannian(X_ep_cln_ea, y_ep_cln, s_ep_cln, mode="cross_subject")
     fr_ub_cln = extract_fm_features(recs_cln, "ub_base", tmin=fm_tmin, duration=fm_dur, batch_size=32)
     rc_ub_cln = evaluate_feature_matrix(fr_ub_cln["X_struct"], fr_ub_cln["y"], fr_ub_cln["subject_ids"], mode="cross_subject")
 
     # Split-half reliability & calibration sample-efficiency curves
     rsb_ub = _compute_split_half_rsb(ub_feat_cache["X_struct"], ub_feat_cache["y"], ub_feat_cache["subject_ids"])
     within_k_ub = _compute_within_k_curve(ub_feat_cache["X_struct"], ub_feat_cache["y"], ub_feat_cache["subject_ids"])
-    within_k_psd = _compute_within_k_curve(bp["X_psd"], bp["y"], bp["subject_ids"])
+    within_k_psd = _compute_within_k_curve(X_psd, y_ep, s_ep)
 
     # Canonical ERP waveform & shared-channel 2D scalp topography (saved to custom_cohort_signals.npz!)
     ch_t = spec["canonical_erp_channel"]

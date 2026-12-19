@@ -2106,7 +2106,7 @@
       "elapsed_s": 820.005774974823
     },
     "reve_large": {
-      "encoder_width_d": 1280,
+      "encoder_width_d": 1216,
       "base_unmodified": {
         "n_subjects": 40,
         "n_folds": 5,
