@@ -1,0 +1,134 @@
+{
+  "device": "mps",
+  "p3_railed_repaired": {
+    "sub-009": [
+      "PO8"
+    ],
+    "sub-030": [
+      "Fp1"
+    ],
+    "sub-035": [
+      "PO3"
+    ],
+    "sub-039": [
+      "Oz"
+    ]
+  },
+  "check1_f7e_label_anchored": {
+    "n": 40,
+    "label_anchored_ersp_cos_mean": 0.3340338059587575,
+    "label_anchored_ersp_cos_sem": 0.02720887513200982,
+    "vs_ub_auroc_pearson_r": 0.47872486212568305,
+    "vs_ub_auroc_pearson_p": 0.0017788199012473914,
+    "vs_ub_auroc_spearman_rho": 0.48011257035647287,
+    "vs_ub_auroc_spearman_p": 0.0017171998707082483
+  },
+  "check2_f8a_0p1_75hz": {
+    "bands": [
+      "delta",
+      "theta",
+      "alpha",
+      "beta",
+      "gamma"
+    ],
+    "haufe_evoked_0p1_75hz_pct_mean": [
+      79.8269757446258,
+      6.89398329078236,
+      7.812713614477892,
+      3.6636505212907116,
+      1.802676828822006
+    ],
+    "haufe_evoked_0p1_75hz_pct_sem": [
+      2.2321654324739697,
+      0.5669654301968958,
+      1.3749377979556552,
+      0.47781722226018275,
+      0.2802226694461652
+    ],
+    "raw_grad_pct_mean": [
+      3.004648078999404,
+      8.925369975092208,
+      16.75695227660805,
+      50.0298841182037,
+      21.283145551096556
+    ],
+    "input_scaled_XG_grad_pct_mean": [
+      32.083252163505016,
+      18.936121248114464,
+      29.119255058140368,
+      18.55697081968068,
+      1.304400710559475
+    ],
+    "linear_mvpa_0p1_75hz_w_pct_mean": [
+      64.9380852127995,
+      14.674596494224676,
+      8.789879018241505,
+      7.04829897786732,
+      4.549140296032298
+    ],
+    "paired_t39_delta_haufe_vs_raw_grad": {
+      "t": 33.64121405258885,
+      "p": 2.0019847107015053e-30,
+      "diff_pct": 76.8223276656264
+    },
+    "paired_t39_delta_haufe_vs_XG_grad": {
+      "t": 26.882372140395088,
+      "p": 8.828028752142772e-27,
+      "diff_pct": 47.74372358112079
+    }
+  },
+  "check3_exact_post_l1_groupnorm": {
+    "architecture": {
+      "layer_path": "model.tokenizers.eeg.input_proj.module.layers[1]",
+      "layer_repr": "GroupNorm(8, 128, eps=1e-05, affine=True, bias=True)",
+      "num_groups": 8,
+      "num_channels": 128,
+      "preceded_by": "Conv1d(1, 128, kernel_size=(9,), stride=(5,), padding=(4,))"
+    },
+    "prefrontal_lo_mean": 1.0368422884731108,
+    "prefrontal_hi_mean": 0.9935311890974194,
+    "prefrontal_change_pct": -4.177211892029664,
+    "prefrontal_n_dropped": 27,
+    "prefrontal_paired_t": -2.311215495300054,
+    "prefrontal_paired_p": 0.026194596817176244,
+    "fp_pz_ratio_lo_mean": 0.893391105179224,
+    "fp_pz_ratio_hi_mean": 0.8571999222158639,
+    "fp_pz_ratio_change_pct": -4.050989846837549,
+    "fp_pz_ratio_paired_t": -1.9382598228085486,
+    "fp_pz_ratio_paired_p": 0.059854526886390313
+  },
+  "check4_eegbci_raw_vs_csd_spectrum": {
+    "n_subjects": 20,
+    "raw_sub8hz_share_pct": 73.68834245249663,
+    "raw_8_30hz_share_pct": 22.90296185590625,
+    "csd_sub8hz_share_pct": 52.89187096128961,
+    "csd_8_30hz_share_pct": 35.5983677847594,
+    "sub8hz_to_mu_ratio_raw": 3.2174154118627136,
+    "sub8hz_to_mu_ratio_csd": 1.485794834220855
+  },
+  "check5_labram_notch60_p3_n2pc": {
+    "P3": {
+      "cross_40sub_mean": 0.64767578125,
+      "cross_40sub_sem": 0.012755505646121447,
+      "selected_c_per_fold": [
+        0.001,
+        0.0001,
+        0.001,
+        0.0001,
+        0.001
+      ]
+    },
+    "N2pc": {
+      "cross_40sub_mean": 0.6092371977033413,
+      "cross_40sub_sem": 0.008533958186158241,
+      "selected_c_per_fold": [
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    }
+  },
+  "total_elapsed_s": 245.53209358401364
+}
