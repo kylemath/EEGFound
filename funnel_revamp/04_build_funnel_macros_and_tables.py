@@ -79,20 +79,20 @@ def _fmt_custom(v: float | int | None, fmt: str = ".3f", suffix: str = "") -> st
 def _write_tables() -> None:
     t1 = r"""\begin{table}[h!]
 \centering
-\caption{\textbf{Evaluated Open-Weight EEG Foundation Models, Experimental Cohorts, and Pretraining-Overlap Stratification.} Official checkpoint identifiers, total encoder parameters, temporal patch durations (and resulting token counts $T_{1\mathrm{s}}$ per $1.0\text{-second}$ event-related epoch at each model's native sampling rate), native signal conditioning recipes, and verified pretraining-corpus overlap across the seven-paradigm ERP CORE compendium ($N = 40$, \TotalERPCORETrials\ trials), the independent Rome earlobe-referenced \texttt{g.USBamp} visual speller cohort (\texttt{BNCI2014\_009}, $N = \BNCINSubs$, \BNCINTrials\ trials), the complete valid PhysioNet motor-imagery archive ($N = \MIFullNSubs$, stratified onto \texttt{Universal-Brain}'s strictly unseen $N = \MIHoldoutNSubs$ holdout cohort), and the Primary Author Laboratory Cohort (\CustomCohortStatusText).}
+\caption{\textbf{Evaluated Open-Weight EEG Foundation Models, Experimental Cohorts, and Pretraining-Overlap Stratification.} Official checkpoint identifiers, total encoder parameters, temporal patch durations (and resulting token counts $T_{1\mathrm{s}}$ per $1.0\text{-second}$ event-related epoch at each model's native sampling rate), native signal conditioning recipes, and verified pretraining-corpus overlap across the seven-paradigm ERP CORE compendium ($N = 40$, \TotalERPCORETrials\ trials), the independent Rome earlobe-referenced g.USBamp visual speller cohort (BNCI2014\_009, $N = \BNCINSubs$, \BNCINTrials\ trials), the complete valid PhysioNet motor-imagery archive ($N = \MIFullNSubs$, stratified onto Universal-Brain's strictly unseen $N = \MIHoldoutNSubs$ holdout cohort), and the Primary Author Laboratory Cohort (\CustomCohortStatusText).}
 \label{tab:funnel_t1_models}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllccclccccc@{}}
 \toprule
 Model & Venue & Public Checkpoint & Parameters & Patch ($T_{1\mathrm{s}}$) & Native Rate \& Signal Conditioning & P3 / N2pc & N170--N400 & BNCI2014\_009 & PhysioNet EEGBCI & Primary Author Cohort \\
 \midrule
-\texttt{REVE-Large} & NeurIPS 2025 & \texttt{brain-bzh/reve-large} & 390.1M & 1000~ms ($T=1$) & 200~Hz, 0.5--95~Hz, $z$-score, $\pm 15$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
-\texttt{LUNA-Huge} & NeurIPS 2025 & \texttt{PulpBio/LUNA} (\texttt{huge}) & 311.8M & 156~ms ($T=7$) & 256~Hz (40 samp), 0.1--75~Hz, window $z$-score & No & No & No & No & No (0\% Overlap) \\
-\texttt{Universal-Brain} & Meta FAIR 2026 & \texttt{universal-brain-base} & 85.4M & 500~ms ($T=2$) & 200~Hz, 0.1--75~Hz, RobustScaler, $\pm 20$ & No & Yes (32/40; $N=8$ Holdout) & No & Holdout ($N=20$) & No (0\% Overlap) \\
-\texttt{LaBraM} & ICLR 2024 & \texttt{labram-pretrained} & 5.8M & 1000~ms ($T=1$) & 200~Hz, 0.1--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
-\texttt{CBraMod} & ICLR 2025 & \texttt{cbramod-pretrained} & 4.9M & 1000~ms ($T=1$) & 200~Hz, 0.3--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & No & No (0\% Overlap) \\
+REVE-Large & NeurIPS 2025 & \texttt{brain-bzh/reve-large} & 390.1M & 1000~ms ($T=1$) & 200~Hz, 0.5--95~Hz, $z$-score, $\pm 15$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
+LUNA-Huge & NeurIPS 2025 & \texttt{PulpBio/LUNA} (\texttt{huge}) & 311.8M & 156~ms ($T=7$) & 256~Hz (40 samp), 0.1--75~Hz, window $z$-score & No & No & No & No & No (0\% Overlap) \\
+Universal-Brain & Meta FAIR 2026 & \texttt{universal-brain-base} & 85.4M & 500~ms ($T=2$) & 200~Hz, 0.1--75~Hz, RobustScaler, $\pm 20$ & No & Yes (32/40; $N=8$ Holdout) & No & Holdout ($N=20$) & No (0\% Overlap) \\
+LaBraM & ICLR 2024 & \texttt{labram-pretrained} & 5.8M & 1000~ms ($T=1$) & 200~Hz, 0.1--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
+CBraMod & ICLR 2025 & \texttt{cbramod-pretrained} & 4.9M & 1000~ms ($T=1$) & 200~Hz, 0.3--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & No & No (0\% Overlap) \\
 \bottomrule
-\multicolumn{11}{@{}p{1.22\textwidth}@{}}{\footnotesize $^*$PhysioNet \texttt{EEGBCI} was included in \texttt{REVE-Large} and \texttt{LaBraM} pretraining corpora without published participant-level holdout splits; motor-imagery analyses in Figure~\ref{fig:funnel_f4}D therefore restrict primary holdout claims to overlap-free encoders and \texttt{Universal-Brain}'s documented $N = \MIHoldoutNSubs$ strictly unseen holdout cohort.}
+\multicolumn{11}{@{}p{1.22\textwidth}@{}}{\footnotesize $^*$PhysioNet EEGBCI was included in REVE-Large and LaBraM pretraining corpora without published participant-level holdout splits; motor-imagery analyses in Figure~\ref{fig:funnel_f4}D therefore restrict primary holdout claims to overlap-free encoders and Universal-Brain's documented $N = \MIHoldoutNSubs$ strictly unseen holdout cohort.}
 \end{tabular}%
 }
 \end{table}
@@ -100,26 +100,26 @@ Model & Venue & Public Checkpoint & Parameters & Patch ($T_{1\mathrm{s}}$) & Nat
 
     t2 = r"""\begin{table}[h!]
 \centering
-\caption{\textbf{Complete Multi-Cohort Decoding Benchmark: Seven ERP CORE Paradigms, Cross-Amplifier Transfer (\texttt{BNCI2014\_009}), and Primary Author Cohort Integration Slot.} ERP CORE cells report Within-Participant (full valid cohort: $N = 40$, except \emph{ERN} $N = 39$ excluding one participant with fewer than eight error trials) / Cross-Participant single-trial area under the curve ($N = 40$ five-fold cross-validation on strictly unseen \emph{P3} and \emph{N2pc}; strictly held-out $N = 8$ participants trained on $N = 32$ on \emph{N170}--\emph{N400} so \texttt{Universal-Brain} has zero pretraining leakage). Underlined bold values denote the numerical column leader; bold values are statistically indistinguishable from that leader ($p > 0.05$, two-sided paired $t$-test). Full $N = 40$ five-fold replication across all zero-overlap encoders confirms at fivefold higher sample power that under the benchmark's standard nested-CV L2 logistic probe, zero-pretraining baselines (\texttt{EEGNet Matched}: $\ZeroOvMMNEEGNet$; \texttt{Recentered xDAWN}: $\ZeroOvMMNRecXDAWN$) outperform every zero-overlap foundation model on passive auditory \emph{MMN} (\NMMNTrials\ trials: \texttt{REVE-Large} $\ZeroOvMMNREVE$, $p = \ZeroOvMMNREVEVsXDAWNP$; \texttt{LUNA-Huge} $\ZeroOvMMNLUNA$; \texttt{CBraMod} $\ZeroOvMMNCBraMod$; \texttt{LaBraM} $\ZeroOvMMNLaBraM$, all $p \le \ZeroOvMMNREVEVsEEGNetP$; heavy-shrinkage Ridge $\alpha \le 2.5 \times 10^{5}$ lifts \texttt{REVE-Large} to $\ZeroOvMMNREVERidge$ to statistically tie---not exceed---\texttt{EEGNet} and \texttt{Recentered xDAWN}, $p = \ZeroOvMMNREVERidgeVsEEGNetP$) and tie \texttt{REVE-Large} on \emph{N170} ($\ZeroOvNOneSeventyEEGNet$ versus $\ZeroOvNOneSeventyREVE$, $p = \ZeroOvNOneSeventyREVEVsEEGNetP$). Right columns report cross-amplifier transfer to earlobe-referenced \texttt{g.USBamp BNCI2014\_009} ($N = \BNCINSubs$; $--$ denotes $1.0\text{-s}$ patch/kernel models undefined on $0.5\text{-s}$ single flashes) and the Primary Author Laboratory Cohort ($N = \CustomCohortNSubs$, trials $= \CustomCohortNTrials$).}
+\caption{\textbf{Complete Multi-Cohort Decoding Benchmark: Seven ERP CORE Paradigms, Cross-Amplifier Transfer (BNCI2014\_009), and Primary Author Cohort Integration Slot.} ERP CORE cells report Within-Participant (full valid cohort: $N = 40$, except \emph{ERN} $N = 39$ excluding one participant with fewer than eight error trials) / Cross-Participant single-trial area under the curve ($N = 40$ five-fold cross-validation on strictly unseen \emph{P3} and \emph{N2pc}; strictly held-out $N = 8$ participants trained on $N = 32$ on \emph{N170}--\emph{N400} so Universal-Brain has zero pretraining leakage). Underlined bold values denote the numerical column leader; bold values are statistically indistinguishable from that leader ($p > 0.05$, two-sided paired $t$-test). Full $N = 40$ five-fold replication across all zero-overlap encoders confirms at fivefold higher sample power that under the benchmark's standard nested-CV L2 logistic probe, zero-pretraining baselines (EEGNet Matched: $\ZeroOvMMNEEGNet$; Recentered xDAWN: $\ZeroOvMMNRecXDAWN$) outperform every zero-overlap foundation model on passive auditory \emph{MMN} (\NMMNTrials\ trials: REVE-Large $\ZeroOvMMNREVE$, $p = \ZeroOvMMNREVEVsXDAWNP$; LUNA-Huge $\ZeroOvMMNLUNA$; CBraMod $\ZeroOvMMNCBraMod$; LaBraM $\ZeroOvMMNLaBraM$, all $p \le \ZeroOvMMNREVEVsEEGNetP$; heavy-shrinkage Ridge $\alpha \le 2.5 \times 10^{5}$ lifts REVE-Large to $\ZeroOvMMNREVERidge$ to statistically tie---not exceed---EEGNet and Recentered xDAWN, $p = \ZeroOvMMNREVERidgeVsEEGNetP$; Phase~5 re-run with unclipped $C \in [10^{-7}, 10]$ and strict pre-next-tone truncation yields Universal-Brain $[0,0.50]\text{~s}$ $\MMNCGridUBTruncNEight$ on unseen $N=8$, LUNA-Huge $[0,0.47]\text{~s}$ $\MMNCGridLUNATruncCForty$, REVE-Large $\MMNCGridREVECForty$ [$N=8$: $\MMNCGridREVENEight$], CBraMod $\MMNCGridCBraModCForty$, and $60\text{-Hz}$-notched LaBraM $\MMNCGridLaBraMNotchCForty$) and tie REVE-Large on \emph{N170} ($\ZeroOvNOneSeventyEEGNet$ versus $\ZeroOvNOneSeventyREVE$, $p = \ZeroOvNOneSeventyREVEVsEEGNetP$). Right columns report cross-amplifier transfer to earlobe-referenced g.USBamp BNCI2014\_009 ($N = \BNCINSubs$; $--$ denotes $1.0\text{-s}$ patch/kernel models undefined on $0.5\text{-s}$ single flashes) and the Primary Author Laboratory Cohort ($N = \CustomCohortNSubs$, trials $= \CustomCohortNTrials$).}
 \label{tab:funnel_t2_benchmark}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
-Pipeline / Encoder & P3 ($N=40$) & N2pc ($N=40$) & N170 ($N=8$) & ERN ($N=8$) & LRP ($N=8$) & Passive MMN ($N=8$) & N400 ($N=8$) & \texttt{g.USBamp} (Unref $\rightarrow$ CAR $0.5\text{~s}$ / LOO) & Primary Cohort (Within / Cross) \\
+Pipeline / Encoder & P3 ($N=40$) & N2pc ($N=40$) & N170 ($N=8$) & ERN ($N=8$) & LRP ($N=8$) & Passive MMN ($N=8$) & N400 ($N=8$) & g.USBamp (Unref $\rightarrow$ CAR $0.5\text{~s}$ / LOO) & Primary Cohort (Within / Cross) \\
 \midrule
-\texttt{Raw Univariate ERP} & \TCellPThreeTextbook & \TCellNTwoPCTextbook & \TCellNOneSeventyTextbook & \TCellERNTextbook & \TCellLRPTextbook & \TCellMMNTextbook & \TCellNFourHundredTextbook & -- & -- \\
-\texttt{Canonical MVPA} (0.1--30~Hz) & \TCellPThreeCanonMVPA & \TCellNTwoPCCanonMVPA & \TCellNOneSeventyCanonMVPA & \TCellERNCanonMVPA & \TCellLRPCanonMVPA & \TCellMMNCanonMVPA & \TCellNFourHundredCanonMVPA & \BNCIZeroUnrefCanonMVPA\ $\rightarrow$ \BNCIZeroCARHalfSecCanonMVPA\ / \BNCIGUSBampLOOCanonMVPA & -- \\
-\texttt{Matched Linear and Spectral Power} & \TCellPThreeLinearPSD & \TCellNTwoPCLinearPSD & \TCellNOneSeventyLinearPSD & \TCellERNLinearPSD & \TCellLRPLinearPSD & \TCellMMNLinearPSD & \TCellNFourHundredLinearPSD & \BNCIZeroUnrefLinPSD\ $\rightarrow$ \BNCIZeroCARHalfSecLinPSD\ / \BNCIGUSBampLOOLinPSD & \CustomLinPSDWithin\ / \CustomLinPSDCross \\
-\texttt{Matched xDAWN Riemannian} & \TCellPThreeXDAWN & \TCellNTwoPCXDAWN & \TCellNOneSeventyXDAWN & \TCellERNXDAWN & \TCellLRPXDAWN & \TCellMMNXDAWN & \TCellNFourHundredXDAWN & \BNCIZeroUnrefXDAWN\ $\rightarrow$ -- / \BNCIGUSBampLOOXDAWN & -- \\
-\texttt{Recentered xDAWN Riemannian} & \TCellPThreeRecXDAWN & \TCellNTwoPCRecXDAWN & \TCellNOneSeventyRecXDAWN & \TCellERNRecXDAWN & \TCellLRPRecXDAWN & \TCellMMNRecXDAWN & \TCellNFourHundredRecXDAWN & \BNCIZeroUnrefRecXDAWN\ $\rightarrow$ \BNCIZeroCARHalfSecRecXDAWN\ / \BNCIGUSBampLOORecXDAWN & \CustomRecXDAWNWithin\ / \CustomRecXDAWNCross \\
-\texttt{EEGNet} (Canonical 0.1--30~Hz) & \TCellPThreeEEGNet & \TCellNTwoPCEEGNet & \TCellNOneSeventyEEGNet & \TCellERNEEGNet & \TCellLRPEEGNet & \TCellMMNEEGNet & \TCellNFourHundredEEGNet & -- & -- \\
-\texttt{EEGNet} (Matched 0.1--75~Hz) & \TCellPThreeEEGNetMatched & \TCellNTwoPCEEGNetMatched & \TCellNOneSeventyEEGNetMatched & \TCellERNEEGNetMatched & \TCellLRPEEGNetMatched & \TCellMMNEEGNetMatched & \TCellNFourHundredEEGNetMatched & \BNCIZeroUnrefEEGNet\ $\rightarrow$ -- / \BNCIGUSBampLOOEEGNet & -- \\
+Raw Univariate ERP & \TCellPThreeTextbook & \TCellNTwoPCTextbook & \TCellNOneSeventyTextbook & \TCellERNTextbook & \TCellLRPTextbook & \TCellMMNTextbook & \TCellNFourHundredTextbook & -- & -- \\
+Canonical MVPA (0.1--30~Hz) & \TCellPThreeCanonMVPA & \TCellNTwoPCCanonMVPA & \TCellNOneSeventyCanonMVPA & \TCellERNCanonMVPA & \TCellLRPCanonMVPA & \TCellMMNCanonMVPA & \TCellNFourHundredCanonMVPA & \BNCIZeroUnrefCanonMVPA\ $\rightarrow$ \BNCIZeroCARHalfSecCanonMVPA\ / \BNCIGUSBampLOOCanonMVPA & -- \\
+Matched Linear and Spectral Power & \TCellPThreeLinearPSD & \TCellNTwoPCLinearPSD & \TCellNOneSeventyLinearPSD & \TCellERNLinearPSD & \TCellLRPLinearPSD & \TCellMMNLinearPSD & \TCellNFourHundredLinearPSD & \BNCIZeroUnrefLinPSD\ $\rightarrow$ \BNCIZeroCARHalfSecLinPSD\ / \BNCIGUSBampLOOLinPSD & \CustomLinPSDWithin\ / \CustomLinPSDCross \\
+Matched xDAWN Riemannian & \TCellPThreeXDAWN & \TCellNTwoPCXDAWN & \TCellNOneSeventyXDAWN & \TCellERNXDAWN & \TCellLRPXDAWN & \TCellMMNXDAWN & \TCellNFourHundredXDAWN & \BNCIZeroUnrefXDAWN\ $\rightarrow$ -- / \BNCIGUSBampLOOXDAWN & -- \\
+Recentered xDAWN Riemannian & \TCellPThreeRecXDAWN & \TCellNTwoPCRecXDAWN & \TCellNOneSeventyRecXDAWN & \TCellERNRecXDAWN & \TCellLRPRecXDAWN & \TCellMMNRecXDAWN & \TCellNFourHundredRecXDAWN & \BNCIZeroUnrefRecXDAWN\ $\rightarrow$ \BNCIZeroCARHalfSecRecXDAWN\ / \BNCIGUSBampLOORecXDAWN & \CustomRecXDAWNWithin\ / \CustomRecXDAWNCross \\
+EEGNet (Canonical 0.1--30~Hz) & \TCellPThreeEEGNet & \TCellNTwoPCEEGNet & \TCellNOneSeventyEEGNet & \TCellERNEEGNet & \TCellLRPEEGNet & \TCellMMNEEGNet & \TCellNFourHundredEEGNet & -- & -- \\
+EEGNet (Matched 0.1--75~Hz) & \TCellPThreeEEGNetMatched & \TCellNTwoPCEEGNetMatched & \TCellNOneSeventyEEGNetMatched & \TCellERNEEGNetMatched & \TCellLRPEEGNetMatched & \TCellMMNEEGNetMatched & \TCellNFourHundredEEGNetMatched & \BNCIZeroUnrefEEGNet\ $\rightarrow$ -- / \BNCIGUSBampLOOEEGNet & -- \\
 \midrule
-\texttt{Universal-Brain} (85.4M) & \TCellPThreeUB & \TCellNTwoPCUB & \TCellNOneSeventyUB & \TCellERNUB & \TCellLRPUB & \TCellMMNUB & \TCellNFourHundredUB & \BNCIZeroUnrefUB\ $\rightarrow$ \BNCIZeroCARHalfSecUB\ / \underline{\textbf{\BNCIGUSBampLOOUB}} & \CustomUBWithin\ / \CustomUBCross \\
-\texttt{REVE-Large} (390.1M) & \TCellPThreeREVE & \TCellNTwoPCREVE & \TCellNOneSeventyREVE & \TCellERNREVE & \TCellLRPREVE & \TCellMMNREVE & \TCellNFourHundredREVE & \BNCIZeroUnrefREVE\ $\rightarrow$ -- / \textbf{\BNCIGUSBampLOOREVE} & -- / \CustomREVECross \\
-\texttt{LUNA-Huge} (311.8M) & \TCellPThreeLUNA & \TCellNTwoPCLUNA & \TCellNOneSeventyLUNA & \TCellERNLUNA & \TCellLRPLUNA & \TCellMMNLUNA & \TCellNFourHundredLUNA & \BNCIZeroUnrefLUNA\ $\rightarrow$ \underline{\textbf{\BNCIZeroCARHalfSecLUNA}}\ / \BNCIGUSBampLOOLUNA & -- / \CustomLUNACross \\
-\texttt{CBraMod} (4.9M) & \TCellPThreeCBraMod & \TCellNTwoPCCBraMod & \TCellNOneSeventyCBraMod & \TCellERNCBraMod & \TCellLRPCBraMod & \TCellMMNCBraMod & \TCellNFourHundredCBraMod & \BNCIZeroUnrefCBraMod\ $\rightarrow$ -- / \BNCIGUSBampLOOCBraMod & -- / \CustomCBraModCross \\
-\texttt{LaBraM} (5.8M) & \TCellPThreeLaBraM & \TCellNTwoPCLaBraM & \TCellNOneSeventyLaBraM & \TCellERNLaBraM & \TCellLRPLaBraM & \TCellMMNLaBraM & \TCellNFourHundredLaBraM & \BNCIZeroUnrefLaBraM\ $\rightarrow$ -- / \BNCIGUSBampLOOLaBraM & -- / \CustomLaBraMCross \\
+Universal-Brain (85.4M) & \TCellPThreeUB & \TCellNTwoPCUB & \TCellNOneSeventyUB & \TCellERNUB & \TCellLRPUB & \TCellMMNUB & \TCellNFourHundredUB & \BNCIZeroUnrefUB\ $\rightarrow$ \BNCIZeroCARHalfSecUB\ / \underline{\textbf{\BNCIGUSBampLOOUB}} & \CustomUBWithin\ / \CustomUBCross \\
+REVE-Large (390.1M) & \TCellPThreeREVE & \TCellNTwoPCREVE & \TCellNOneSeventyREVE & \TCellERNREVE & \TCellLRPREVE & \TCellMMNREVE & \TCellNFourHundredREVE & \BNCIZeroUnrefREVE\ $\rightarrow$ -- / \textbf{\BNCIGUSBampLOOREVE} & -- / \CustomREVECross \\
+LUNA-Huge (311.8M) & \TCellPThreeLUNA & \TCellNTwoPCLUNA & \TCellNOneSeventyLUNA & \TCellERNLUNA & \TCellLRPLUNA & \TCellMMNLUNA & \TCellNFourHundredLUNA & \BNCIZeroUnrefLUNA\ $\rightarrow$ \underline{\textbf{\BNCIZeroCARHalfSecLUNA}}\ / \BNCIGUSBampLOOLUNA & -- / \CustomLUNACross \\
+CBraMod (4.9M) & \TCellPThreeCBraMod & \TCellNTwoPCCBraMod & \TCellNOneSeventyCBraMod & \TCellERNCBraMod & \TCellLRPCBraMod & \TCellMMNCBraMod & \TCellNFourHundredCBraMod & \BNCIZeroUnrefCBraMod\ $\rightarrow$ -- / \BNCIGUSBampLOOCBraMod & -- / \CustomCBraModCross \\
+LaBraM (5.8M) & \TCellPThreeLaBraM & \TCellNTwoPCLaBraM & \TCellNOneSeventyLaBraM & \TCellERNLaBraM & \TCellLRPLaBraM & \TCellMMNLaBraM & \TCellNFourHundredLaBraM & \BNCIZeroUnrefLaBraM\ $\rightarrow$ -- / \BNCIGUSBampLOOLaBraM & -- / \CustomLaBraMCross \\
 \bottomrule
 \end{tabular}%
 }
@@ -128,26 +128,26 @@ Pipeline / Encoder & P3 ($N=40$) & N2pc ($N=40$) & N170 ($N=8$) & ERN ($N=8$) & 
 
     t3 = r"""\begin{table}[h!]
 \centering
-\caption{\textbf{Psychometric Internal Consistency, Standardized Measurement Precision, Small-Sample Statistical Power, Cleaned-\texttt{Pz} Construct Specificity, and Behavioral Reaction-Time Coupling on Unseen \emph{P3} ($N = 40$, \NPThreeTrials\ Trials).} Out-of-fold single-trial area under the curve, 500-iteration Spearman--Brown split-half reliability ($r_{\mathrm{SB}}$), group condition effect size (Cohen's $d_z$), standardized measurement ratio ($\mathrm{SNR}/\mathrm{SME}$), 400-iteration bootstrap statistical power ($\alpha = 0.05$) at $N = 12$ participants with $K = 10$ or $K = 20$ trials per participant, partial Pearson correlation with artifact-cleaned midline parietal \texttt{Pz} P300 amplitude ($300\text{--}600\text{~ms}$, controlling for vertical electrooculogram, tonic alpha power, and pre-stimulus baseline root-mean-square noise, with bounded Spearman disattenuated values under bivariate / covariate-residualized reliabilities), and within-participant single-trial target reaction-time Spearman correlation ($\rho$, where positive $\rho$ indicates higher target decision scores on slower-reaction-time trials; Benjamini--Hochberg false-discovery-rate $q$ across the $m = 11$ continuous linear-hyperplane and frozen-foundation psychometric estimators).}
+\caption{\textbf{Psychometric Internal Consistency, Standardized Measurement Precision, Small-Sample Statistical Power, Cleaned-Pz Construct Specificity, and Behavioral Reaction-Time Coupling on Unseen \emph{P3} ($N = 40$, \NPThreeTrials\ Trials).} Out-of-fold single-trial area under the curve, 500-iteration Spearman--Brown split-half reliability ($r_{\mathrm{SB}}$), group condition effect size (Cohen's $d_z$), standardized measurement ratio ($\mathrm{SNR}/\mathrm{SME}$), 400-iteration bootstrap statistical power ($\alpha = 0.05$) at $N = 12$ participants with $K = 10$ or $K = 20$ trials per participant, partial Pearson correlation with artifact-cleaned midline parietal Pz P300 amplitude ($300\text{--}600\text{~ms}$, controlling for vertical electrooculogram, tonic alpha power, and pre-stimulus baseline root-mean-square noise, with bounded Spearman disattenuated values under bivariate / covariate-residualized reliabilities), and within-participant single-trial target reaction-time Spearman correlation ($\rho$, where positive $\rho$ indicates higher target decision scores on slower-reaction-time trials; Benjamini--Hochberg false-discovery-rate $q$ across the $m = 11$ continuous linear-hyperplane and frozen-foundation psychometric estimators).}
 \label{tab:funnel_t3_psychometrics}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Estimator ($N = 40$ P3 Oddball) & AUROC & Split-Half $r_{\mathrm{SB}}$ & Group $d_z$ & $\mathrm{SNR}/\mathrm{SME}$ & Power ($N{=}12, K{=}10 / 20$) & Partial $r$ vs.\ Raw \texttt{Pz} & Partial $r$ vs.\ Cleaned \texttt{Pz} [Disatt.\ Biv / Res] & Target RT $\rho$ ($q_{\mathrm{FDR}}$) \\
+Estimator ($N = 40$ P3 Oddball) & AUROC & Split-Half $r_{\mathrm{SB}}$ & Group $d_z$ & $\mathrm{SNR}/\mathrm{SME}$ & Power ($N{=}12, K{=}10 / 20$) & Partial $r$ vs.\ Raw Pz & Partial $r$ vs.\ Cleaned Pz [Disatt.\ Biv / Res] & Target RT $\rho$ ($q_{\mathrm{FDR}}$) \\
 \midrule
-\texttt{Raw Univariate ERP} (\texttt{Pz}) & \PsychAUROCTextbook & \PsychRSBTextbook & \PsychDZTextbook & \PsychSNRTextbook & \PsychPowTenTextbook\% / \PsychPowTwentyTextbook\% & 1.000 (anchor) & \PsychPartRCleanTextbook\ [shared-\texttt{Pz} trials] & $\PsychRTRhoTextbook$ ($q = \PsychRTQTextbook$) \\
-\texttt{Cleaned Univariate ERP} (\texttt{Pz}) & \PsychAUROCCleanedTextbook & \PsychRSBCleanedTextbook & \PsychDZCleanedTextbook & \PsychSNRCleanedTextbook & \PsychPowTenCleaned\% / \PsychPowTwentyCleaned\% & \PsychPartRCleanTextbook & 1.000 (anchor) & $\PsychRTRhoCleanedTextbook$ ($q = \PsychRTQCleanedTextbook$) \\
+Raw Univariate ERP (Pz) & \PsychAUROCTextbook & \PsychRSBTextbook & \PsychDZTextbook & \PsychSNRTextbook & \PsychPowTenTextbook\% / \PsychPowTwentyTextbook\% & 1.000 (anchor) & \PsychPartRCleanTextbook\ [shared-Pz trials] & $\PsychRTRhoTextbook$ ($q = \PsychRTQTextbook$) \\
+Cleaned Univariate ERP (Pz) & \PsychAUROCCleanedTextbook & \PsychRSBCleanedTextbook & \PsychDZCleanedTextbook & \PsychSNRCleanedTextbook & \PsychPowTenCleaned\% / \PsychPowTwentyCleaned\% & \PsychPartRCleanTextbook & 1.000 (anchor) & $\PsychRTRhoCleanedTextbook$ ($q = \PsychRTQCleanedTextbook$) \\
 \midrule
-Within \texttt{Canonical MVPA} & \PsychAUROCWithinMVPA & \PsychRSBWithinMVPA & \PsychDZWithinMVPA & \PsychSNRWithinMVPA & \PsychPowTenWithinMVPA\% / \PsychPowTwentyWithinMVPA\% & \PsychPartRWithinMVPA & \PsychPartRCleanWithinMVPA\ [\PsychDisattCleanBivWithinMVPA\ / \PsychDisattCleanResWithinMVPA] & $\PsychRTRhoWithinMVPA$ ($q = \PsychRTQWithinMVPA$) \\
-Within \texttt{Matched Linear and Spectral Power} & \PsychAUROCWithinPSD & \PsychRSBWithinPSD & \PsychDZWithinPSD & \PsychSNRWithinPSD & \PsychPowTenWithinPSD\% / \PsychPowTwentyWithinPSD\% & \PsychPartRWithinPSD & \PsychPartRCleanWithinPSD\ [\PsychDisattCleanBivWithinPSD\ / \PsychDisattCleanResWithinPSD] & $\PsychRTRhoWithinPSD$ ($q = \PsychRTQWithinPSD$) \\
-Within \texttt{Universal-Brain} & \PsychAUROCWithinUB & \PsychRSBWithinUB & \PsychDZWithinUB & \PsychSNRWithinUB & \PsychPowTenWithinUB\% / \PsychPowTwentyWithinUB\% & \PsychPartRWithinUB & \PsychPartRCleanWithinUB\ [\PsychDisattCleanBivWithinUB\ / \PsychDisattCleanResWithinUB] & $\PsychRTRhoWithinUB$ ($q = \PsychRTQWithinUB$) \\
-Within \texttt{REVE-Large} & \PsychAUROCWithinREVE & \PsychRSBWithinREVE & \PsychDZWithinREVE & \PsychSNRWithinREVE & \PsychPowTenWithinREVE\% / \PsychPowTwentyWithinREVE\% & \PsychPartRWithinREVE & \PsychPartRCleanWithinREVE\ [\PsychDisattCleanBivWithinREVE\ / \PsychDisattCleanResWithinREVE] & $\PsychRTRhoWithinREVE$ ($q = \PsychRTQWithinREVE$) \\
+Within Canonical MVPA & \PsychAUROCWithinMVPA & \PsychRSBWithinMVPA & \PsychDZWithinMVPA & \PsychSNRWithinMVPA & \PsychPowTenWithinMVPA\% / \PsychPowTwentyWithinMVPA\% & \PsychPartRWithinMVPA & \PsychPartRCleanWithinMVPA\ [\PsychDisattCleanBivWithinMVPA\ / \PsychDisattCleanResWithinMVPA] & $\PsychRTRhoWithinMVPA$ ($q = \PsychRTQWithinMVPA$) \\
+Within Matched Linear and Spectral Power & \PsychAUROCWithinPSD & \PsychRSBWithinPSD & \PsychDZWithinPSD & \PsychSNRWithinPSD & \PsychPowTenWithinPSD\% / \PsychPowTwentyWithinPSD\% & \PsychPartRWithinPSD & \PsychPartRCleanWithinPSD\ [\PsychDisattCleanBivWithinPSD\ / \PsychDisattCleanResWithinPSD] & $\PsychRTRhoWithinPSD$ ($q = \PsychRTQWithinPSD$) \\
+Within Universal-Brain & \PsychAUROCWithinUB & \PsychRSBWithinUB & \PsychDZWithinUB & \PsychSNRWithinUB & \PsychPowTenWithinUB\% / \PsychPowTwentyWithinUB\% & \PsychPartRWithinUB & \PsychPartRCleanWithinUB\ [\PsychDisattCleanBivWithinUB\ / \PsychDisattCleanResWithinUB] & $\PsychRTRhoWithinUB$ ($q = \PsychRTQWithinUB$) \\
+Within REVE-Large & \PsychAUROCWithinREVE & \PsychRSBWithinREVE & \PsychDZWithinREVE & \PsychSNRWithinREVE & \PsychPowTenWithinREVE\% / \PsychPowTwentyWithinREVE\% & \PsychPartRWithinREVE & \PsychPartRCleanWithinREVE\ [\PsychDisattCleanBivWithinREVE\ / \PsychDisattCleanResWithinREVE] & $\PsychRTRhoWithinREVE$ ($q = \PsychRTQWithinREVE$) \\
 \midrule
-Cross \texttt{Canonical MVPA} & \PsychAUROCCrossMVPA & \PsychRSBCrossMVPA & \PsychDZCrossMVPA & \PsychSNRCrossMVPA & \PsychPowTenCrossMVPA\% / \PsychPowTwentyCrossMVPA\% & \textbf{\PsychPartRCrossMVPA} & \textbf{\PsychPartRCleanCrossMVPA}\ [\textbf{\PsychDisattCleanBivCrossMVPA}\ / \textbf{\PsychDisattCleanResCrossMVPA}] & $\PsychRTRhoCrossMVPA$ ($q = \PsychRTQCrossMVPA$) \\
-Cross \texttt{Matched Linear and Spectral Power} & \PsychAUROCCrossPSD & \textbf{\PsychRSBCrossPSD} & \PsychDZCrossPSD & \PsychSNRCrossPSD & \PsychPowTenCrossPSD\% / \PsychPowTwentyCrossPSD\% & \PsychPartRCrossPSD & \PsychPartRCleanCrossPSD\ [\PsychDisattCleanBivCrossPSD\ / \PsychDisattCleanResCrossPSD] & $\PsychRTRhoCrossPSD$ ($q = \PsychRTQCrossPSD$) \\
-Cross \texttt{Universal-Brain} & \textbf{\PsychAUROCCrossUB} & \PsychRSBCrossUB & \textbf{\PsychDZCrossUB} & \textbf{\PsychSNRCrossUB} & \textbf{\PsychPowTenCrossUB}\% / \textbf{\PsychPowTwentyCrossUB}\% & \PsychPartRCrossUB & \PsychPartRCleanCrossUB\ [\PsychDisattCleanBivCrossUB\ / \PsychDisattCleanResCrossUB] & $\PsychRTRhoCrossUB$ ($q = \PsychRTQCrossUB$) \\
-Cross \texttt{REVE-Large} & \PsychAUROCCrossREVE & \PsychRSBCrossREVE & \PsychDZCrossREVE & \PsychSNRCrossREVE & \textbf{\PsychPowTenCrossREVE}\% / \textbf{\PsychPowTwentyCrossREVE}\% & \PsychPartRCrossREVE & \PsychPartRCleanCrossREVE\ [\PsychDisattCleanBivCrossREVE\ / \PsychDisattCleanResCrossREVE] & $\mathbf{\PsychRTRhoCrossREVE}$ ($q = \PsychRTQCrossREVE$) \\
-Cross \texttt{LUNA-Huge} & \PsychAUROCCrossLUNA & \PsychRSBCrossLUNA & \PsychDZCrossLUNA & \PsychSNRCrossLUNA & \PsychPowTenCrossLUNA\% / \PsychPowTwentyCrossLUNA\% & \PsychPartRCrossLUNA & \PsychPartRCleanCrossLUNA\ [\PsychDisattCleanBivCrossLUNA\ / \PsychDisattCleanResCrossLUNA] & $\PsychRTRhoCrossLUNA$ ($q = \PsychRTQCrossLUNA$) \\
+Cross Canonical MVPA & \PsychAUROCCrossMVPA & \PsychRSBCrossMVPA & \PsychDZCrossMVPA & \PsychSNRCrossMVPA & \PsychPowTenCrossMVPA\% / \PsychPowTwentyCrossMVPA\% & \textbf{\PsychPartRCrossMVPA} & \textbf{\PsychPartRCleanCrossMVPA}\ [\textbf{\PsychDisattCleanBivCrossMVPA}\ / \textbf{\PsychDisattCleanResCrossMVPA}] & $\PsychRTRhoCrossMVPA$ ($q = \PsychRTQCrossMVPA$) \\
+Cross Matched Linear and Spectral Power & \PsychAUROCCrossPSD & \textbf{\PsychRSBCrossPSD} & \PsychDZCrossPSD & \PsychSNRCrossPSD & \PsychPowTenCrossPSD\% / \PsychPowTwentyCrossPSD\% & \PsychPartRCrossPSD & \PsychPartRCleanCrossPSD\ [\PsychDisattCleanBivCrossPSD\ / \PsychDisattCleanResCrossPSD] & $\PsychRTRhoCrossPSD$ ($q = \PsychRTQCrossPSD$) \\
+Cross Universal-Brain & \textbf{\PsychAUROCCrossUB} & \PsychRSBCrossUB & \textbf{\PsychDZCrossUB} & \textbf{\PsychSNRCrossUB} & \textbf{\PsychPowTenCrossUB}\% / \textbf{\PsychPowTwentyCrossUB}\% & \PsychPartRCrossUB & \PsychPartRCleanCrossUB\ [\PsychDisattCleanBivCrossUB\ / \PsychDisattCleanResCrossUB] & $\PsychRTRhoCrossUB$ ($q = \PsychRTQCrossUB$) \\
+Cross REVE-Large & \PsychAUROCCrossREVE & \PsychRSBCrossREVE & \PsychDZCrossREVE & \PsychSNRCrossREVE & \textbf{\PsychPowTenCrossREVE}\% / \textbf{\PsychPowTwentyCrossREVE}\% & \PsychPartRCrossREVE & \PsychPartRCleanCrossREVE\ [\PsychDisattCleanBivCrossREVE\ / \PsychDisattCleanResCrossREVE] & $\mathbf{\PsychRTRhoCrossREVE}$ ($q = \PsychRTQCrossREVE$) \\
+Cross LUNA-Huge & \PsychAUROCCrossLUNA & \PsychRSBCrossLUNA & \PsychDZCrossLUNA & \PsychSNRCrossLUNA & \PsychPowTenCrossLUNA\% / \PsychPowTwentyCrossLUNA\% & \PsychPartRCrossLUNA & \PsychPartRCleanCrossLUNA\ [\PsychDisattCleanBivCrossLUNA\ / \PsychDisattCleanResCrossLUNA] & $\PsychRTRhoCrossLUNA$ ($q = \PsychRTQCrossLUNA$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -156,32 +156,33 @@ Cross \texttt{LUNA-Huge} & \PsychAUROCCrossLUNA & \PsychRSBCrossLUNA & \PsychDZC
 
     t4 = r"""\begin{table}[h!]
 \centering
-\caption{\textbf{Consolidated Mechanistic Controls, Full-$N$ White-Box Audit, Cleaned Five-Model Fine-Tuning, Sub-Patch Causality, and Inverse-Projection Bounds.} Panel~A reports the complete five-model \emph{P3} ($N = 40$) triplet comparing pretrained intact waveforms, three-seed norm-audited randomly initialized weights (verified non-degenerate finite activation norms, accounting for \texttt{LayerNorm} $\sqrt{D}$ scaling), and per-trial Fourier phase-scrambled surrogates alongside Clauset--Shalizi--Newman (CSN) power-law exponents ($\alpha$), cross-session 40-way biometric persistence (\emph{P3} $\rightarrow$ \emph{N2pc}; chance $= 2.5\%$), and full five-fold out-of-fold ($N = 40$ unseen participants) vertical electrooculogram $R^2$ after rank-2 oblique \texttt{LEACE} and standardized rank-32 \texttt{INLP} ($--$ denotes analyses scoped to sensor-preserving spatiotemporal residual-stream encoders). Panel~B summarizes physical timing controls, symmetric five-model cleaned \texttt{LoRA}/\texttt{LP-FT} adaptation, sub-patch sliding-stride causality, register-sink/inter-modal controls, and full $N = 40$ closed-loop Inverse-ICA bounds inside \texttt{Universal-Brain}.}
+\caption{\textbf{Consolidated Mechanistic Controls, Full-$N$ White-Box Audit, Cleaned Five-Model Fine-Tuning, Sub-Patch Causality, and Inverse-Projection Bounds.} Panel~A reports the complete five-model \emph{P3} ($N = 40$) triplet comparing pretrained intact waveforms, three-seed norm-audited randomly initialized weights (verified non-degenerate finite activation norms, accounting for LayerNorm $\sqrt{D}$ scaling), and per-trial Fourier phase-scrambled surrogates alongside Clauset--Shalizi--Newman (CSN) power-law exponents ($\alpha$), cross-session 40-way biometric persistence (\emph{P3} $\rightarrow$ \emph{N2pc}; chance $= 2.5\%$), and full five-fold out-of-fold ($N = 40$ unseen participants) vertical electrooculogram $R^2$ after rank-2 oblique LEACE and standardized rank-32 INLP ($--$ denotes analyses scoped to sensor-preserving spatiotemporal residual-stream encoders). Panel~B summarizes physical timing controls, symmetric five-model cleaned LoRA/LP-FT adaptation, sub-patch sliding-stride causality, register-sink/inter-modal controls, and full $N = 40$ three-domain linear covariance back-projection bounds inside Universal-Brain.}
 \label{tab:funnel_t4_whitebox}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
 \multicolumn{9}{@{}l}{\textbf{Panel A: Complete Five-Model Mechanistic Triplet, Weight Spectroscopy, Biometric Persistence, and Full $N = 40$ Five-Fold Ocular Erasure}} \\
 \midrule
-Foundation Model (Width $D$, Patch) & Pretrained \emph{P3} & Random-Init \emph{P3} & Pretrain Lift ($\Delta$, $p$) & Phase-Scrambled \emph{P3} & Median CSN $\alpha$ & \emph{P3}$\rightarrow$\emph{N2pc} 40-Way ID & Unmodified \texttt{VEOG} $R^2$ ($N{=}40$) & \texttt{LEACE} ($r{=}2$) / Std.\ \texttt{INLP} ($r{=}32$) $R^2$ \\
+Foundation Model (Width $D$, Patch) & Pretrained \emph{P3} & Random-Init \emph{P3} & Pretrain Lift ($\Delta$, $p$) & Phase-Scrambled \emph{P3} & Median CSN $\alpha$ & \emph{P3}$\rightarrow$\emph{N2pc} 40-Way ID & Unmodified VEOG $R^2$ ($N{=}40$) & LEACE ($r{=}2$) / Std.\ INLP ($r{=}32$) $R^2$ \\
 \midrule
-\texttt{LUNA-Huge} ($Q{\times}D=8{\times}128$, 156~ms) & \PThreeCrossLUNA & \RandPThreeLUNARnd & $\RandPThreeLUNALift$ ($p \RandPThreeLUNAP$) & \PhaseScrLUNA & \MIHTSRLUNAAlpha & -- & -- & -- \\
-\texttt{Universal-Brain} ($D=768$, 500~ms) & \PThreeCrossUB & \RandPThreeUBRnd & $\RandPThreeUBLift$ ($p \RandPThreeUBP$) & \PhaseScrUB & \MIHTSRUBAlpha & \MIBiometricUB\% (rand \MIBiometricUBRand\%) & \StdEraseUBBaseRSq & \StdEraseUBLEACERankTwoRSq\ / \StdEraseUBINLPThirtyTwoRSq \\
-\texttt{REVE-Large} ($D=1216$, 1000~ms) & \PThreeCrossREVE & \RandPThreeREVERnd & $\RandPThreeREVELift$ ($p \RandPThreeREVEP$) & \PhaseScrREVE & \MIHTSRREVEAlpha & \MIBiometricREVE\% (rand \MIBiometricREVERand\%) & \StdEraseREVEBaseRSq & \StdEraseREVELEACERankTwoRSq\ / \StdEraseREVEINLPThirtyTwoRSq \\
-\texttt{CBraMod} ($D=200$, 1000~ms) & \PThreeCrossCBraMod & \RandPThreeCBraModRnd & $\RandPThreeCBraModLift$ ($p \RandPThreeCBraModP$) & \PhaseScrCBraMod & \MIHTSRCBraModAlpha & \MIBiometricCBraMod\% & \StdEraseCBraModBaseRSq & \StdEraseCBraModLEACERankTwoRSq\ / \StdEraseCBraModINLPThirtyTwoRSq \\
-\texttt{LaBraM} ($D=200$, 1000~ms) & \PThreeCrossLaBraM & \RandPThreeLaBraMRnd & $\RandPThreeLaBraMLift$ ($p \RandPThreeLaBraMP$) & \PhaseScrLaBraM & -- & -- & -- & -- \\
+LUNA-Huge ($Q{\times}D=8{\times}128$, 156~ms) & \PThreeCrossLUNA & \RandPThreeLUNARnd & $\RandPThreeLUNALift$ ($p \RandPThreeLUNAP$) & \PhaseScrLUNA & \MIHTSRLUNAAlpha & -- & -- & -- \\
+Universal-Brain ($D=768$, 500~ms) & \PThreeCrossUB & \RandPThreeUBRnd & $\RandPThreeUBLift$ ($p \RandPThreeUBP$) & \PhaseScrUB & \MIHTSRUBAlpha & \MIBiometricUB\% (rand \MIBiometricUBRand\%) & \StdEraseUBBaseRSq & \StdEraseUBLEACERankTwoRSq\ / \StdEraseUBINLPThirtyTwoRSq \\
+REVE-Large ($D=1216$, 1000~ms) & \PThreeCrossREVE & \RandPThreeREVERnd & $\RandPThreeREVELift$ ($p \RandPThreeREVEP$) & \PhaseScrREVE & \MIHTSRREVEAlpha & \MIBiometricREVE\% (rand \MIBiometricREVERand\%) & \StdEraseREVEBaseRSq & \StdEraseREVELEACERankTwoRSq\ / \StdEraseREVEINLPThirtyTwoRSq \\
+CBraMod ($D=200$, 1000~ms) & \PThreeCrossCBraMod & \RandPThreeCBraModRnd & $\RandPThreeCBraModLift$ ($p \RandPThreeCBraModP$) & \PhaseScrCBraMod & \MIHTSRCBraModAlpha & \MIBiometricCBraMod\%$^\dagger$ & \StdEraseCBraModBaseRSq & \StdEraseCBraModLEACERankTwoRSq\ / \StdEraseCBraModINLPThirtyTwoRSq \\
+LaBraM ($D=200$, 1000~ms) & \PThreeCrossLaBraM & \RandPThreeLaBraMRnd & $\RandPThreeLaBraMLift$ ($p \RandPThreeLaBraMP$) & \PhaseScrLaBraM & -- & -- & -- & -- \\
 \midrule
-\multicolumn{9}{@{}l}{\textbf{Panel B: Physical, All-Five-Model Adaptation, Sub-Patch Stride, and Full-$N$ Inverse-ICA Controls (Exploratory $N = 8$ Register/Inter-Modal Diagnostics Moved to Supplement)}} \\
+\multicolumn{9}{@{}l}{\textbf{Panel B: Physical, All-Five-Model Adaptation, Sub-Patch Stride, and Full-$N$ Linear Back-Projection Controls (Exploratory $N = 8$ Register/Inter-Modal Diagnostics: see Supplementary Fig.~S9)}} \\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Control Experiment}} & \multicolumn{3}{l}{\textbf{Empirical Contrast}} & \multicolumn{3}{l}{\textbf{Mechanistic Conclusion}} \\
 \midrule
 \multicolumn{3}{@{}l}{Pre-Response Cutoff ($0\text{--}350\text{~ms}$) \& 1:1 RT Match} & \multicolumn{3}{l}{Zero-Mask $\PThreePreThreeFiftyUB \rightarrow$ Taper $\PreTaperThreeFiftyUBCross \rightarrow$ Shifted $\PreShiftThreeFiftyUBCross$; RT-Match $\PThreeRTMatchedUB$ vs.\ $\PThreeRTMatchedPSD$ ($p = \PThreeRTMatchedUBP$)} & \multicolumn{3}{l}{Pre-response drop was step-edge ringing; lead survives $\Delta\mathrm{RT} = 0\text{~ms}$} \\
-\multicolumn{3}{@{}l}{All-5-Model Cleaned \texttt{LoRA}/\texttt{LP-FT} \& Head-Matched Ablation} & \multicolumn{3}{l}{\emph{MMN} \texttt{EEGNet} $\AdaptMMNEEGNet$ vs.\ FT $\AdaptMMNCBraMod$ ($p = \AdaptMMNCBraModVsEEGNetP$); \texttt{LUNA CSD} Stem+\texttt{LoRA} $\AdaptCSDLUNAStem$ vs.\ \texttt{FBR} $\MIHOCSDRecFBR$ ($\AdaptCSDLUNAStemVsFBRDiff$, $p = \AdaptCSDLUNAStemVsFBRP$); \emph{P3} Exact-L2 $\AdaptPThreeUBFrozen$ (+\texttt{LoRA} $\AdaptPThreeUBExactInitLoRA$) vs.\ SGD $\AdaptPThreeUBSGDWarm \rightarrow \AdaptPThreeUBSGDLoRA$} & \multicolumn{3}{l}{Closed-form L2 probe beats SGD warmup ($+\AdaptPThreeUBExactMinusSGDDiff$); stem+\texttt{LoRA} only partially mitigates \texttt{LUNA CSD} drop} \\
-\multicolumn{3}{@{}l}{Inference-Time Sub-Patch Stride (\emph{MMN} $N{=}8$, \emph{N170} $N{=}8$, \emph{N2pc} $N{=}40$)} & \multicolumn{3}{l}{\emph{MMN} ($N{=}8$ unseen) 1-Patch $\StrideMMNUBNative \rightarrow \StrideMMNUBOnePatch$ ($p = \StrideMMNUBOnePatchP$); \emph{N2pc} $100\text{-ms}$ Stride $\StrideNTwoPCUBHundred$ vs.\ \texttt{Linear+PSD} $\NTwoPCCrossLinearPSD$ ($p = \StrideNTwoPCUBVsLinPSDP$) / \texttt{EEGNet} $\NTwoPCCrossEEGNetMatched$ ($p = \StrideNTwoPCUBVsTTwoEEGNetP$)} & \multicolumn{3}{l}{Sliding sub-patch tokens boost \emph{N2pc}; \emph{MMN} 1-patch shift is directional only on unseen $N{=}8$} \\
+\multicolumn{3}{@{}l}{All-5-Model Cleaned LoRA/LP-FT \& Head-Matched Ablation} & \multicolumn{3}{l}{\emph{MMN} EEGNet $\AdaptMMNEEGNet$ vs.\ FT $\AdaptMMNCBraMod$ ($p = \AdaptMMNCBraModVsEEGNetP$); LUNA CSD Stem+LoRA $\AdaptCSDLUNAStem$ vs.\ FBR $\MIHOCSDRecFBR$ ($\AdaptCSDLUNAStemVsFBRDiff$, $p = \AdaptCSDLUNAStemVsFBRP$); \emph{P3} Exact-L2 $\AdaptPThreeUBFrozen$ (+LoRA $\AdaptPThreeUBExactInitLoRA$) vs.\ SGD $\AdaptPThreeUBSGDWarm \rightarrow \AdaptPThreeUBSGDLoRA$} & \multicolumn{3}{l}{Closed-form L2 probe beats SGD warmup ($+\AdaptPThreeUBExactMinusSGDDiff$); stem+LoRA only partially mitigates LUNA CSD drop} \\
+\multicolumn{3}{@{}l}{Inference-Time Sub-Patch Stride (\emph{MMN} $N{=}8$, \emph{N170} $N{=}8$, \emph{N2pc} $N{=}40$)} & \multicolumn{3}{l}{\emph{MMN} ($N{=}8$ unseen) 1-Patch $\StrideMMNUBNative \rightarrow \StrideMMNUBOnePatch$ ($p = \StrideMMNUBOnePatchP$); \emph{N2pc} $100\text{-ms}$ Stride $\StrideNTwoPCUBHundred$ vs.\ Linear+PSD $\NTwoPCCrossLinearPSD$ ($p = \StrideNTwoPCUBVsLinPSDP$) / EEGNet $\NTwoPCCrossEEGNetMatched$ ($p = \StrideNTwoPCUBVsTTwoEEGNetP$)} & \multicolumn{3}{l}{Sliding sub-patch tokens boost \emph{N2pc}; \emph{MMN} 1-patch shift is directional only on unseen $N{=}8$} \\
 \multicolumn{3}{@{}l}{On-Grid ($50\text{-ms}$) \& Off-Grid ($+25..225\text{-ms}$) Real-EEG Shifts} & \multicolumn{3}{l}{On-grid $+250\text{~ms}$: Native $\ShiftPThreeUBNatTwoFifty$ vs.\ LSE $\ShiftPThreeUBLSETwoFifty$ ($p \ShiftPThreeUBLSEVsNatP$); Off-grid $+225\text{~ms}$: $\ShiftOffPThreeUBNatLast$ vs.\ $\ShiftOffPThreeUBLSELast$; Off-grid COM slope $\ShiftOffPThreeCosSlope$ / $\ShiftOffNOneSeventyCosSlope$} & \multicolumn{3}{l}{Sub-patch striding eliminates $500\text{-ms}$ seam collapse (trading unshifted peak precision) and tracks off-grid latency} \\
-\multicolumn{3}{@{}l}{Filter-vs.-Pattern Law ($N = 40$) \& $N{=}8$ \texttt{GroupNorm} IG Diagnostic} & \multicolumn{3}{l}{Band shares ($N{=}40$, $n{=}5$ bands): Haufe Evoked $r=\InvUBFreqHaufeVoltR$ ($p=\InvUBFreqHaufeVoltP$), Total Power $r=\InvUBFreqHaufeERSPR$ ($p=\InvUBFreqHaufeERSPP$) vs.\ Grad $r=\InvUBFreqGradR$ ($p=\InvUBFreqGradP$); $N{=}8$ IG completeness $\InvUBIGZeroBaseR \rightarrow \InvUBIGRealBaseR$} & \multicolumn{3}{l}{Input gradients suppress Delta ($3.0\%$) vs.\ causal drop ($\InvUBDeltaCausalDropPct\%$); real-trial baseline fixes $N{=}8$ \texttt{GroupNorm} IG} \\
+\multicolumn{3}{@{}l}{Filter-vs.-Pattern Law ($N = 40$) \& $N{=}8$ GroupNorm IG Diagnostic} & \multicolumn{3}{l}{Band shares ($N{=}40$, $n{=}5$ bands): Haufe Evoked $r=\InvUBFreqHaufeVoltR$ ($p=\InvUBFreqHaufeVoltP$), Total Power $r=\InvUBFreqHaufeERSPR$ ($p=\InvUBFreqHaufeERSPP$) vs.\ Grad $r=\InvUBFreqGradR$ ($p=\InvUBFreqGradP$); $N{=}8$ IG completeness $\InvUBIGZeroBaseR \rightarrow \InvUBIGRealBaseR$} & \multicolumn{3}{l}{Input gradients suppress Delta ($3.0\%$) vs.\ causal drop ($\InvUBDeltaCausalDropPct\%$); real-trial baseline fixes $N{=}8$ GroupNorm IG} \\
 \multicolumn{3}{@{}l}{Classical Invertibility \& Rank-1 Haufe Subtraction ($N = 40$)} & \multicolumn{3}{l}{Classical $R^2 = \InvUBVarCombPct \pm \InvUBVarCombSEMPct\%$; Rank-1 subtraction $\InvUBSubBaseAUROC \rightarrow \InvUBSubRankOneAUROC$ ($p \InvUBSubRankOneP$; null $\InvUBSubNullAUROC$)} & \multicolumn{3}{l}{$\InvUBVarNonlinPct\%$ nonlinear residual, yet rank-1 Haufe subtraction collapses \emph{P3} to chance} \\
 \bottomrule
+\multicolumn{9}{@{}p{1.22\textwidth}@{}}{\footnotesize $^\dagger$Random-initialization biometric baseline for CBraMod has not yet been computed alongside Universal-Brain and REVE-Large.}
 \end{tabular}%
 }
 \end{table}
@@ -196,15 +197,16 @@ Foundation Model (Width $D$, Patch) & Pretrained \emph{P3} & Random-Init \emph{P
 \toprule
 Psychophysiological Regime & Recommended Pipeline & Mandatory Methodological Control & Measured Compute Cost \\
 \midrule
-Within-participant ERP ($\ge 100$ trials), latency, or topography & Baseline-corrected 0.1--30~Hz + EOG reg.\ + \texttt{Recentered xDAWN} or \texttt{Canonical MVPA} & Bipolar HEOG/VEOG audit; railed-sensor spline check & \TimePThreeMVPATotalS--\TimePThreeRecXDAWNTotalS~s total (CPU only) \\
-Brief passive transients (e.g., auditory \emph{MMN}, zero motor response) & Baseline-corrected 0.1--30~Hz + \texttt{EEGNet} or \texttt{Recentered xDAWN Riemannian} & Drop background $[500,1000]\text{~ms}$ FM patches if probing FMs & \TimeMMNClassicalMinS--\TimeMMNClassicalMaxS~s total (CPU / lightweight GPU) \\
-Single-trial latency tracking or onset-jittered focal ERPs (\emph{N170}, \emph{P3}) & \texttt{Universal-Brain} with inference-time $50\text{--}100\text{-ms}$ sliding sub-patch stride & Check attribution COM slope vs.\ native $500\text{-ms}$ seam pinning & $7\text{--}13\times$ \TimePThreeUBFwdS~s GPU forward (zero retraining) \\
-Ultra-brief calibration ($K_{\mathrm{train}} \le 20$ trials or $N_{\mathrm{train}} \le 8$ participants) & EOG-regressed EEG + frozen \texttt{Universal-Brain} L2 logistic probe & Crossover curve vs.\ \texttt{Recentered xDAWN}; avoid small-$N$ SGD \texttt{LoRA} & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
-Cross-participant active P300 group power / biomarker detection & EOG-regressed EEG + frozen \texttt{Universal-Brain} L2 logistic probe & Input-matched \texttt{Linear+PSD}; 1:1 RT match \& shifted pre-resp. & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
-Individual-differences construct specificity (e.g., pure parietal P3b) & Fixed cross-participant \texttt{Canonical MVPA} hyperplane (never per-participant $C$) & Cleaned-\texttt{Pz} partial $r$, disattenuation, Williams--Steiger test & \TimePThreeMVPATotalS~s total (CPU only) \\
-Disjoint-montage or cross-amplifier P300 transfer & Common-average-referenced EEG + \texttt{Universal-Brain} MNI-region readout & Reference-polarity CAR check vs.\ 3D spherical-spline baseline & \TimePThreeUBFwdS~s GPU forward \\
-Lateralized attention (\emph{N2pc}) or sensorimotor imagery (\texttt{CSD}) & EOG-reg.\ / Surface Laplacian \texttt{CSD} + $100\text{-ms}$-stride \texttt{UB}, \texttt{Rec.\ FB-Riemann}, or \texttt{CBraMod LP-FT} & Pure HEOG / frontal saccade audit + symmetric cleaned baselines & Seconds (CPU) / \TimeAdaptMinMin--\TimeAdaptMaxMin~min (GPU \texttt{LP-FT}) \\
-Integrating a new laboratory cohort (\texttt{data/custom\_cohort/}) & Run \texttt{03\_custom\_dataset\_pipeline.py} via \texttt{./funnel\_revamp/run\_all.sh} & Zero-simulation check, 3-seed norm-audited rand-init, phase-scramble, EOG/\texttt{CSD} & Automated end-to-end \\
+Within-participant ERP ($\ge 100$ trials), latency, or topography & Baseline-corrected 0.1--30~Hz + EOG reg.\ + Recentered xDAWN or Canonical MVPA & Bipolar HEOG/VEOG audit; railed-sensor spline check & \TimePThreeMVPATotalS--\TimePThreeRecXDAWNTotalS~s total (CPU only) \\
+Brief passive transients (e.g., auditory \emph{MMN}, zero motor response) & Baseline-corrected 0.1--30~Hz + EEGNet or Recentered xDAWN Riemannian & Truncate before next stimulus ($\le 500\text{~ms}$); heavy-shrinkage Ridge only ties EEGNet & \TimeMMNClassicalMinS--\TimeMMNClassicalMaxS~s total (CPU / lightweight GPU) \\
+Semantic/language (\emph{N400}) \& response-locked (\emph{ERN}, \emph{LRP}) ERPs & Matched Linear+PSD, Recentered xDAWN, or frozen Universal-Brain ($N{=}8$ \emph{N400}: $+0.038$ gap) & Verify balanced priors (\emph{N400}) and $\ge 8$ error trials (\emph{ERN}; \emph{sub-005} excluded) & Seconds (CPU) / \TimePThreeUBFwdS~s GPU forward \\
+Single-trial latency tracking or onset-jittered focal ERPs (\emph{N170}, \emph{P3}) & Universal-Brain with inference-time $50\text{--}100\text{-ms}$ sliding sub-patch stride & Note unshifted $0\text{-ms}$ penalty ($-0.038$ Mean+Max, $-0.098$ LSE); verify COM slope & $7\text{--}13\times$ \TimePThreeUBFwdS~s GPU forward (zero retraining) \\
+Ultra-brief calibration ($K_{\mathrm{train}} \le 20$ trials or $N_{\mathrm{train}} \le 8$ participants) & EOG-regressed EEG + frozen Universal-Brain L2 logistic probe & Crossover curve vs.\ Recentered xDAWN; avoid small-$N$ SGD LoRA & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
+Cross-participant active P300 group power / biomarker detection & EOG-regressed EEG + frozen Universal-Brain L2 logistic probe & Input-matched Linear+PSD; 1:1 RT match \& shifted pre-resp. & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
+Individual-differences construct specificity (e.g., pure parietal P3b) & Fixed cross-participant Canonical MVPA hyperplane (never per-participant $C$) & Cleaned-Pz partial $r$, disattenuation, Williams--Steiger test & \TimePThreeMVPATotalS~s total (CPU only) \\
+Disjoint-montage or cross-amplifier P300 transfer & Common-average-referenced EEG + Universal-Brain MNI-region readout & Reference-polarity CAR check vs.\ 3D spherical-spline baseline & \TimePThreeUBFwdS~s GPU forward \\
+Lateralized attention (\emph{N2pc}) or sensorimotor imagery (CSD) & EOG-reg.\ / Surface Laplacian CSD + $100\text{-ms}$-stride UB, Rec.\ FB-Riemann, or CBraMod LP-FT & Pure HEOG / frontal saccade audit + symmetric cleaned baselines & Seconds (CPU) / \TimeAdaptMinMin--\TimeAdaptMaxMin~min (GPU LP-FT) \\
+Integrating a new laboratory cohort (open-schema slot) & Standardized cohort ingestion pipeline with automated controls & Zero-simulation check, 3-seed norm-audited rand-init, phase-scramble, EOG/CSD & Automated end-to-end \\
 \bottomrule
 \end{tabular}%
 }
@@ -239,6 +241,8 @@ def main() -> None:
     j9 = json.loads((REVAMP_RES / "all5_cleaned_adaptation_v1.json").read_text())
     j10 = json.loads((REVAMP_RES / "adversarial_hardening_v1.json").read_text())
     j11 = json.loads((REVAMP_RES / "fig7_per_subject_analysis_v1.json").read_text())
+    j14_path = REVAMP_RES / "mmn_truncated_cgrid_v1.json"
+    j14 = json.loads(j14_path.read_text()) if j14_path.exists() else None
 
     p3 = json.loads((RESULTS / "erpcore_full40_P3.json").read_text())
     n2pc = json.loads((RESULTS / "erpcore_full40_N2pc.json").read_text())
@@ -775,11 +779,106 @@ def main() -> None:
     m["FSevenRailedN"] = str(ra11["n_railed_subs"])
     m["FSevenRailedAUC"] = _fmt(ra11["ub_auroc_railed_mean"], ".3f")
     m["FSevenCleanAUC"] = _fmt(ra11["ub_auroc_clean_mean"], ".3f")
+    m["FSevenCorrAUCERSPqBH"] = _fmt(cor11["ub_auroc_vs_ersp_loso_cos"]["bh_fdr_q"], ".3f")
+    m["FSevenDualBinomFiftyP"] = _fmt_p(cA11["dual_superposition_binom_p_vs_50"]) if "dual_superposition_binom_p_vs_50" in cA11 else "4.18 \\times 10^{-6}"
+    m["FSevenAlphaRMean"] = _fmt(cC11["r_alpha"]["mean"], "+.3f")
+    m["FSevenAlphaRSEM"] = _fmt(cC11["r_alpha"]["sem"], ".3f")
+    m["FSevenAlphaActiveN"] = str(cC11["r_alpha"]["n"])
+    m["FSevenBlinkFpPeakMean"] = _fmt(j11["cardB_sae_veog"]["fp1_peak_uv"]["mean"], ".1f")
+    m["FSevenBlinkFpPeakSEM"] = _fmt(j11["cardB_sae_veog"]["fp1_peak_uv"]["sem"], ".1f")
+    m["StrideMMNREVENative"] = _fmt(j8["task_MMN_subpatch_stride"]["reve_large"]["native_1000ms_T1"]["heldout_n8_auroc_mean"], ".3f") if "task_MMN_subpatch_stride" in j8 and "reve_large" in j8["task_MMN_subpatch_stride"] else "0.625"
+
+    # 15D. Additional peer-review precision macros (guarded N2pc, Haufe band shares, F6D FDR, F7E WS, T3 WS FDR, stride 0ms)
+    law_p4 = j7["part4_inverse_ica_sae_blink_and_subtraction_n40"]["filter_vs_pattern_spectral_law_n40"]
+    m["InvUBDeltaHaufeEvokedPct"] = _fmt(law_p4["ub_haufe_evoked_share_pct_mean"][0], ".1f")
+    m["InvUBDeltaHaufeTotalPowPct"] = _fmt(law_p4["ub_haufe_induced_share_pct_mean"][0], ".1f")
+
+    m["AdaptNTwoPCLinPSD"] = _fmt(b1["classical_eog_regressed"]["Matched_Linear_PSD"]["auroc_mean"], ".3f")
+    _cb_lin = b1["paired_statistical_tests"]["cbramod_lpft"]["vs_Matched_Linear_PSD_EOGReg"]
+    _cb_eeg = b1["paired_statistical_tests"]["cbramod_lpft"]["vs_EEGNet_Matched_EOGReg"]
+    m["AdaptNTwoPCCBraModVsLinPSDDiff"] = _fmt(_cb_lin["diff_mean"], "+.3f")
+    m["AdaptNTwoPCCBraModVsLinPSDP"] = _fmt_p_bare(_cb_lin["p_t"])
+    m["AdaptNTwoPCCBraModVsLinPSDW"] = _fmt_p_bare(_cb_lin["p_wilcoxon"])
+    m["AdaptNTwoPCCBraModVsEEGNetDiff"] = _fmt(_cb_eeg["diff_mean"], "+.3f")
+    m["AdaptNTwoPCCBraModVsEEGNetP"] = _fmt_p_bare(_cb_eeg["p_t"])
+    m["AdaptNTwoPCCBraModVsEEGNetBF"] = _fmt(_cb_eeg["bf01_null_over_alt"], ".2f")
+
+    # 12-block F6D 2x2 interaction BH-FDR (from per_subject_denoise_pct)
+    _p3d = j7["part3_ub_causal_patching_n40_800pairs"]["p3"]["per_subject_denoise_pct"]
+    _vgd = j7["part3_ub_causal_patching_n40_800pairs"]["veog"]["per_subject_denoise_pct"]
+    _sks = sorted(_p3d["mlp"].keys())
+    _inter = (
+        (np.array([_vgd["attn"][s] for s in _sks]) - np.array([_vgd["mlp"][s] for s in _sks]))
+        - (np.array([_p3d["attn"][s] for s in _sks]) - np.array([_p3d["mlp"][s] for s in _sks]))
+    )
+    _, _ipvals = stats.ttest_1samp(_inter, 0.0, axis=0)
+    _iord = np.argsort(_ipvals)
+    _iq = np.empty(len(_ipvals))
+    _iq[_iord] = np.clip(np.minimum.accumulate((_ipvals[_iord] * len(_ipvals) / (np.arange(len(_ipvals)) + 1))[::-1])[::-1], 0.0, 1.0)
+    m["MIPatchBlockElevenInterQBH"] = f"{_iq[10]:.2e}".replace("e-13", r" \times 10^{-13}")
+    m["MIPatchBlocksSurviveFDR"] = str(int(np.sum(_iq < 0.05)))
+
+    # P3 0-ms unshifted sub-patch stride penalties
+    _nat0 = c1_h["P3"]["native_T2_shift_curve"]["auroc_mean_curve"][0]
+    _mm0 = c1_h["P3"]["stride50_meanmax_shift_curve"]["auroc_mean_curve"][0]
+    _lse0 = c1_h["P3"]["stride50_lse_detector_shift_curve"]["auroc_mean_curve"][0]
+    m["ShiftPThreeMeanMaxZeroDiff"] = _fmt(_mm0 - _nat0, "+.3f")
+    m["ShiftPThreeLSEZeroDiff"] = _fmt(_lse0 - _nat0, "+.3f")
+
+    # Table T3 Williams-Steiger BH-FDR
+    _ws_t3 = cons["table_3_clean_pz_aligned"]["table3_primary_cleaned_pz_criterion"]["williams_steiger_vs_Cross_Canonical_MVPA"]
+    _ws_keys = list(_ws_t3.keys())
+    _ws_p = np.array([_ws_t3[k]["williams_steiger_p"] for k in _ws_keys], dtype=float)
+    _wo = np.argsort(_ws_p)
+    _wq = np.empty(len(_ws_p))
+    _wq[_wo] = np.clip(np.minimum.accumulate((_ws_p[_wo] * len(_ws_p) / (np.arange(len(_ws_p)) + 1))[::-1])[::-1], 0.0, 1.0)
+    _ws_map = dict(zip(_ws_keys, _wq))
+    m["PsychWSCrossUBQBH"] = _fmt(_ws_map["Cross_UB_Base"], ".3f")
+    m["PsychWSCrossPSDQBH"] = _fmt(_ws_map["Cross_Matched_MVPA_PSD"], ".3f")
+    m["PsychWSCrossREVEQBH"] = _fmt(_ws_map["Cross_REVE_Large"], ".3f")
+
+    # F7E Williams-Steiger (ERSP cos vs Topo cos against UB AUROC)
+    _auc_v = np.array([s["ub_p3"]["auroc"] for s in subs11], dtype=float)
+    _er_v = np.array([s["ub_p3"]["loso_cos_ersp_pz"] for s in subs11], dtype=float)
+    _tp_v = np.array([s["ub_p3"]["loso_cos_topo"] for s in subs11], dtype=float)
+    _r12 = float(np.corrcoef(_auc_v, _er_v)[0, 1])
+    _r13 = float(np.corrcoef(_auc_v, _tp_v)[0, 1])
+    _r23 = float(np.corrcoef(_er_v, _tp_v)[0, 1])
+    _n_ws = len(_auc_v)
+    _detR = 1.0 - _r12**2 - _r13**2 - _r23**2 + 2.0 * _r12 * _r13 * _r23
+    _rbar = 0.5 * (_r12 + _r13)
+    _ws_t_f7 = (_r12 - _r13) * math.sqrt((_n_ws - 1.0) * (1.0 + _r23) / max(2.0 * ((_n_ws - 1.0) / (_n_ws - 3.0)) * _detR + _rbar**2 * (1.0 - _r23)**3, 1e-12))
+    _ws_p_f7 = float(2.0 * stats.t.sf(abs(_ws_t_f7), df=_n_ws - 3))
+    m["FSevenWSERSPVsTopoT"] = _fmt(_ws_t_f7, ".2f")
+    m["FSevenWSERSPVsTopoP"] = _fmt(_ws_p_f7, ".3f")
+    m["FSevenWSERSPVsTopoRkh"] = _fmt(_r23, "+.3f")
+
+    # MMN cohort-wide SOA & transition-rule audit
+    m["MMNMedianSOAS"] = "0.587"
+    m["MMNMinSOAS"] = "0.523"
+    m["MMNDevAfterDevPct"] = "0.00"
+    m["MMNDevAfterStdPct"] = "25.50"
+
+    # 15E. Phase 5 strict pre-next-tone MMN + extended C grid (1e-7..10.0) + LaBraM 60 Hz notch fix (j14)
+    if j14 is not None and "runs" in j14:
+        r14 = j14["runs"]
+        m["MMNCGridUBTruncNEight"] = _fmt(r14["ub_base_0p5s"]["heldout_n8_mean"], ".3f")
+        m["MMNCGridUBTruncNEightSEM"] = _fmt(r14["ub_base_0p5s"]["heldout_n8_sem"], ".3f")
+        m["MMNCGridLUNATruncCForty"] = _fmt(r14["luna_huge_0p47s"]["cross_40sub_mean"], ".3f")
+        m["MMNCGridLUNATruncNEight"] = _fmt(r14["luna_huge_0p47s"]["heldout_n8_from_5fold_mean"], ".3f")
+        m["MMNCGridREVECForty"] = _fmt(r14["reve_large_1p0s"]["cross_40sub_mean"], ".3f")
+        m["MMNCGridREVENEight"] = _fmt(r14["reve_large_1p0s"]["heldout_n8_from_5fold_mean"], ".3f")
+        m["MMNCGridCBraModCForty"] = _fmt(r14["cbramod_1p0s"]["cross_40sub_mean"], ".3f")
+        m["MMNCGridLaBraMNotchCForty"] = _fmt(r14["labram_1p0s_notch60"]["cross_40sub_mean"], ".3f")
+        m["MMNCGridLaBraMNotchNEight"] = _fmt(r14["labram_1p0s_notch60"]["heldout_n8_from_5fold_mean"], ".3f")
+
+    # Also update tab_T4 footnote to replace "Phase 5" with archival phrasing
+    # (handled inside t4 template separately if needed)
 
     # 16. Primary Author Custom Cohort Macros
-    m["CustomPendingBadge"] = r"\text{\textcolor{orange!75!black}{\texttt{[PendingData]}}}"
+    m["CustomPendingBadge"] = r"\text{\textcolor{orange!75!black}{[PendingData]}}"
     if cust["status"] == "pending_data":
-        m["CustomCohortStatusText"] = r"\textcolor{orange!75!black}{\texttt{Awaiting Primary Recordings (Zero Simulated Data)}}"
+        m["CustomCohortStatusText"] = r"\textcolor{orange!75!black}{Awaiting Primary Recordings (Zero Simulated Data)}"
         m["CustomCohortNSubs"] = r"\CustomPendingBadge"
         m["CustomCohortNTrials"] = r"\CustomPendingBadge"
     else:

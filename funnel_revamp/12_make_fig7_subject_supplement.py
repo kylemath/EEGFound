@@ -186,7 +186,7 @@ def _make_panoramic_all3_plate(
     row_letters = ["A", "B", "C"]
     col_headers = [
         "Time Domain (−200 to 1000 ms; 0 & 500 ms lines)",
-        "Time–Frequency Induced Power (2–56 Hz; 8 & 13 Hz lines)",
+        "Time–Frequency Total Power (2–56 Hz; 8 & 13 Hz lines)",
         "30-Channel Scalp Head Plots (Subjects 01–40, Row-Major)",
     ]
 
@@ -269,7 +269,7 @@ def _make_panoramic_all3_plate(
         p1 = outer[ri, 1].get_position(fig)
         fig.text(
             p1.x0, p1.y1 + 0.004,
-            f"Induced ERSP ({card['ch']}; ±{_fmt_lim(ev)} dB/SD)",
+            f"Total ERSP ({card['ch']}; ±{_fmt_lim(ev)} dB/SD)",
             fontsize=7.3, fontweight="bold", color=col_dark, ha="left", va="bottom",
         )
 
@@ -338,6 +338,14 @@ def _make_tiled_plate(
     col_ub = MODELS["universal_brain"].color
     col_frame = "#DDE3E8"
     col_sub_id = "#4B5563"
+    def _tile_lbl(si: int) -> str:
+        # 5-fold chronological block (01-08 = F1 ... 33-40 = F5), railed (*), silent alpha (†)
+        tag = f"{si + 1:02d}"
+        if (si + 1) in (9, 30, 35, 39):
+            tag += "*"
+        if (si + 1) == 36 and "Alpha" in plate_title:
+            tag += "†"
+        return f"{tag} (F{(si // 8) + 1})" if si % 8 == 0 else tag
 
     fig = plt.figure(figsize=(11.8, 14.6), facecolor="white")
     fig.suptitle(plate_title, fontsize=10.8, fontweight="bold", y=0.992, color=col_dark)
@@ -371,7 +379,7 @@ def _make_tiled_plate(
             ax.spines[sp].set_visible(True)
             ax.spines[sp].set_color(col_frame)
             ax.spines[sp].set_linewidth(0.45)
-        ax.set_title(f"{si + 1:02d}", loc="left", fontsize=5.8, pad=1.0, color=col_sub_id, fontweight="bold")
+        ax.set_title(_tile_lbl(si), loc="left", fontsize=5.6, pad=1.0, color=col_sub_id, fontweight="bold")
 
     pos_a = outer[0].get_position(fig)
     fig.text(
@@ -407,7 +415,7 @@ def _make_tiled_plate(
             ax.spines[sp].set_visible(True)
             ax.spines[sp].set_color("#C9D1D9")
             ax.spines[sp].set_linewidth(0.40)
-        ax.set_title(f"{si + 1:02d}", loc="left", fontsize=5.8, pad=1.0, color=col_sub_id, fontweight="bold")
+        ax.set_title(_tile_lbl(si), loc="left", fontsize=5.6, pad=1.0, color=col_sub_id, fontweight="bold")
 
     cax_b = fig.add_subplot(gs_b_wrap[1])
     cb_b = fig.colorbar(im_b_ref, cax=cax_b)
@@ -504,14 +512,15 @@ def _make_quantitative_analysis_figure(stats_j: dict) -> None:
                 ek = {"ub_p3": "loso_cos_ersp_pz", "sae_veog": "loso_cos_ersp_fp1", "sae_alpha": "loso_cos_ersp_oz"}[nk]
             else:
                 ek = field
-            vals = np.array([s[nk][ek] for s in subs], dtype=np.float64)
-            jit = rng.uniform(-0.055, 0.055, size=len(vals))
+            vals = np.array([np.nan if s[nk][ek] is None else s[nk][ek] for s in subs], dtype=np.float64)
+            fin_v = vals[np.isfinite(vals)]
+            jit = rng.uniform(-0.055, 0.055, size=len(fin_v))
             axA.scatter(
-                x_base[di] + dx + jit, vals,
+                x_base[di] + dx + jit, fin_v,
                 s=13, color=tint(col, 0.36), edgecolor=col, lw=0.4, zorder=2,
             )
-            means.append(float(vals.mean()))
-            sems.append(float(np.std(vals, ddof=1) / math.sqrt(len(vals))))
+            means.append(float(fin_v.mean()))
+            sems.append(float(np.std(fin_v, ddof=1) / math.sqrt(len(fin_v))))
         axA.errorbar(
             x_base + dx, means, yerr=sems, fmt=mk, color=col,
             markeredgecolor=col_dark, markeredgewidth=0.75, markersize=6.4,
@@ -523,7 +532,13 @@ def _make_quantitative_analysis_figure(stats_j: dict) -> None:
     axA.set_xlim(-0.55, 2.55)
     axA.set_ylim(-1.05, 1.34)
     axA.set_ylabel("Leave-One-Subject-Out Cosine Similarity")
-    axA.set_title("Cross-Participant 3-Domain Reproducibility (N = 40)")
+    axA.set_title("Cross-Participant 3-Domain Reproducibility (N = 40; Alpha n = 39)")
+    axA.annotate(
+        "Fold-1 neg. cluster\n(sub-010, 025, 030, 040)",
+        xy=(2.25, -0.55), xytext=(1.55, -0.94),
+        fontsize=5.8, color=col_alpha, ha="center",
+        arrowprops=dict(arrowstyle="->", color=col_alpha, lw=0.7),
+    )
     axA.legend(loc="upper left", ncol=3, columnspacing=0.8, handletextpad=0.30, fontsize=6.5)
 
     # ------------------------------------------------------------------
@@ -630,7 +645,7 @@ def _make_quantitative_analysis_figure(stats_j: dict) -> None:
     axD.fill_between(times_fm, sc_sm - sc_ss, sc_sm + sc_ss, color=tint(col_purple, 0.18), lw=0, zorder=3)
     axD.set_xlim(0, 1000)
     axD.set_ylim(0.55, 1.85)
-    axD.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
+    axD.set_xlabel("Time Relative to Stimulus Onset (ms)")
     axD.set_ylabel("Normalized Parietal Gradient RMS")
     axD.set_title("Native 500-ms Patch-Uniform Temporal Gradient Envelope (N = 40)")
     axD.legend(loc="upper right", ncol=1, fontsize=6.5)
@@ -711,7 +726,7 @@ def main() -> None:
     # Keep readable full-page tiled plates (S2->S1, S3->S2, S4->S3) + quantitative S5->S4!
     _make_tiled_plate(
         stem="figS2_fig7A_p300_node_n40_tiles",
-        plate_title="Supplement Figure S1 (Figure 7A) — Composite P300 Decision Node Across All Individual Participants (N = 40)",
+        plate_title="Figure 7A — Composite P300 Decision Node Across All Individual Participants (N = 40; *railed-repaired)",
         wf_sub=wf_a, ersp_sub=ersp_a, topo_sub=topo_a,
         times_ms=times_ms, freqs_hz=freqs_hz, info=info,
         wf_color=col_ub, ch_label="Pz", topo_label="Evoked 300–600 ms", topo_unit="μV/SD",
@@ -719,7 +734,7 @@ def main() -> None:
     )
     _make_tiled_plate(
         stem="figS3_fig7B_sae_blink_n40_tiles",
-        plate_title="Supplement Figure S2 (Figure 7B) — Zero-Peek SAE Blink Latent Across All Individual Participants (N = 40)",
+        plate_title="Figure 7B — Zero-Peek SAE Blink Latent Across All Individual Participants (N = 40; *railed-repaired)",
         wf_sub=wf_b, ersp_sub=ersp_b, topo_sub=topo_b,
         times_ms=times_ms, freqs_hz=freqs_hz, info=info,
         wf_color=col_blink, ch_label="Fp1", topo_label="Evoked 0–1000 ms", topo_unit="μV/SD",
@@ -727,7 +742,7 @@ def main() -> None:
     )
     _make_tiled_plate(
         stem="figS4_fig7C_sae_alpha_n40_tiles",
-        plate_title="Supplement Figure S3 (Figure 7C) — Zero-Peek SAE Posterior Alpha Latent Across All Individual Participants (N = 40)",
+        plate_title="Figure 7C — Zero-Peek SAE Posterior Alpha Latent Across All Individual Participants (N = 40; *railed, †silent)",
         wf_sub=wf_c, ersp_sub=ersp_c, topo_sub=topo_c,
         times_ms=times_ms, freqs_hz=freqs_hz, info=info,
         wf_color=col_alpha, ch_label="Oz", topo_label="Total 8–13 Hz", topo_unit="dB/SD",

@@ -1,6 +1,6 @@
 \begin{table}[p!]
 \centering
-\caption{\textbf{Complete Participant-by-Participant Quantitative Audit of Figure~7 Across All $N = 40$ Unseen \emph{P3} Participants.} Subject indices ($01$--$40$) correspond exactly to the row-major tile coordinates in Figures~\ref{fig:s2_p300_tiles}--\ref{fig:s4_alpha_tiles}. $^*$Indicates a single railed electrode repaired by spherical-spline interpolation prior to all analyses (\texttt{sub-009}: \texttt{PO8}; \texttt{sub-030}: \texttt{Fp1}; \texttt{sub-035}: \texttt{PO3}; \texttt{sub-039}: \texttt{Oz}). $^\dagger$Indicates exact zero firing of the Fold-5 specialist alpha latent across all $200$ held-out trials (\texttt{sub-036}).}
+\caption{\textbf{Complete Participant-by-Participant Quantitative Audit of Figure~7 Across All $N = 40$ Unseen \emph{P3} Participants.} Subject indices ($01$--$40$) correspond exactly to the row-major tile coordinates in Figures~\ref{fig:s_fig7a_tiles}--\ref{fig:s_fig7c_tiles}. $^*$Indicates a single railed electrode repaired by spherical-spline interpolation prior to all analyses (sub-009: PO8; sub-030: Fp1; sub-035: PO3; sub-039: Oz). $^\dagger$Indicates exact zero firing of the Fold-5 specialist alpha latent across all $200$ held-out trials (sub-036; all SAE alpha metrics masked to \text{--} and excluded from Table~S1/S11 $n = 39$ active summaries).}
 \label{tab:s2_per_subject_full}
 \scriptsize
 \setlength{\tabcolsep}{3.6pt}
@@ -8,7 +8,7 @@
 \begin{tabular}{@{}lc|cccccc|ccc|ccc@{}}
 \toprule
  & & \multicolumn{6}{c|}{\textbf{Fig.~7A: Composite P300 Decision Node}} & \multicolumn{3}{c|}{\textbf{Fig.~7B: SAE Blink}} & \multicolumn{3}{c}{\textbf{Fig.~7C: SAE Alpha}} \\
-Sub & Fold & AUROC & \texttt{Pz} ($\mu$V) & ERD (dB) & Dual & ERSP cos & Topo cos & $r_{\mathrm{VEOG}}$ & \texttt{Fp1} pk & Topo cos & $r_\alpha$ & \texttt{Oz} (dB) & Topo cos \\
+Sub & Fold & AUROC & Pz ($\mu$V) & ERD (dB) & Dual & ERSP cos & Topo cos & $r_{\mathrm{VEOG}}$ & Fp1 pk & Topo cos & $r_\alpha$ & Oz (dB) & Topo cos \\
 \midrule
 01 & 5 & 0.749 & +3.90 & -0.65 & \checkmark & +0.54 & +0.42 & +0.89 & +9.6 & +0.93 & +0.38 & +0.97 & +0.98 \\
 02 & 4 & 0.921 & +8.36 & -0.56 & \checkmark & +0.59 & +0.65 & +0.84 & +16.2 & +0.97 & +0.30 & +1.60 & +0.98 \\
@@ -45,7 +45,7 @@ Sub & Fold & AUROC & \texttt{Pz} ($\mu$V) & ERD (dB) & Dual & ERSP cos & Topo co
 33 & 3 & 0.788 & +0.70 & -0.05 & \checkmark & +0.29 & +0.75 & +0.76 & +28.9 & +0.99 & +0.10 & +0.44 & +0.79 \\
 34 & 2 & 0.922 & +4.23 & -0.45 & \checkmark & +0.36 & +0.88 & +0.97 & +19.4 & +0.97 & +0.21 & +0.88 & +0.97 \\
 35$^*$ & 1 & 0.780 & +0.79 & +0.08 & -- & +0.12 & +0.07 & +0.97 & +45.9 & +0.97 & +0.29 & +0.09 & +0.90 \\
-36$^\dagger$ & 5 & 0.727 & +1.05 & -0.06 & \checkmark & +0.17 & +0.47 & +0.68 & +69.5 & +0.95 & -- & +0.00 & +0.00 \\
+36$^\dagger$ & 5 & 0.727 & +1.05 & -0.06 & \checkmark & +0.17 & +0.47 & +0.68 & +69.5 & +0.95 & -- & -- & -- \\
 37 & 4 & 0.873 & +4.05 & -0.38 & \checkmark & +0.46 & +0.93 & +0.71 & +32.7 & +0.95 & +0.33 & +1.35 & +0.99 \\
 38 & 3 & 0.918 & +4.14 & -0.52 & \checkmark & +0.58 & +0.83 & +0.95 & +36.1 & +0.98 & +0.33 & +0.87 & +0.91 \\
 39$^*$ & 2 & 0.803 & +3.97 & -0.39 & \checkmark & +0.47 & +0.82 & +0.86 & +42.8 & +0.98 & +0.71 & +3.20 & +0.99 \\

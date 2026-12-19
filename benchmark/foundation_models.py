@@ -37,7 +37,7 @@ FM_SPECS: dict[str, dict[str, Any]] = {
     "luna_huge": {"family": "luna", "filename": "LUNA_huge.safetensors", "kwargs": {"patch_size": 40, "embed_dim": 128, "num_heads": 2, "depth": 24, "num_queries": 8}, "sfreq": 256.0, "l_freq": 0.1, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "window_zscore", "clamp": None},
     "luna_huge_rand": {"family": "luna", "filename": "LUNA_huge.safetensors", "random_init": True, "kwargs": {"patch_size": 40, "embed_dim": 128, "num_heads": 2, "depth": 24, "num_queries": 8}, "sfreq": 256.0, "l_freq": 0.1, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "window_zscore", "clamp": None},
     "cbramod": {"family": "cbramod", "sfreq": 200.0, "l_freq": 0.3, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "scale_100uv", "clamp": None},
-    "labram": {"family": "labram", "sfreq": 200.0, "l_freq": 0.1, "h_freq": 75.0, "notch": [50.0], "scaler": "scale_100uv", "clamp": None},
+    "labram": {"family": "labram", "sfreq": 200.0, "l_freq": 0.1, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "scale_100uv", "clamp": None},
 }
 
 

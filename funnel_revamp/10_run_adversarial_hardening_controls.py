@@ -194,6 +194,10 @@ def run_control1_offgrid_shifts(ckpt: dict[str, Any]) -> None:
 
         t0 = time.perf_counter()
         recs = load_erpcore_task(task, subjects=list(range(1, 41)))
+        import importlib
+        _wb07 = importlib.import_module("07_run_n40_5fold_whitebox_and_zero_overlap")
+        recs, _railed_c1 = _wb07.guard_recordings(recs, threshold_uv=500.0)
+        print(f"  [Control 1 {task}] railed channels interpolated: {_railed_c1}", flush=True)
         ch_names = recs[0].ch_names
         reg_idx = mod08._build_region_indices(ch_names)
 
@@ -880,8 +884,10 @@ def run_control3_luna_stem_unfrozen_csd(ckpt: dict[str, Any]) -> None:
         {"params": stem_and_lora_params, "lr": 1e-4, "weight_decay": 1e-2},
         {"params": head_params, "lr": 3e-4, "weight_decay": 1e-2},
     ])
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=10)
-    for ep in range(1, 11):
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=40)
+    patience = 8
+    epochs_no_improve = 0
+    for ep in range(1, 41):
         model.train()
         perm = np.random.permutation(itr)
         opt2.zero_grad()
@@ -904,6 +910,12 @@ def run_control3_luna_stem_unfrozen_csd(ckpt: dict[str, Any]) -> None:
             best_val = va
             best_te = _pred(te_i)
             best_ep = ep
+            epochs_no_improve = 0
+        else:
+            epochs_no_improve += 1
+            if epochs_no_improve >= patience:
+                print(f"  [Control 3] Early stopping at epoch {ep} (best ep={best_ep}, val={best_val:.4f})", flush=True)
+                break
 
     per_sub = {
         str(sb): float(roc_auc_score(y_all[te_i][subs_all[te_i] == sb], best_te[subs_all[te_i] == sb]))
@@ -961,6 +973,10 @@ def run_control4_blink_scale_and_crosschecks(ckpt: dict[str, Any]) -> None:
     t0 = time.perf_counter()
     device = get_device()
     recs_p3 = load_erpcore_task("P3", subjects=list(range(1, 41)))
+    import importlib
+    _wb07_c4 = importlib.import_module("07_run_n40_5fold_whitebox_and_zero_overlap")
+    recs_p3, _railed_c4 = _wb07_c4.guard_recordings(recs_p3, threshold_uv=500.0)
+    print(f"  [Control 4] railed channels interpolated: {_railed_c4}", flush=True)
     ch_names = list(recs_p3[0].ch_names)
     veog_bids, _ = extract_eog_ptp_from_bids(recs_p3, task="P3", tmin=0.0, duration=1.0)
 

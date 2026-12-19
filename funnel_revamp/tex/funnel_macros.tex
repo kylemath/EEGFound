@@ -989,10 +989,10 @@
 
 % --- Consolidated 4-Stage Funnel, Full-N=40 White-Box, Sub-Patch Stride, 5-FM Cleaned Adaptation & Custom Cohort Macros ---
 \newcommand{\AdaptCSDLUNA}{0.522}
-\newcommand{\AdaptCSDLUNAStem}{0.583}
-\newcommand{\AdaptCSDLUNAStemVsFBRDiff}{-0.126}
+\newcommand{\AdaptCSDLUNAStem}{0.575}
+\newcommand{\AdaptCSDLUNAStemVsFBRDiff}{-0.134}
 \newcommand{\AdaptCSDLUNAStemVsFBRP}{0.003}
-\newcommand{\AdaptCSDLUNAStemVsFrozenP}{0.004}
+\newcommand{\AdaptCSDLUNAStemVsFrozenP}{0.060}
 \newcommand{\AdaptCSDLUNAVsFrozenP}{0.703}
 \newcommand{\AdaptCSDUBLoRA}{0.691}
 \newcommand{\AdaptMMNCBraMod}{0.631}
@@ -1003,9 +1003,16 @@
 \newcommand{\AdaptMMNREVELoRA}{0.587}
 \newcommand{\AdaptMMNUBLoRA}{0.616}
 \newcommand{\AdaptNTwoPCCBraMod}{0.687}
+\newcommand{\AdaptNTwoPCCBraModVsEEGNetBF}{1.51}
+\newcommand{\AdaptNTwoPCCBraModVsEEGNetDiff}{+0.008}
+\newcommand{\AdaptNTwoPCCBraModVsEEGNetP}{0.092}
+\newcommand{\AdaptNTwoPCCBraModVsLinPSDDiff}{+0.013}
+\newcommand{\AdaptNTwoPCCBraModVsLinPSDP}{0.012}
+\newcommand{\AdaptNTwoPCCBraModVsLinPSDW}{0.019}
 \newcommand{\AdaptNTwoPCEEGNet}{0.678}
 \newcommand{\AdaptNTwoPCLUNALoRA}{0.614}
 \newcommand{\AdaptNTwoPCLaBraM}{0.642}
+\newcommand{\AdaptNTwoPCLinPSD}{0.674}
 \newcommand{\AdaptNTwoPCREVELoRA}{0.631}
 \newcommand{\AdaptNTwoPCUBFrozen}{0.680}
 \newcommand{\AdaptNTwoPCUBLoRA}{0.657}
@@ -1040,12 +1047,12 @@
 \newcommand{\CustomCBraModCross}{\CustomPendingBadge}
 \newcommand{\CustomCohortNSubs}{\CustomPendingBadge}
 \newcommand{\CustomCohortNTrials}{\CustomPendingBadge}
-\newcommand{\CustomCohortStatusText}{\textcolor{orange!75!black}{\texttt{Awaiting Primary Recordings (Zero Simulated Data)}}}
+\newcommand{\CustomCohortStatusText}{\textcolor{orange!75!black}{Awaiting Primary Recordings (Zero Simulated Data)}}
 \newcommand{\CustomLUNACross}{\CustomPendingBadge}
 \newcommand{\CustomLaBraMCross}{\CustomPendingBadge}
 \newcommand{\CustomLinPSDCross}{\CustomPendingBadge}
 \newcommand{\CustomLinPSDWithin}{\CustomPendingBadge}
-\newcommand{\CustomPendingBadge}{\text{\textcolor{orange!75!black}{\texttt{[PendingData]}}}}
+\newcommand{\CustomPendingBadge}{\text{\textcolor{orange!75!black}{[PendingData]}}}
 \newcommand{\CustomREVECross}{\CustomPendingBadge}
 \newcommand{\CustomRecXDAWNCross}{\CustomPendingBadge}
 \newcommand{\CustomRecXDAWNWithin}{\CustomPendingBadge}
@@ -1056,23 +1063,30 @@
 \newcommand{\DisjSymSplineLinPSDMean}{0.765}
 \newcommand{\DisjSymUBMean}{0.780}
 \newcommand{\FSCrossNDraws}{5}
-\newcommand{\FSevenAlphaCosTopoMed}{+0.938}
-\newcommand{\FSevenAlphaCosWfMean}{+0.169}
-\newcommand{\FSevenAlphaCosWfSEM}{0.032}
+\newcommand{\FSevenAlphaActiveN}{39}
+\newcommand{\FSevenAlphaCosTopoMed}{+0.939}
+\newcommand{\FSevenAlphaCosWfMean}{+0.173}
+\newcommand{\FSevenAlphaCosWfSEM}{0.033}
 \newcommand{\FSevenAlphaOzBPMaxUVMax}{2.03}
-\newcommand{\FSevenAlphaOzBPMaxUVMean}{0.80}
-\newcommand{\FSevenAlphaOzBPMaxUVSEM}{0.08}
+\newcommand{\FSevenAlphaOzBPMaxUVMean}{0.82}
+\newcommand{\FSevenAlphaOzBPMaxUVSEM}{0.07}
 \newcommand{\FSevenAlphaOzMaxUVMax}{13.4}
-\newcommand{\FSevenAlphaOzMaxUVMean}{3.08}
+\newcommand{\FSevenAlphaOzMaxUVMean}{3.16}
 \newcommand{\FSevenAlphaOzMaxUVSEM}{0.45}
+\newcommand{\FSevenAlphaRMean}{+0.234}
+\newcommand{\FSevenAlphaRSEM}{0.030}
+\newcommand{\FSevenBlinkFpPeakMean}{42.2}
+\newcommand{\FSevenBlinkFpPeakSEM}{4.0}
 \newcommand{\FSevenCleanAUC}{0.785}
 \newcommand{\FSevenCorrAUCERSPp}{= 0.001}
+\newcommand{\FSevenCorrAUCERSPqBH}{0.004}
 \newcommand{\FSevenCorrAUCERSPr}{+0.494}
 \newcommand{\FSevenCorrAUCERSPrho}{+0.516}
 \newcommand{\FSevenCorrAUCTopop}{= 0.907}
 \newcommand{\FSevenCorrAUCTopor}{-0.019}
 \newcommand{\FSevenCorrPzERDp}{= 0.037}
 \newcommand{\FSevenCorrPzERDr}{-0.330}
+\newcommand{\FSevenDualBinomFiftyP}{<0.0001}
 \newcommand{\FSevenDualBinomP}{< 10^{-12}}
 \newcommand{\FSevenDualN}{34}
 \newcommand{\FSevenDualPct}{85.0}
@@ -1088,10 +1102,13 @@
 \newcommand{\FSevenSubNineAUC}{0.705}
 \newcommand{\FSevenSubNineERD}{-0.28}
 \newcommand{\FSevenSubNinePz}{-1.54}
+\newcommand{\FSevenWSERSPVsTopoP}{0.010}
+\newcommand{\FSevenWSERSPVsTopoRkh}{+0.138}
+\newcommand{\FSevenWSERSPVsTopoT}{2.72}
 \newcommand{\InvBlinkFpPzRatioDropPct}{26.6}
 \newcommand{\InvBlinkFpPzRatioP}{<0.0001}
-\newcommand{\InvBlinkPostGNFpPzRisePct}{39.6}
-\newcommand{\InvBlinkPostGNHi}{1.39}
+\newcommand{\InvBlinkPostGNFpPzRisePct}{40.1}
+\newcommand{\InvBlinkPostGNHi}{1.38}
 \newcommand{\InvBlinkPostGNLo}{1.05}
 \newcommand{\InvBlinkPostGNP}{<0.0001}
 \newcommand{\InvBlinkPrefrontalDropSubs}{40}
@@ -1147,6 +1164,8 @@
 \newcommand{\InvUBDecisionPzUV}{+2.59}
 \newcommand{\InvUBDeltaCausalDropPct}{60.9}
 \newcommand{\InvUBDeltaGradSharePct}{3.0}
+\newcommand{\InvUBDeltaHaufeEvokedPct}{82.6}
+\newcommand{\InvUBDeltaHaufeTotalPowPct}{32.1}
 \newcommand{\InvUBFreqGradP}{0.224}
 \newcommand{\InvUBFreqGradR}{-0.66}
 \newcommand{\InvUBFreqHaufeERSPP}{0.046}
@@ -1185,6 +1204,8 @@
 \newcommand{\MIMultiMEGStemCKA}{0.938}
 \newcommand{\MIMultiMEGStemPThree}{0.752}
 \newcommand{\MIMultiMEGStemRetainPct}{99.2}
+\newcommand{\MIPatchBlockElevenInterQBH}{1.44 \times 10^{-13}}
+\newcommand{\MIPatchBlocksSurviveFDR}{10}
 \newcommand{\MIPatchNPairs}{800}
 \newcommand{\MIPatchNSubs}{40}
 \newcommand{\MIPatchUBBlockElevenInteractP}{<0.0001}
@@ -1202,6 +1223,19 @@
 \newcommand{\MIRegMeanDelta}{-0.0023}
 \newcommand{\MIRegMeanPThree}{0.756}
 \newcommand{\MIRegZeroPThree}{0.739}
+\newcommand{\MMNCGridCBraModCForty}{0.581}
+\newcommand{\MMNCGridLUNATruncCForty}{0.597}
+\newcommand{\MMNCGridLUNATruncNEight}{0.593}
+\newcommand{\MMNCGridLaBraMNotchCForty}{0.564}
+\newcommand{\MMNCGridLaBraMNotchNEight}{0.559}
+\newcommand{\MMNCGridREVECForty}{0.624}
+\newcommand{\MMNCGridREVENEight}{0.631}
+\newcommand{\MMNCGridUBTruncNEight}{0.630}
+\newcommand{\MMNCGridUBTruncNEightSEM}{0.017}
+\newcommand{\MMNDevAfterDevPct}{0.00}
+\newcommand{\MMNDevAfterStdPct}{25.50}
+\newcommand{\MMNMedianSOAS}{0.587}
+\newcommand{\MMNMinSOAS}{0.523}
 \newcommand{\NeuroEEGBCICSDMotorDB}{1.06}
 \newcommand{\NeuroEEGBCICSDMotorP}{<0.0001}
 \newcommand{\NeuroEEGBCIN}{103}
@@ -1272,6 +1306,9 @@
 \newcommand{\PsychPowTwentyWithinPSD}{94}
 \newcommand{\PsychPowTwentyWithinREVE}{96}
 \newcommand{\PsychPowTwentyWithinUB}{95}
+\newcommand{\PsychWSCrossPSDQBH}{0.002}
+\newcommand{\PsychWSCrossREVEQBH}{0.001}
+\newcommand{\PsychWSCrossUBQBH}{0.049}
 \newcommand{\RandPThreeCBraModLift}{-0.022}
 \newcommand{\RandPThreeCBraModP}{= 0.002}
 \newcommand{\RandPThreeCBraModRnd}{0.751}
@@ -1284,17 +1321,19 @@
 \newcommand{\ShiftNOneSeventySlideCosSlope}{0.838}
 \newcommand{\ShiftNOneSeventySlidePeakSlope}{1.000}
 \newcommand{\ShiftNOneSeventySlopeP}{<0.0001}
-\newcommand{\ShiftOffNOneSeventyCosSlope}{0.865}
+\newcommand{\ShiftOffNOneSeventyCosSlope}{0.863}
 \newcommand{\ShiftOffNOneSeventyCosSlopeSEM}{0.028}
 \newcommand{\ShiftOffNOneSeventyPeakSlope}{1.002}
 \newcommand{\ShiftOffNOneSeventyPeakSlopeSEM}{0.046}
-\newcommand{\ShiftOffPThreeCosSlope}{0.862}
-\newcommand{\ShiftOffPThreeCosSlopeSEM}{0.047}
+\newcommand{\ShiftOffPThreeCosSlope}{0.863}
+\newcommand{\ShiftOffPThreeCosSlopeSEM}{0.046}
 \newcommand{\ShiftOffPThreeUBLSELast}{0.734}
 \newcommand{\ShiftOffPThreeUBMeanMaxLast}{0.685}
 \newcommand{\ShiftOffPThreeUBNatLast}{0.546}
-\newcommand{\ShiftOffPThreeUnwinSlope}{0.886}
+\newcommand{\ShiftOffPThreeUnwinSlope}{0.885}
 \newcommand{\ShiftOffPThreeUnwinSlopeSEM}{0.021}
+\newcommand{\ShiftPThreeLSEZeroDiff}{-0.097}
+\newcommand{\ShiftPThreeMeanMaxZeroDiff}{-0.039}
 \newcommand{\ShiftPThreeNatSlope}{0.022}
 \newcommand{\ShiftPThreeNatSlopeSEM}{0.004}
 \newcommand{\ShiftPThreeSlideR}{0.9999}
@@ -1343,6 +1382,7 @@
 \newcommand{\StdEraseUBLEACEPThreeRetPct}{100.0}
 \newcommand{\StdEraseUBLEACERankTwoRSq}{+0.303}
 \newcommand{\StdEraseUBLEACERankTwoSEM}{0.114}
+\newcommand{\StrideMMNREVENative}{0.625}
 \newcommand{\StrideMMNUBNative}{0.620}
 \newcommand{\StrideMMNUBOnePatch}{0.629}
 \newcommand{\StrideMMNUBOnePatchP}{0.248}

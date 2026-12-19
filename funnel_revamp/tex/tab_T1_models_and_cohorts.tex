@@ -1,19 +1,19 @@
 \begin{table}[h!]
 \centering
-\caption{\textbf{Evaluated Open-Weight EEG Foundation Models, Experimental Cohorts, and Pretraining-Overlap Stratification.} Official checkpoint identifiers, total encoder parameters, temporal patch durations (and resulting token counts $T_{1\mathrm{s}}$ per $1.0\text{-second}$ event-related epoch at each model's native sampling rate), native signal conditioning recipes, and verified pretraining-corpus overlap across the seven-paradigm ERP CORE compendium ($N = 40$, \TotalERPCORETrials\ trials), the independent Rome earlobe-referenced \texttt{g.USBamp} visual speller cohort (\texttt{BNCI2014\_009}, $N = \BNCINSubs$, \BNCINTrials\ trials), the complete valid PhysioNet motor-imagery archive ($N = \MIFullNSubs$, stratified onto \texttt{Universal-Brain}'s strictly unseen $N = \MIHoldoutNSubs$ holdout cohort), and the Primary Author Laboratory Cohort (\CustomCohortStatusText).}
+\caption{\textbf{Evaluated Open-Weight EEG Foundation Models, Experimental Cohorts, and Pretraining-Overlap Stratification.} Official checkpoint identifiers, total encoder parameters, temporal patch durations (and resulting token counts $T_{1\mathrm{s}}$ per $1.0\text{-second}$ event-related epoch at each model's native sampling rate), native signal conditioning recipes, and verified pretraining-corpus overlap across the seven-paradigm ERP CORE compendium ($N = 40$, \TotalERPCORETrials\ trials), the independent Rome earlobe-referenced g.USBamp visual speller cohort (BNCI2014\_009, $N = \BNCINSubs$, \BNCINTrials\ trials), the complete valid PhysioNet motor-imagery archive ($N = \MIFullNSubs$, stratified onto Universal-Brain's strictly unseen $N = \MIHoldoutNSubs$ holdout cohort), and the Primary Author Laboratory Cohort (\CustomCohortStatusText).}
 \label{tab:funnel_t1_models}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllccclccccc@{}}
 \toprule
 Model & Venue & Public Checkpoint & Parameters & Patch ($T_{1\mathrm{s}}$) & Native Rate \& Signal Conditioning & P3 / N2pc & N170--N400 & BNCI2014\_009 & PhysioNet EEGBCI & Primary Author Cohort \\
 \midrule
-\texttt{REVE-Large} & NeurIPS 2025 & \texttt{brain-bzh/reve-large} & 390.1M & 1000~ms ($T=1$) & 200~Hz, 0.5--95~Hz, $z$-score, $\pm 15$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
-\texttt{LUNA-Huge} & NeurIPS 2025 & \texttt{PulpBio/LUNA} (\texttt{huge}) & 311.8M & 156~ms ($T=7$) & 256~Hz (40 samp), 0.1--75~Hz, window $z$-score & No & No & No & No & No (0\% Overlap) \\
-\texttt{Universal-Brain} & Meta FAIR 2026 & \texttt{universal-brain-base} & 85.4M & 500~ms ($T=2$) & 200~Hz, 0.1--75~Hz, RobustScaler, $\pm 20$ & No & Yes (32/40; $N=8$ Holdout) & No & Holdout ($N=20$) & No (0\% Overlap) \\
-\texttt{LaBraM} & ICLR 2024 & \texttt{labram-pretrained} & 5.8M & 1000~ms ($T=1$) & 200~Hz, 0.1--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
-\texttt{CBraMod} & ICLR 2025 & \texttt{cbramod-pretrained} & 4.9M & 1000~ms ($T=1$) & 200~Hz, 0.3--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & No & No (0\% Overlap) \\
+REVE-Large & NeurIPS 2025 & \texttt{brain-bzh/reve-large} & 390.1M & 1000~ms ($T=1$) & 200~Hz, 0.5--95~Hz, $z$-score, $\pm 15$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
+LUNA-Huge & NeurIPS 2025 & \texttt{PulpBio/LUNA} (\texttt{huge}) & 311.8M & 156~ms ($T=7$) & 256~Hz (40 samp), 0.1--75~Hz, window $z$-score & No & No & No & No & No (0\% Overlap) \\
+Universal-Brain & Meta FAIR 2026 & \texttt{universal-brain-base} & 85.4M & 500~ms ($T=2$) & 200~Hz, 0.1--75~Hz, RobustScaler, $\pm 20$ & No & Yes (32/40; $N=8$ Holdout) & No & Holdout ($N=20$) & No (0\% Overlap) \\
+LaBraM & ICLR 2024 & \texttt{labram-pretrained} & 5.8M & 1000~ms ($T=1$) & 200~Hz, 0.1--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
+CBraMod & ICLR 2025 & \texttt{cbramod-pretrained} & 4.9M & 1000~ms ($T=1$) & 200~Hz, 0.3--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & No & No (0\% Overlap) \\
 \bottomrule
-\multicolumn{11}{@{}p{1.22\textwidth}@{}}{\footnotesize $^*$PhysioNet \texttt{EEGBCI} was included in \texttt{REVE-Large} and \texttt{LaBraM} pretraining corpora without published participant-level holdout splits; motor-imagery analyses in Figure~\ref{fig:funnel_f4}D therefore restrict primary holdout claims to overlap-free encoders and \texttt{Universal-Brain}'s documented $N = \MIHoldoutNSubs$ strictly unseen holdout cohort.}
+\multicolumn{11}{@{}p{1.22\textwidth}@{}}{\footnotesize $^*$PhysioNet EEGBCI was included in REVE-Large and LaBraM pretraining corpora without published participant-level holdout splits; motor-imagery analyses in Figure~\ref{fig:funnel_f4}D therefore restrict primary holdout claims to overlap-free encoders and Universal-Brain's documented $N = \MIHoldoutNSubs$ strictly unseen holdout cohort.}
 \end{tabular}%
 }
 \end{table}

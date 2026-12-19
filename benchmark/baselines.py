@@ -75,7 +75,7 @@ def _exact_l2_logreg_fit_predict(
     X_tr: np.ndarray,
     y_tr: np.ndarray,
     X_te: np.ndarray,
-    cs: tuple[float, ...] = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0),
+    cs: tuple[float, ...] = (1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0),
     inner_cv: int = 3,
     seed: int = 42,
     groups: np.ndarray | None = None,

@@ -414,7 +414,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     info_30 = _make_mne_info(all_chs)
     from mne.channels.layout import _find_topomap_coords
     pos_2d = _find_topomap_coords(info_30, picks="eeg")
-    rad = float(np.max(np.linalg.norm(pos_2d, axis=1))) * 1.15
+    rad = float(np.max(np.linalg.norm(pos_2d, axis=1))) * 1.24
     theta = np.linspace(0, 2 * np.pi, 240)
     ax_map.plot(rad * np.cos(theta), rad * np.sin(theta), color="#333333", linewidth=1.1)
     ax_map.plot([-rad * 0.13, 0.0, rad * 0.13], [rad * 0.99, rad * 1.13, rad * 0.99], color="#333333", linewidth=1.1)
@@ -424,16 +424,16 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     ax_map.scatter(pos_2d[idx_b, 0], pos_2d[idx_b, 1], s=32, marker="^", color=CONCEPT_COLORS["montage_b"], edgecolor="#FFFFFF", linewidth=0.55, zorder=4, label="Montage B (15 Sensors)")
 
     nudges = {
-        "Fp1": (-0.06, -0.095), "Fp2": (0.06, -0.095),
-        "F7": (-0.085, 0.055), "F8": (0.085, 0.055),
-        "F3": (-0.055, 0.068), "Fz": (0.0, 0.072), "F4": (0.055, 0.068),
-        "FC3": (-0.105, 0.015), "FCz": (0.105, 0.015), "FC4": (0.105, 0.015),
-        "C5": (-0.095, 0.060), "C3": (-0.020, -0.088), "Cz": (0.095, 0.015), "C4": (0.020, -0.088), "C6": (0.095, 0.060),
-        "CP3": (-0.105, -0.025), "CPz": (0.105, 0.005), "CP4": (0.105, -0.025),
-        "P7": (-0.090, 0.055), "P3": (-0.085, 0.055), "Pz": (0.090, 0.020), "P4": (0.085, 0.055), "P8": (0.090, 0.055),
-        "P9": (-0.095, -0.085), "P10": (0.095, -0.085),
-        "PO7": (-0.090, -0.085), "PO3": (-0.115, 0.005), "PO4": (0.115, 0.005), "PO8": (0.090, -0.085),
-        "O1": (-0.065, -0.095), "Oz": (0.0, -0.105), "O2": (0.065, -0.095),
+        "Fp1": (-0.09, -0.105), "Fp2": (0.09, -0.105),
+        "F7": (-0.115, 0.055), "F8": (0.115, 0.055),
+        "F3": (-0.075, 0.075), "Fz": (0.0, 0.085), "F4": (0.075, 0.075),
+        "FC3": (-0.120, 0.025), "FCz": (0.115, 0.040), "FC4": (0.120, 0.025),
+        "C5": (-0.115, 0.065), "C3": (-0.040, -0.095), "Cz": (0.095, -0.035), "C4": (0.040, -0.095), "C6": (0.115, 0.065),
+        "CP3": (-0.115, -0.035), "CPz": (-0.115, -0.010), "CP4": (0.115, -0.035),
+        "P7": (-0.115, 0.065), "P3": (-0.095, 0.065), "Pz": (0.095, 0.035), "P4": (0.095, 0.065), "P8": (0.115, 0.065),
+        "P9": (-0.135, -0.095), "P10": (0.135, -0.095),
+        "PO7": (-0.115, -0.075), "PO3": (-0.120, 0.030), "PO4": (0.120, 0.030), "PO8": (0.115, -0.075),
+        "O1": (-0.075, -0.105), "Oz": (0.0, -0.115), "O2": (0.075, -0.105),
     }
     for i, ch in enumerate(all_chs):
         if ch in nudges:
@@ -747,6 +747,7 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
     ax1 = fig.add_subplot(sub_a[0, 0])
     ax1.axvspan(0, 500, color=CONCEPT_COLORS["patch_500ms"], alpha=0.07)
     ax1.axvspan(500, 800, color=CONCEPT_COLORS["patch_1000ms"], alpha=0.05)
+    ax1.axvspan(300, 600, color=CONCEPT_COLORS["target"], alpha=0.11, label="P3 (300–600 ms)")
     for m_a, se_a, col, ls, lbl in [
         (npz["p3_pz_std_mean"], npz["p3_pz_std_sem"], CONCEPT_COLORS["standard"], "--", "Standard"),
         (npz["p3_pz_target_mean"], npz["p3_pz_target_sem"], CONCEPT_COLORS["target"], "-", "Target"),
@@ -761,13 +762,13 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
     ax1.set_ylim(-3.5, 25.5)
     ax1.set_ylabel("P3 at Pz (μV)", fontsize=7.3)
     ax1.set_xticklabels([])
-    ax1.legend(loc="upper left", ncol=3, fontsize=5.8)
+    ax1.legend(loc="upper left", ncol=4, fontsize=5.3)
     ax1.set_title("Full-Cohort Waveforms Versus 500-ms Patch Boundary (All N = 40)", loc="left", pad=6)
     ax1.text(-0.11, 1.28, "A", transform=ax1.transAxes, fontsize=12.0, fontweight="bold", va="top", ha="left")
 
     ax2 = fig.add_subplot(sub_a[1, 0])
     t_n170 = npz["n170_times_ms"]
-    ax2.axvspan(110, 150, color=CONCEPT_COLORS["contralateral"], alpha=0.14, label="N170 (110–150 ms)")
+    ax2.axvspan(110, 150, color=CONCEPT_COLORS["contralateral"], alpha=0.14, label="N170 (110–150 ms; pk 155 ms)")
     for m_a, se_a, col, ls, lbl in [
         (npz["n170_po8_car_mean"], npz["n170_po8_car_sem"], CONCEPT_COLORS["standard"], "--", "Car"),
         (npz["n170_po8_face_mean"], npz["n170_po8_face_sem"], CONCEPT_COLORS["contralateral"], "-", "Face"),
@@ -802,8 +803,10 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
     ax3.axhline(0.0, color="#444444", linewidth=0.6)
     ax3.axvline(0.0, color="#222222", linewidth=0.8)
     ax3.axvline(500.0, color=CONCEPT_COLORS["patch_500ms"], linestyle="--", linewidth=1.1)
+    ax3.axvline(587.0, color="#8E6BBE", linestyle=":", linewidth=1.15, alpha=0.9)
+    ax3.text(594.0, 3.85, "Next tone\n(~587 ms)", fontsize=5.0, color="#6A4C93", va="top", ha="left")
     ax3.set_xlim(-200, 800)
-    ax3.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
+    ax3.set_xlabel("Time Relative to Stimulus Onset (ms)")
     ax3.legend(loc="lower right", ncol=2, fontsize=5.5)
 
     ax = fig.add_subplot(gs[0, 1])
@@ -819,9 +822,10 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
     ax.axhline(8.0, color="#222222", linestyle=":", linewidth=0.9, alpha=0.75)
     cb_e = fig.colorbar(im_e, ax=ax, fraction=0.045, pad=0.03)
     cb_e.set_label("Target Minus Standard Power (Decibels)")
-    ax.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
-    ax.set_ylabel("Frequency (Hertz)")
-    ax.set_title("Condition-Baselined Event-Related Spectral Perturbation at Pz (N = 40)", loc="left", pad=6)
+    ax.set_xlim(-200, 800)
+    ax.set_xlabel("Time Relative to Stimulus Onset (ms)")
+    ax.set_ylabel("Frequency (Hz)")
+    ax.set_title("Total Morlet Power at Pz (N = 40; Evoked ERP Retained)", loc="left", pad=6)
     _panel(ax, "B")
 
     ax = fig.add_subplot(gs[1, 0])
@@ -836,8 +840,9 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
     ax.axhline(8.0, color="#222222", linestyle=":", linewidth=0.9, alpha=0.75)
     cb_i = fig.colorbar(im_i, ax=ax, fraction=0.045, pad=0.03)
     cb_i.set_label("Target Minus Standard Phase Coherence")
-    ax.set_xlabel("Time Relative to Stimulus Onset (Milliseconds)")
-    ax.set_ylabel("Frequency (Hertz)")
+    ax.set_xlim(-200, 800)
+    ax.set_xlabel("Time Relative to Stimulus Onset (ms)")
+    ax.set_ylabel("Frequency (Hz)")
     ax.set_title("Unbiased Equal-Trial Inter-Trial Phase Coherence at Pz (N = 40)", loc="left", pad=6)
     _panel(ax, "C")
 
@@ -939,7 +944,7 @@ def make_figF4_stage2b_spatial_ocular_csd() -> None:
     ax_bl2.set_title("Blink: EOG-Regressed", fontsize=7.6, fontweight="bold", pad=3)
     cax_bl = fig.add_subplot(sub_a[0, 2])
     cb_bl = fig.colorbar(im_bl, cax=cax_bl)
-    cb_bl.set_label("Blink (μV)", fontsize=7.1)
+    cb_bl.set_label("Blink ΔRMS (μV)", fontsize=7.1)
 
     ax_p1 = fig.add_subplot(sub_a[1, 0])
     im_p3, _ = mne.viz.plot_topomap(p3_raw, info_p3, axes=ax_p1, show=False, cmap="RdBu_r", vlim=(-vmax_p3, vmax_p3), contours=4, sensors=True)
@@ -992,8 +997,8 @@ def make_figF4_stage2b_spatial_ocular_csd() -> None:
         st_cbft, st_cbft,
     )
     ax.axvline(2.20, color="#666666", linestyle="--", linewidth=0.85, alpha=0.7)
-    h_heog_p3 = ax.plot([-0.5, 2.05], [p3["eog_synergy_and_heog_audit"]["heog_audit"]["pure_HEOG_cross_auroc"]] * 2, color=MODELS["eog_confound"].color, linestyle=":", linewidth=1.4, label="Uncleaned Pure HEOG Ceiling (P3)")[0]
-    h_heog_n2 = ax.plot([2.35, 6.25], [n2pc["eog_synergy_and_heog_audit"]["heog_audit"]["pure_HEOG_cross_auroc"]] * 2, color=MODELS["eog_confound"].color, linestyle="--", linewidth=1.4, label="Uncleaned Pure HEOG Ceiling (N2pc)")[0]
+    h_heog_p3 = ax.plot([-0.5, 2.05], [p3["eog_synergy_and_heog_audit"]["heog_audit"]["pure_HEOG_cross_auroc"]] * 2, color=MODELS["eog_confound"].color, linestyle=":", linewidth=1.4, label="Pure Bipolar HEOG Reference (P3)")[0]
+    h_heog_n2 = ax.plot([2.35, 6.25], [n2pc["eog_synergy_and_heog_audit"]["heog_audit"]["pure_HEOG_cross_auroc"]] * 2, color=MODELS["eog_confound"].color, linestyle="--", linewidth=1.4, label="Pure Bipolar HEOG Reference (N2pc)")[0]
     ax.set_xticks(c_b)
     ax.set_xticklabels([
         "Matched Linear\nand Spectral\n(P3 Cross)",
@@ -1008,7 +1013,7 @@ def make_figF4_stage2b_spatial_ocular_csd() -> None:
     ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
     ax.grid(axis="y", alpha=0.20, linewidth=0.6)
     ax.legend(handles=[h_heog_p3, h_heog_n2], loc="upper right", fontsize=6.4)
-    ax.set_title("Cross-Participant Bidirectional Electrooculogram Regression (N = 40)", loc="left", pad=6)
+    ax.set_title("Bipolar HEOG + VEOG Regression (0.3–30 Hz, N = 40)", loc="left", pad=6)
     _panel(ax, "B")
 
     sub_c_out = gs[1, 0].subgridspec(2, 1, height_ratios=[0.10, 0.90], hspace=0.05)
@@ -1163,18 +1168,18 @@ def make_figF5_stage3_between_five_fms() -> None:
         label="CBraMod Fourier Stem / Median (N = 200, Right)", zorder=3,
     )
     ax_cb.set_ylim(0.0, 2.95)
-    ax_cb.set_ylabel("CBraMod Median-Norm. Gain (± SE)", color=MODELS["cbramod"].color, fontsize=7.6)
+    ax_cb.set_ylabel("CBraMod ||Col||$_2$ / Median (± SEM)", color=MODELS["cbramod"].color, fontsize=7.5)
     ax_cb.tick_params(axis="y", colors=MODELS["cbramod"].color, labelsize=7.0)
 
     ax.set_xlim(1, 95)
     ax.set_ylim(0.0, 2.95)
-    ax.set_xlabel("Frequency (Hertz)")
+    ax.set_xlabel("Frequency (Hz)")
     ax.set_ylabel("Pretrained / Random Filter Gain (± SEM)")
     ax.grid(axis="y", alpha=0.20, linewidth=0.6)
     hd_a, lb_a = ax.get_legend_handles_labels()
     hd_cb, lb_cb = ax_cb.get_legend_handles_labels()
     ax.legend(hd_a + hd_cb, lb_a + lb_cb, loc="upper left", ncol=2, fontsize=5.3)
-    ax.set_title("First-Layer Pretrained Spectral Filter Imprints (Twin Axis for CBraMod)", loc="left", pad=6)
+    ax.set_title("First-Layer Spectral Imprints (3/5 Encoders; Twin Axis for CBraMod)", loc="left", pad=6)
     _panel(ax, "A")
 
     ax = axes[0, 1]
@@ -1189,11 +1194,11 @@ def make_figF5_stage3_between_five_fms() -> None:
 
     fm_p3 = p3["foundation_models_frozen"]
     fm_specs = [
-        ("LUNA-Huge\n(156 Milliseconds)", "luna_huge", MODELS["luna_huge"]),
-        ("Universal-Brain\n(500 Milliseconds)", "ub_base", MODELS["universal_brain"]),
-        ("REVE-Large\n(1000 Milliseconds)", "reve_large", MODELS["reve_large"]),
-        ("CBraMod\n(1000 Milliseconds)", "cbramod", MODELS["cbramod"]),
-        ("LaBraM\n(1000 Milliseconds)", "labram", MODELS["labram"]),
+        ("LUNA-Huge\n(156 ms)", "luna_huge", MODELS["luna_huge"]),
+        ("Universal-Brain\n(500 ms)", "ub_base", MODELS["universal_brain"]),
+        ("REVE-Large\n(1000 ms)", "reve_large", MODELS["reve_large"]),
+        ("CBraMod\n(1000 ms)", "cbramod", MODELS["cbramod"]),
+        ("LaBraM\n(1000 ms)", "labram", MODELS["labram"]),
     ]
     x_b = np.arange(len(fm_specs))
     for i, (_, mk, st) in enumerate(fm_specs):
@@ -1281,7 +1286,7 @@ def make_figF5_stage3_between_five_fms() -> None:
     ax.axvline(1.60, color="#666666", linestyle="--", linewidth=0.9, alpha=0.75)
     ax.axhline(0.0, color="#444444", linewidth=0.85)
     h_sol = plt.Line2D([0], [0], color="#333333", linestyle="-", linewidth=1.9, label="Solid: Unseen-Participant 5-Fold Probe (± SEM)")
-    h_dot = plt.Line2D([0], [0], color="#333333", linestyle=":", linewidth=1.4, label="Dotted: Source-Fold Guardedness")
+    h_dot = plt.Line2D([0], [0], color="#333333", linestyle=":", linewidth=1.4, label="Dotted: Retrained Train→Test OOF Guardedness")
     hd_d, _ = ax.get_legend_handles_labels()
     hd_d.extend([h_sol, h_dot])
     ax.set_xticks([0.0, 1.0, 2.2, 3.2, 4.2, 5.2, 6.2])
@@ -1461,7 +1466,7 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     rows = [
         ("A", "ub_p3", "ub_p3_wf_pz", "Pz", "Composite Decision Node (P300, N = 40)", col_ub, "evoked", (-4.8, 6.4)),
         ("B", "sae_veog", "sae_veog_wf_fp1", "Fp1", "Zero-Peek SAE Blink Latent (5-Fold N = 40)", col_blink, "blink", (-5.0, 56.0)),
-        ("C", "sae_alpha", "sae_alpha_wf_oz", "Oz", "Zero-Peek SAE Alpha Latent (5-Fold N = 40)", col_alpha, "alpha", (-3.2, 3.8)),
+        ("C", "sae_alpha", "sae_alpha_wf_oz", "Oz", "Global/Posterior Tonic Alpha Latent (n = 39 Active)", col_alpha, "alpha", (-3.2, 3.8)),
     ]
     for r_i, (plbl, key, sub_wf_key, ch, title_row, col, topo_mode, wf_ylim) in enumerate(rows):
         ci = ch_names.index(ch)
@@ -1562,6 +1567,17 @@ def make_figF7_stage4b_superposition_sae_and_blink_gating() -> None:
     axE.set_ylabel("Pz Total 8–25 Hz Power (dB/SD)")
     axE.set_title("Single-Subject Dual-Domain Superposition (N = 40)", fontsize=8.8)
     axE.legend(loc="upper right", fontsize=6.4)
+    # Annotate the two negative-evoked Pz responders (sub-009* railed PO8 repaired, sub-040)
+    for sid_lbl, display_lbl, dxy in [("sub-009", "sub-009*", (-0.25, 0.14)), ("sub-040", "sub-040", (-0.30, -0.18))]:
+        hit = [s for s in subs if s["subject"] == sid_lbl]
+        if hit:
+            sx_pt = hit[0]["ub_p3"]["pz_300_600_uv"]
+            sy_pt = hit[0]["ub_p3"]["pz_ersp_alpha_beta_db"]
+            axE.annotate(
+                display_lbl, xy=(sx_pt, sy_pt), xytext=(sx_pt + dxy[0], sy_pt + dxy[1]),
+                fontsize=5.8, color=col_dark, ha="center",
+                arrowprops=dict(arrowstyle="-", color=col_gray, lw=0.6),
+            )
 
     # Panel E (ex-F): Spectro-Temporal Alignment Predicts Individual Cross-Participant P300 Decoding (N = 40)
     axF = fig.add_subplot(bot_gs[0, 1])
@@ -1741,10 +1757,10 @@ def make_figF8_stage4c_filter_vs_pattern_and_invertibility() -> None:
     lat_series = [
         (sh_off, c1_off["P3"]["offgrid_unwindowed_com_tracking"], "P300 Off-Grid (+25..225 ms): 50-ms Stride COM", col_ica, "D", "--", 1.9, "#FFFFFF"),
         (sh_ms, t_p3["sliding_50ms_unwindowed_500ms_token_com"], "P300 On-Grid (+0..250 ms): 50-ms Stride COM", col_ica, "o", "-", 2.0, col_ica),
-        (sh_off, c1_off["N170"]["offgrid_cosine_com_tracking"], "N170 Off-Grid (+25..225 ms): 50-ms Cosine COM", col_purple, "^", "--", 1.8, "#FFFFFF"),
-        (sh_ms, t_n170["sliding_50ms_subpatch_cosine_token_com"], "N170 On-Grid (+0..250 ms): 50-ms Cosine COM", col_purple, "s", "-.", 1.7, col_purple),
+        (sh_off, c1_off["N170"]["offgrid_cosine_com_tracking"], "N170* Off-Grid (+25..225 ms; 32/40 UB-seen)", col_purple, "^", "--", 1.8, "#FFFFFF"),
+        (sh_ms, t_n170["sliding_50ms_subpatch_cosine_token_com"], "N170* On-Grid (+0..250 ms; 32/40 UB-seen)", col_purple, "s", "-.", 1.7, col_purple),
         (sh_ms, t_p3["native_500ms_input_gradient_window_com"], "P300 Native 500-ms Gradient COM", col_ub, "o", ":", 1.9, col_ub),
-        (sh_ms, t_n170["native_500ms_input_gradient_window_com"], "N170 Native 500-ms Gradient COM", MODELS["eog_confound"].color, "D", ":", 1.8, MODELS["eog_confound"].color),
+        (sh_ms, t_n170["native_500ms_input_gradient_window_com"], "N170* Native 500-ms Grad. COM (32/40 UB-seen)", MODELS["eog_confound"].color, "D", ":", 1.8, MODELS["eog_confound"].color),
     ]
     for xs_arr, td, lbl, col, mk, ls, lw, mfc in lat_series:
         cm = np.asarray(td["com_mean_ms"], dtype=np.float64)
@@ -2256,7 +2272,7 @@ def make_figF10_operational_decision_flowchart() -> None:
     controls_rows = [
         ("Cleaned-Pz partial r · Disattenuation",  "Williams–Steiger specificity test"),
         ("Bipolar HEOG / VEOG audit",              "Railed-sensor spline check"),
-        ("Drop [500, 1000] ms FM patch",           "Heavy-shrinkage Ridge if probing FMs"),
+        ("Truncate ≤500 ms (pre-next tone)",       "Heavy-shrinkage Ridge only ties EEGNet"),
         ("Crossover curve vs. xDAWN",              "Prefer closed-form L2 over SGD head"),
         ("Matched Linear+PSD baseline",            "1:1 RT match · Shifted pre-resp."),
         ("Reference-polarity CAR check",           "vs. 3D spherical-spline baseline"),
@@ -2328,7 +2344,7 @@ def make_figF10_operational_decision_flowchart() -> None:
         ax_bar.text(11.4, by + 1.55, lbl, fontsize=5.45, fontweight="bold", color="#334155", va="bottom", ha="left", zorder=5)
 
     # Row 8 Custom Cohort onboarding badge (Rectangle — clean on log axes, zero fabricated runtime!)
-    status_txt = "Live Verified" if cust["status"] == "live_verified" else "Auto · run_all.sh"
+    status_txt = "Live Verified" if cust["status"] == "live_verified" else "Automated Pipeline"
     status_col = c_rxd if cust["status"] == "live_verified" else c_amber
     status_bg = "#ECFDF5" if cust["status"] == "live_verified" else "#FFF3DC"
     ax_bar.add_patch(Rectangle(
@@ -2380,7 +2396,7 @@ def make_figS_denoise_noise_validation() -> None:
             for comp, lbl_c, col, mk in [("mlp", "MLP", c_mlp, "o"), ("attn", "Attn", c_att, "D")]:
                 ym = np.asarray(d[f"{mode}_net_mean_pct"][comp], dtype=np.float64)
                 yse = np.asarray(d[f"{mode}_net_sub_sem_pct"][comp], dtype=np.float64)
-                ax.plot(blks, ym, marker=mk, linestyle=ls, color=col, linewidth=1.85, markersize=4.5, label=f"{comp} ({lbl_mode} ± SEM)")
+                ax.plot(blks, ym, marker=mk, linestyle=ls, color=col, linewidth=1.85, markersize=4.5, label=f"{lbl_c} ({lbl_mode} ± SEM)")
                 ax.fill_between(blks, ym - yse, ym + yse, color=col, alpha=0.12)
         ax.axhline(0.0, color="#444444", linewidth=0.85)
         ax.set_xticks(blks)

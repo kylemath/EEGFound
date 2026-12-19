@@ -674,17 +674,20 @@ def _eval_fold_p3_erasure(
     del Xtr_v, Xte_v, ytr_v, mu_t, sd_t
     free_memory()
 
-    # Probe 3: Fresh 8-fold LOSO RidgeCV fit inside erased N=8 test fold — compute both pooled fold R^2 and per-subject R^2
+    # Probe 3: Fully nested 8-fold LOSO RidgeCV fit inside erased N=8 test fold (alpha selected strictly inside 7->1 split)
     F_te = F_mat[vte]
     tv = veog_p3[vte].astype(np.float64)
     sv = s_p3[vte]
     u_te_subs = sorted(np.unique(sv))
     adv_preds = np.zeros(len(tv), dtype=np.float64)
-    # Use gpu_ridge_cv_r2 for exact match with 02_run_missing_controls_and_inlp.py, plus per-subject LOSO predictions
-    r2_adv_fold, adv_alpha = gpu_ridge_cv_r2(F_te, tv, sv, device=device, n_outer=len(u_te_subs))
+    adv_alphas: list[float] = []
     for sb in u_te_subs:
         m_sb = sv == sb
-        adv_preds[m_sb] = gpu_ridge_fit_predict(F_te[~m_sb], tv[~m_sb], F_te[m_sb], alpha=adv_alpha, device=device)
+        _, a_sb = gpu_ridge_cv_r2(F_te[~m_sb], tv[~m_sb], sv[~m_sb], device=device, n_outer=max(2, len(u_te_subs) - 1))
+        adv_alphas.append(float(a_sb))
+        adv_preds[m_sb] = gpu_ridge_fit_predict(F_te[~m_sb], tv[~m_sb], F_te[m_sb], alpha=a_sb, device=device)
+    r2_adv_fold = float(r2_score(tv, adv_preds))
+    adv_alpha = float(np.median(adv_alphas))
     per_sub_adv_r2 = {
         str(sb): float(r2_score(tv[sv == sb], adv_preds[sv == sb]))
         for sb in u_te_subs
@@ -2047,8 +2050,8 @@ def run_part4_n40_5fold_inverse_ica_and_whitebox(recs_p3: list[SubjectRecording]
             pc = _fit_pred_fold(X_c_tr, X_c_te)
             for sb in sorted(np.unique(s_te)):
                 m_sb = s_te == sb
-                rv = float(max(0.0, r2_score(y_te_s[m_sb], pv[m_sb])))
-                rc = float(max(rv, r2_score(y_te_s[m_sb], pc[m_sb])))
+                rv = float(r2_score(y_te_s[m_sb], pv[m_sb]))
+                rc = float(r2_score(y_te_s[m_sb], pc[m_sb]))
                 r2v_per_sub[nk][str(sb)] = rv
                 r2c_per_sub[nk][str(sb)] = rc
 
@@ -2152,7 +2155,7 @@ def run_part4_n40_5fold_inverse_ica_and_whitebox(recs_p3: list[SubjectRecording]
         # Note: in numpy, indexing [si, :, bool_mask] puts the masked axis FIRST -> (200, 30), so slice [si][:, post_m_240] -> (30, 200)!
         hv = volt_sub_dict["ub_p3"][si][:, post_m_240]
         psd_v = np.mean(np.abs(np.fft.rfft(hv, axis=-1)) ** 2, axis=0)
-        tot_v = float(psd_v[fft_f >= 0.5].sum() + 1e-12)
+        tot_v = float(psd_v[(fft_f >= 0.5) & (fft_f < 75.0)].sum() + 1e-12)
         for bi, (_, flo, fhi) in enumerate(BANDS):
             h_ev_sub[si, bi] = psd_v[(fft_f >= flo) & (fft_f < fhi)].sum() / tot_v
 
@@ -2164,6 +2167,11 @@ def run_part4_n40_5fold_inverse_ica_and_whitebox(recs_p3: list[SubjectRecording]
         tot_g = float(psd_g[(fft_f >= 0.5) & (fft_f < 75.0)].sum() + 1e-12)
         for bi, (_, flo, fhi) in enumerate(BANDS):
             g_b_sub[si, bi] = psd_g[(fft_f >= flo) & (fft_f < fhi)].sum() / tot_g
+
+    # Persist 40 x 5 per-subject spectral shares for exact paired t(39) Delta-vs-Gradient tests
+    npz_arrays["f8a_h_ev_sub_40x5"] = h_ev_sub.astype(np.float32)
+    npz_arrays["f8a_h_in_sub_40x5"] = h_in_sub.astype(np.float32)
+    npz_arrays["f8a_g_b_sub_40x5"] = g_b_sub.astype(np.float32)
 
     fast_arr = np.asarray(fast_curves, dtype=np.float64)
     slow_arr = np.asarray(slow_curves, dtype=np.float64)

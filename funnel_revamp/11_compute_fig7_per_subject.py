@@ -550,26 +550,52 @@ def main() -> None:
         bl_fp1_dt_db_arr[si] = fp1_dt_db
         bl_snr_arr[si] = snr_b
 
-        # Card C: SAE Alpha Latent
-        ok_a = np.isfinite(alpha_all[m])
-        if ok_a.sum() > 3 and np.std(oof_sae_alpha_z[m][ok_a]) > 1e-12 and np.std(alpha_all[m][ok_a]) > 1e-12:
-            r_al_a = float(np.corrcoef(oof_sae_alpha_z[m][ok_a], alpha_all[m][ok_a])[0, 1])
+        # Card C: SAE Alpha Latent (mask ALL metrics to NaN when latent is silent / zero-variance)
+        alpha_active = bool(np.std(oof_sae_alpha_z[m]) > 1e-12)
+        if alpha_active:
+            ok_a = np.isfinite(alpha_all[m])
+            if ok_a.sum() > 3 and np.std(oof_sae_alpha_z[m][ok_a]) > 1e-12 and np.std(alpha_all[m][ok_a]) > 1e-12:
+                r_al_a = float(np.corrcoef(oof_sae_alpha_z[m][ok_a], alpha_all[m][ok_a])[0, 1])
+            else:
+                r_al_a = float("nan")
+            if ok_v.sum() > 3 and np.std(oof_sae_alpha_z[m][ok_v]) > 1e-12 and np.std(veog_bids[m][ok_v]) > 1e-12:
+                r_al_v = float(np.corrcoef(oof_sae_alpha_z[m][ok_v], veog_bids[m][ok_v])[0, 1])
+            else:
+                r_al_v = float("nan")
+            oz_maxabs = float(np.max(np.abs(wf_sae_alpha_oz[si])))
+            sos_alpha = signal.butter(4, [8.0, 13.0], btype="bandpass", fs=200.0, output="sos")
+            oz_alpha_bp = signal.sosfiltfilt(sos_alpha, wf_sae_alpha_oz[si].astype(np.float64))
+            oz_alpha_bp_maxabs = float(np.max(np.abs(oz_alpha_bp)))
+            oz_post_rms = float(np.sqrt(np.mean(wf_sae_alpha_oz[si, post_m] ** 2)))
+            oz_al_db = float(ersp_sae_alpha_oz[si][f_al, :].mean())
+            oz_early_al_db = float(ersp_sae_alpha_oz[si][np.ix_(f_al, t_al_pre)].mean())
+            topo_oz_db = float(topo_sae_alpha[si, oz_idx])
+            bp_rms_s = np.sqrt(np.mean(bp30_sub["sae_alpha"][si] ** 2, axis=0))
+            al_share = float(bp_rms_s[2] / (bp_rms_s.sum() + 1e-12))
+            al_cos_wf_oz = float(cos_al_wf[si])
+            al_cos_wf_30 = float(cos_al_30wf[si])
+            al_cos_ersp = float(cos_al_ersp[si])
+            al_cos_topo = float(cos_al_topo[si])
+            al_comb_r2 = float(vd_al_comb[sb])
         else:
             r_al_a = float("nan")
-        if ok_v.sum() > 3 and np.std(oof_sae_alpha_z[m][ok_v]) > 1e-12 and np.std(veog_bids[m][ok_v]) > 1e-12:
-            r_al_v = float(np.corrcoef(oof_sae_alpha_z[m][ok_v], veog_bids[m][ok_v])[0, 1])
-        else:
             r_al_v = float("nan")
-        oz_maxabs = float(np.max(np.abs(wf_sae_alpha_oz[si])))
-        sos_alpha = signal.butter(4, [8.0, 13.0], btype="bandpass", fs=200.0, output="sos")
-        oz_alpha_bp = signal.sosfiltfilt(sos_alpha, wf_sae_alpha_oz[si].astype(np.float64))
-        oz_alpha_bp_maxabs = float(np.max(np.abs(oz_alpha_bp)))
-        oz_post_rms = float(np.sqrt(np.mean(wf_sae_alpha_oz[si, post_m] ** 2)))
-        oz_al_db = float(ersp_sae_alpha_oz[si][f_al, :].mean())
-        oz_early_al_db = float(ersp_sae_alpha_oz[si][np.ix_(f_al, t_al_pre)].mean())
-        topo_oz_db = float(topo_sae_alpha[si, oz_idx])
-        bp_rms_s = np.sqrt(np.mean(bp30_sub["sae_alpha"][si] ** 2, axis=0))
-        al_share = float(bp_rms_s[2] / (bp_rms_s.sum() + 1e-12))
+            oz_maxabs = float("nan")
+            oz_alpha_bp_maxabs = float("nan")
+            oz_post_rms = float("nan")
+            oz_al_db = float("nan")
+            oz_early_al_db = float("nan")
+            topo_oz_db = float("nan")
+            al_share = float("nan")
+            al_cos_wf_oz = float("nan")
+            al_cos_wf_30 = float("nan")
+            al_cos_ersp = float("nan")
+            al_cos_topo = float("nan")
+            al_comb_r2 = float("nan")
+            cos_al_wf[si] = float("nan")
+            cos_al_30wf[si] = float("nan")
+            cos_al_ersp[si] = float("nan")
+            cos_al_topo[si] = float("nan")
 
         al_r_alpha_arr[si] = r_al_a
         al_r_veog_arr[si] = r_al_v
@@ -629,11 +655,11 @@ def main() -> None:
                     "oz_early_8_13hz_db": oz_early_al_db,
                     "topo_oz_8_13hz_db": topo_oz_db,
                     "induced_alpha_share": al_share,
-                    "loso_cos_wf_oz": float(cos_al_wf[si]),
-                    "loso_cos_wf_30ch": float(cos_al_30wf[si]),
-                    "loso_cos_ersp_oz": float(cos_al_ersp[si]),
-                    "loso_cos_topo": float(cos_al_topo[si]),
-                    "comb_r2": float(vd_al_comb[sb]),
+                    "loso_cos_wf_oz": al_cos_wf_oz,
+                    "loso_cos_wf_30ch": al_cos_wf_30,
+                    "loso_cos_ersp_oz": al_cos_ersp,
+                    "loso_cos_topo": al_cos_topo,
+                    "comb_r2": al_comb_r2,
                 },
             }
         )
