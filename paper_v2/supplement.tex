@@ -524,6 +524,32 @@ $\alpha = 50{,}000$ & $+0.814 / +0.926 / +0.885$ & $-0.009 / +0.214 / +0.213$ & 
 }
 \end{table}
 
+\clearpage
+\section*{Table S15: Strictly Unseen \emph{N2pc} Onset-Shift Latency Tracking and Cleaned $100\text{-ms}$ Sub-Patch Stride ($N = 40$)}
+\begin{table}[h!]
+\centering
+\caption{\textbf{Zero-Overlap ($0/40$ Universal-Brain Corpus-Seen) EOG-Regressed \emph{N2pc} Sub-Patch Stride and Real-EEG Onset-Shift Generalization ($N = 40$).} All recordings apply the uniform $>500~\mu\text{V}$ spherical-spline guard (sub-029 F8, sub-030 F8, sub-032 P4) and bipolar EOG regression. Eliminates the $32/40$ corpus-overlap caveat of \emph{N170} in Figure~\ref{fig:funnel_f8_stage4c}D. In Panel~A, a single $500\text{-ms}$ token starting at $+200\text{~ms}$ ($[200, 700]\text{~ms}$) exceeds the full $1.0\text{-s}$ native two-patch encoder. In Panel~B, dense $50\text{-ms}$ sliding-stride single-token AUROC center-of-mass tracks real onset shifts $2.27\times$ more steeply than native two-patch input gradients.}
+\label{tab:s15_n2pc_f8d}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: EOG-Regressed \emph{N2pc} Native Two-Patch Versus $100\text{-ms}$ Sub-Patch Stride ($N = 40$, $\mathrm{mean} \pm \mathrm{SEM}$)}} \\
+\midrule
+Native 2-Token & 100-ms Mean & 100-ms Mean+Max & $t_0 = 0\text{~ms}$ & $t_0 = 100\text{~ms}$ & $t_0 = 200\text{~ms}$ & $t_0 = 300 / 400 / 500\text{~ms}$ \\
+\midrule
+$0.678 \pm 0.012$ & $\mathbf{0.687 \pm 0.012}$ & $0.679 \pm 0.012$ ($p=0.886$) & 0.663 & 0.677 & \textbf{0.682} & 0.651 / 0.593 / 0.563 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Real-EEG Onset-Shift Center-of-Mass (ms) on Strictly Unseen \emph{N2pc} (Linear Fit Across $\Delta t = 0\text{--}250\text{~ms}$)}} \\
+\midrule
+Attribution Method & $+0\text{~ms}$ & $+50\text{~ms}$ & $+100\text{~ms}$ & $+150\text{~ms}$ & $+200\text{~ms}$ & $+250\text{~ms}$ (Slope, $r$, $p$) \\
+\midrule
+Native 2-Patch Grad COM & 473.1 & 483.7 & 500.7 & 510.7 & 524.0 & 537.3 (0.258, 0.998, $3.48\times 10^{-6}$) \\
+Slide-50ms AUROC COM & 373.6 & 408.5 & 441.0 & 468.6 & 497.5 & 519.9 (\textbf{0.586}, 0.998, $9.03\times 10^{-6}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \bibliographystyle{apalike}
 \bibliography{references}
 

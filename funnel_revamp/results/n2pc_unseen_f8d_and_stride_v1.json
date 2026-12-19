@@ -1,0 +1,66 @@
+{
+  "device": "mps",
+  "n2pc_railed_repaired": {
+    "sub-029": [
+      "F8"
+    ],
+    "sub-030": [
+      "F8"
+    ],
+    "sub-032": [
+      "P4"
+    ]
+  },
+  "cleaned_n2pc_100ms_stride": {
+    "native_2tok_mean": 0.6781407629491824,
+    "native_2tok_sem": 0.01172848991204548,
+    "stride_100ms_meanpool_mean": 0.6874833973432788,
+    "stride_100ms_meanpool_sem": 0.012210490102671608,
+    "stride_100ms_meanmax_mean": 0.6789172353547522,
+    "stride_100ms_meanmax_sem": 0.011831371862125904,
+    "meanmax_vs_native_paired_t": 0.1449068901925739,
+    "meanmax_vs_native_paired_p": 0.8855306826044379,
+    "per_offset_single_token_auroc": {
+      "0ms": 0.6626406207368424,
+      "100ms": 0.676817451209996,
+      "200ms": 0.6822817276805409,
+      "300ms": 0.6506838331265652,
+      "400ms": 0.5931914966197309,
+      "500ms": 0.5625983376357964
+    }
+  },
+  "n2pc_unseen_f8d_onset_shift": {
+    "deltas_ms": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "note": "0/40 UB-corpus-seen strictly unseen N2pc (EOG-regressed, railed-guarded)",
+    "native_grad_com_ms_mean": [
+      473.0993106691999,
+      483.74341258393963,
+      500.68187822130494,
+      510.71091517370087,
+      524.0381180822394,
+      537.3049183056758
+    ],
+    "native_slope": 0.2582521095026712,
+    "native_r": 0.998475640106994,
+    "native_p": 3.4837385680816463e-06,
+    "slide_50ms_com_ms_mean": [
+      373.56274758710634,
+      408.54129472372637,
+      440.9852821940529,
+      468.6471421482262,
+      497.4991909464746,
+      519.8886586382306
+    ],
+    "slide_50ms_slope": 0.5863800593588795,
+    "slide_50ms_r": 0.9975457308033033,
+    "slide_50ms_p": 9.027764366481798e-06
+  },
+  "total_elapsed_s": 7446.339080999984
+}
