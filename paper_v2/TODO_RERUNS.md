@@ -15,9 +15,11 @@ This checklist tracks all deferred GPU/L40S compute runs, cross-model gap-fills,
 - [x] **Uniform `8.0 s` context slicing (`B-M2.4`, `batchA_guard_eegbci_ctx8s_v1.json`):** Extended `ctx_patch_slice` in `benchmark/foundation_models.py` across all 5 FMs on `P3` (`N = 40`). Helps `REVE-Large` (`0.795 → 0.810, +0.015`) and `UB-Base` (`0.819 → 0.824, +0.005`), hurts `CBraMod` (`0.728 → 0.696, −0.033`), `LUNA-Huge` (`0.773 → 0.757, −0.016`), and `LaBraM` (`0.646 → 0.642, −0.005`). Added as `Table S16` Panel C.
 - [x] **`UB` scaling ladder (`B-M2.6`, `ub_scaling_and_inlp_alpha_v1.json`) & `X_struct` MI flattening (`B-M2.5`, `batchA_guard_eegbci_ctx8s_v1.json`):** `UB` scaling lifts `P3` (`0.803 → 0.819`) while `N2pc` stays flat (`0.719–0.725`, `Table S14`). On `EEGBCI` `21-ch` Raw/CSD (`N = 20`), `X_struct` beats `X_mean` across all 5 FMs (`CBraMod +0.226/+0.103`, `LUNA +0.130/+0.066`, `REVE +0.080/+0.012`, `UB +0.037/+0.040`, `LaBraM +0.053/+0.021`; `Table S16` Panel B).
 - [x] **Cleaned `N2pc` `100-ms` stride & strictly unseen `N2pc` `F8D` onset-shift replication (`B-M3`, `K-M7`, `F-M4.7`, `n2pc_unseen_f8d_and_stride_v1.json`):** Completed on EOG-regressed, railed-guarded `0/40 UB`-seen `N2pc` (`N = 40`). Cleaned `100-ms Mean = 0.687 ± 0.012` vs. native `0.678 ± 0.012` (single `[200, 700] ms` token peaks at `0.682`); `F8D` native grad COM slope `0.258 ms/ms` (`473.1 → 537.3 ms`, `r = 0.998`) vs. dense `50-ms` sliding-stride AUROC COM slope `0.586 ms/ms` (`373.6 → 519.9 ms`, `r = 0.998`, `2.27×` steeper!). Added as `Table S15`.
-- [ ] **Complete 5-model `F5A/C/D` & `Table T4A` (`LUNA-Huge` & `LaBraM`):**
-  - First-layer spectral filter audits (`F5A`), layerwise depth trajectories (`F5C`), 5-fold `LEACE r=2` / `Std. INLP r=2..32` (`F5D`), `LaBraM` CSN α, `LUNA`/`LaBraM`/`CBraMod` random-init biometric persistence (`K-m8`).
-  - Full `UB` multi-layer input stem transfer function.
+- [x] **Complete 5-model `F5A/C/D` & `Table T4A` (`LUNA-Huge` & `LaBraM`, `batchC_5model_f5acd_stem_v1.json`, Table S18):**
+  - `F5A`: `LUNA-Huge` amplifies DC/delta (`1.56× / 1.58×`, notch60 `0.74×`); `LaBraM` suppresses delta (`0.61×`, notch60 `0.62×`, gamma_hi `2.39×`); full `UB` 4-stage stem stays flat (`0.92–1.07`, `DC/20Hz = 1.135`).
+  - `F5C`: `LUNA-Huge` peaks B17 (`0.710 → 0.697`); `LaBraM` compresses top blocks like `CBraMod` (`B5 0.699 → B12 0.631, −0.068`).
+  - `F5D`: `LUNA` (`CSN α = 0.898`, `base VEOG R² = 0.742 → LEACE 0.730`, `INLP5k r32 = −0.051`), `LaBraM` (`CSN α = 0.692`, `base 0.687 → LEACE 0.620`, `INLP5k r8 = −0.033`).
+  - `K-m8` 40-way biometric persistence (chance `0.025`): `LUNA` `0.748 / 0.562±0.008`, `LaBraM` `0.764 / 0.413±0.011`, `CBraMod` `0.704 / 0.479±0.005`.
 - [ ] **Cross-fold aligned SAE dictionary/template (`F-M3.1`):** Fix Fold-1 polarity inversion (`4/8` neg `topo_cos`, `0/32` in Folds 2–5) and `sub-036` silent unit.
 
 ## 3. Targeted Phase 4 Code Audits & Light Re-Computes (`H-M2`–`H-M8`, `F-M2.4`, `K-M6`)
