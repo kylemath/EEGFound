@@ -577,7 +577,7 @@ Slide-50ms AUROC (Off-Grid) & 399.9 & 428.7 & 456.3 & 478.9 & 500.8 & -- (\textb
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-\multicolumn{7}{@{}l}{\textbf{Panel A: Uniform $>500~\mu\text{V}$ Guard Stage-1 Check ($N = 40$, \emph{P3}: 4 Sensors; \emph{N2pc}: 3 Sensors; \emph{N170}: sub-029 Oz; \emph{MMN}: None)}} \\
+\multicolumn{7}{@{}l}{\textbf{Panel A: Uniform $>500~\mu\text{V}$ Guard Stage-1 Check ($N = 40$ Local Full-Cohort Tasks: \emph{P3} 4 Sensors, \emph{N2pc} 3, \emph{N170} sub-029 Oz, \emph{MMN} 0)}} \\
 \midrule
 Task & Canonical MVPA & UB-Base & REVE-Large & LUNA-Huge & CBraMod & LaBraM (notch60) \\
 \midrule
@@ -667,7 +667,7 @@ Pretrained / 3-Seed Random Init & \multicolumn{2}{c}{0.747 / $0.542 \pm 0.013$} 
 \section*{Table S19: Full-$N=40$ White-Box Upgrades --- Frozen-Probe Smooth Butterworth Band-Stop, Unclamped \emph{VarDecomp}, Causal Sufficiency Re-Injection, OOF+C1 Latency-Matched VEOG, OOF Real-IG, and Register Sinks}
 \begin{table}[h!]
 \centering
-\caption{\textbf{Batches D--F Final Verification Suite ($N = 40$ Railed-Guarded \emph{P3}, Universal-Brain 85.4M).} Completes every deferred Phase~4/5 robustness audit at full $N = 40$ strictly out-of-fold scale: frozen intact-probe smooth zero-phase 4th-order Butterworth band-stop ablations (Panel~A), unclamped inner-\emph{GroupKFold} variance decomposition with spatial-preserving circular time-shift null and within- vs.\ between-class $R^2$ (Panel~B), closed-loop rank-1 Haufe class-conditional mean re-injection testing causal sufficiency rather than blind test-time decoding recovery (Panel~C), strictly out-of-fold swap-controlled ($C_1$ same-class baseline) latency-matched VEOG patching across Blocks~3, 4, 9, 11, and~12, strictly out-of-fold $m = 16$ real-$Q1$-baseline integrated gradients ($Q1 \rightarrow Q4$ blink contrast), 4-register-sink causal clamping (\texttt{reg\_slice = [60:64]}, $\cos = 1.000$ to \texttt{register\_tokens}), and Fold-1 SAE polarity alignment (Panel~D).}
+\caption{\textbf{Final Full-$N = 40$ White-Box Verification Suite (Railed-Guarded \emph{P3}, Universal-Brain 85.4M).} Completes every deferred robustness audit at full $N = 40$ strictly out-of-fold scale: frozen intact-probe smooth zero-phase 4th-order Butterworth band-stop ablations (Panel~A), unclamped inner-\emph{GroupKFold} variance decomposition with spatial-preserving circular time-shift null and within- vs.\ between-class $R^2$ (Panel~B), closed-loop rank-1 Haufe class-conditional mean re-injection testing causal sufficiency rather than blind test-time decoding recovery (Panel~C), strictly out-of-fold swap-controlled ($C_1$ same-class baseline) latency-matched VEOG patching on mean-pooled $768\text{-D}$ embeddings across Blocks~3, 4, 9, 11, and~12 (note $768\text{-D}$ pooled readout vs.\ $46{,}080\text{-D}$ flattened probe in Figure~\ref{fig:funnel_f6}D), strictly out-of-fold $m = 16$ real-$Q1$-baseline integrated gradients ($Q1 \rightarrow Q4$ blink contrast), 4-register-sink causal clamping (\texttt{reg\_slice = [60:64]}, $\cos = 1.000$ to \texttt{register\_tokens}), and cross-fold aligned Matryoshka SAE evaluation under JumpReLU ($L_0 = 32$) and continuous ReLU readouts (Panel~D; relaxing the training-fold VEOG filter from $|r| < 0.08$ to $|r| < 0.25$ yields minor residual VEOG leakage $r_{\mathrm{veog}} = -0.131 / -0.113$).}
 \label{tab:s19_batchDEF}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -694,11 +694,11 @@ $0.819 \pm 0.013$ & \multicolumn{2}{c}{0.576 ($-0.244$)} & \multicolumn{2}{c}{\t
 \midrule
 Audit & Condition 1 & Condition 2 & Condition 3 & Delta / Stats & Interpretation & Status \\
 \midrule
-S3 B3 / B4 Noise ($C_1$) & Rand (257~ms): $-9.0\% / -18.6\%$ & Match (17~ms): $\mathbf{+18.3\% / +9.4\%}$ & Denoise: $+30.6\% \rightarrow -2.5\%$ & $p = 0.0029 / 0.0142$ & Early dip = latency mismatch & Verified \\
-S3 B11 Attn ($C_1$) & Denoise Rand / Match: $+5.6\% / +4.4\%$ & Noise Rand / Match: $+5.7\% / +5.6\%$ & B9 Noise: $+1.4\% / +1.3\%$ & $p = 0.406 / 0.975$ & Block-11 surge latency-invariant & Verified \\
+S3 B3 / B4 Noise ($C_1$, $768\text{-D}$) & Rand (257~ms): $-9.0\% / -18.6\%$ & Match (17~ms): $\mathbf{+18.3\% / +9.4\%}$ & Denoise B3/B4: $+30.6\%\rightarrow -2.5\%$ / $+18.1\%\rightarrow -17.8\%$ & $p = 0.0029 / 0.0142$ & Early dip = latency mismatch & Verified \\
+S3 B11 Attn ($C_1$, $768\text{-D}$) & Denoise Rand / Match: $+5.6\% / +4.4\%$ & Noise Rand / Match: $+5.7\% / +5.6\%$ & B9 Noise: $+1.4\% / +1.3\%$ & $p = 0.406 / 0.975$ & Block-11 surge latency-invariant & Verified \\
 S4 OOF $m{=}16$ IG & Real Q1 base Fp: $0.962 \rightarrow 1.009$ & Zero base Fp: $0.921 \rightarrow 0.964$ & Real Fp/Pz: $0.969 \rightarrow 1.072$ & $+4.9\%$ ($p = 0.338$) & Flat Q1$\rightarrow$Q4 (no drop) & Verified \\
 S9 4-Register Sinks & Intact: 0.819 / 0.831 & Mean: 0.818 / 0.833 & Zero: 0.816 / 0.816 & $\Delta_{\mathrm{mean}}=-0.001/+0.003$ & Passive attn.\ sinks & Verified \\
-F-M3.1 Aligned SAE & JumpReLU ($39/40$): $\cos = \mathbf{0.845}$ ($1/39$ neg) & ReLU ($40/40$): $r_\alpha = \mathbf{0.488}$, $\cos = 0.809$ & sub-036 ReLU $r_\alpha = +0.013$ & $r_{\mathrm{blink}} = 0.830$ / $0.815$ & Fold-1 flip resolved; sub-036 weak $\alpha$ & Verified \\
+F-M3.1 Aligned SAE & JumpReLU ($39/40$): $\cos = \mathbf{0.845}$ ($1/39$ neg; $r_{\mathrm{veog}}{=}-0.131$) & ReLU ($40/40$): $r_\alpha = \mathbf{0.488}$, $\cos = 0.809$ ($2/40$ neg) & sub-036 ReLU $r_\alpha = +0.013$ ($r_{\mathrm{veog}}{=}-0.113$) & $r_{\mathrm{blink}} = 0.830$ / $0.815$ & Fold-1 flip resolved; sub-036 weak $\alpha$ & Verified \\
 \bottomrule
 \end{tabular}%
 }

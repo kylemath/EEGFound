@@ -361,8 +361,8 @@ def make_fig3(j5: dict) -> None:
     se_comb = np.array([vs[k]["comb_sub_sem"] for k, _ in order]) * 100.0
 
     axA.barh(y_pos, v_volt, color=COL_MVPA, label="Linear Phase-Locked Voltage")
-    axA.barh(y_pos, v_ersp, left=v_volt, color=COL_ICA, label="Incremental Induced Spectral Power")
-    axA.barh(y_pos, v_nonl, left=v_comb, color="#D8DEE4", label="Irreducible Nonlinear Residual")
+    axA.barh(y_pos, v_ersp, left=v_volt, color=COL_ICA, label="Incremental Total Spectral Power")
+    axA.barh(y_pos, v_nonl, left=v_comb, color="#D8DEE4", label="Unexplained Residual Variance")
     # Real N=8 SEM error bars on total classical (Voltage + Power) boundary
     axA.errorbar(v_comb, y_pos, xerr=se_comb, fmt="none", ecolor=COL_DARK, elinewidth=1.3, capsize=2.5, zorder=5)
     axA.set_yticks(y_pos)
