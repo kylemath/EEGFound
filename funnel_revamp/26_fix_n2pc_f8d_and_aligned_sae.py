@@ -261,14 +261,40 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
             pl.append(np.repeat(pos[None, :, :], len(labs), axis=0))
         return np.concatenate(Xl, 0), np.concatenate(yl, 0), np.concatenate(sl, 0), np.concatenate(pl, 0)
 
-    def _ext(X: np.ndarray, P: np.ndarray) -> np.ndarray:
-        ch = []
+    def _ext_prealloc(X: np.ndarray, P: np.ndarray, out_dim: int) -> np.ndarray:
+        out_arr = np.empty((len(X), out_dim), dtype=np.float32)
         with torch.no_grad():
-            for i in range(0, len(X), 32):
-                ch.append(ub_model(x=torch.from_numpy(X[i : i + 32]).to(device), channel_positions=torch.from_numpy(P[i : i + 32]).to(device)).reshape(len(X[i : i + 32]), -1).float().cpu().numpy())
-                if device.type == "mps" and ((i // 32) % 40 == 39):
+            for bi, i in enumerate(range(0, len(X), 32)):
+                j = min(i + 32, len(X))
+                xb = torch.from_numpy(X[i:j]).to(device)
+                pb = torch.from_numpy(P[i:j]).to(device)
+                out_arr[i:j] = ub_model(x=xb, channel_positions=pb).reshape(j - i, -1).float().cpu().numpy()
+                del xb, pb
+                if device.type == "mps" and bi % 30 == 29:
                     torch.mps.empty_cache()
-        return np.concatenate(ch, 0)
+        return out_arr
+
+    def _stream_score_folds(
+        X: np.ndarray, P: np.ndarray, folds: list[tuple[np.ndarray, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]
+    ) -> np.ndarray:
+        """Stream forward passes batch-by-batch directly into scalar OOF logits (ZERO feature-matrix RAM!)."""
+        sc = np.zeros(len(X), dtype=np.float64)
+        with torch.no_grad():
+            for te, w_c, b_c, mu_c, sd_c in folds:
+                # Collapse affine (x - mu)/sd @ w + b -> x @ w_eff + b_eff for single gemv!
+                w_eff = (w_c / sd_c).to(device)
+                b_eff = float(b_c.item() - torch.dot(mu_c / sd_c, w_c).item())
+                for bi, i in enumerate(range(0, len(te), 32)):
+                    idx = te[i : i + 32]
+                    xb = torch.from_numpy(X[idx]).to(device)
+                    pb = torch.from_numpy(P[idx]).to(device)
+                    tk = ub_model(x=xb, channel_positions=pb).reshape(len(idx), -1).float()
+                    sc[idx] = (tk @ w_eff + b_eff).cpu().numpy()
+                    del xb, pb, tk
+                    if device.type == "mps" and bi % 25 == 24:
+                        torch.mps.empty_cache()
+                del w_eff
+        return sc
 
     def _fit_5fold_probes(F0: np.ndarray, y_arr: np.ndarray, s_arr: np.ndarray) -> list[tuple[np.ndarray, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]:
         gkf_loc = GroupKFold(n_splits=5)
@@ -291,42 +317,35 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
 
     # 1. Fit ONE fixed 5-fold native 2-patch probe at dt = 0 ms, FREE, then fit single-patch probe!
     X0_2, y_all, s_all, P_all = _slice_all(0.0, 1.0)
-    F0_2 = _ext(X0_2, P_all)
+    F0_2 = _ext_prealloc(X0_2, P_all, out_dim=46080)
     del X0_2; _free_mem()
     folds_2 = _fit_5fold_probes(F0_2, y_all, s_all)
     del F0_2; _free_mem()
     print("  Fitted fixed dt=0 ms 5-fold native 2-patch probes.", flush=True)
 
     X0_1, _, _, _ = _slice_all(0.0, 0.5)
-    F0_1 = _ext(X0_1, P_all)
+    F0_1 = _ext_prealloc(X0_1, P_all, out_dim=23040)
     del X0_1; _free_mem()
     folds_1 = _fit_5fold_probes(F0_1, y_all, s_all)
     del F0_1; _free_mem()
     print("  Fitted fixed dt=0 ms 5-fold single-patch probes.", flush=True)
 
-    # 2. Pre-score the UNIQUE 500-ms token bank ONCE (16 on-grid + 15 off-grid = 31 total instead of 121 -> 4x faster!)
+    # 2. Stream-score the UNIQUE 500-ms token bank ONCE (ZERO feature-matrix allocation -> <1.5 GB RAM!)
     on_grid = [0, 50, 100, 150, 200, 250]
     off_grid = [25, 75, 125, 175, 225]
     all_deltas = sorted(on_grid + off_grid)
     slide_offs_ms = [50 * k for k in range(11)]  # 0..500 ms -> centers 250..750 ms
     centers_ms = np.array([o + 250.0 for o in slide_offs_ms], dtype=np.float64)
     unique_starts_ms = sorted({-d + o for d in all_deltas for o in slide_offs_ms})
-    print(f"  Scoring {len(unique_starts_ms)} unique 500-ms single-token positions once with fixed dt=0 probe...", flush=True)
+    print(f"  Stream-scoring {len(unique_starts_ms)} unique 500-ms single-token positions once with fixed dt=0 probe...", flush=True)
     tok_scores_by_start: dict[int, np.ndarray] = {}
     for si_u, st_ms in enumerate(unique_starts_ms, start=1):
         Xs1, _, _, _ = _slice_all(st_ms / 1000.0, 0.5)
-        Fs1 = _ext(Xs1, P_all)
+        tok_scores_by_start[st_ms] = _stream_score_folds(Xs1, P_all, folds_1)
         del Xs1
-        sc = np.zeros(len(y_all), dtype=np.float64)
-        for te, w_c, b_c, mu_c, sd_c in folds_1:
-            ft = torch.from_numpy(Fs1[te]).to(device)
-            sc[te] = (((ft - mu_c.to(device)) / sd_c.to(device)) @ w_c.to(device) + b_c.to(device)).cpu().numpy()
-            del ft
-        tok_scores_by_start[st_ms] = sc
-        del Fs1
-        if si_u % 4 == 0:
+        if si_u % 5 == 0 or si_u == len(unique_starts_ms):
             _free_mem()
-            print(f"    scored {si_u}/{len(unique_starts_ms)} unique token positions...", flush=True)
+            print(f"    stream-scored {si_u}/{len(unique_starts_ms)} unique token positions...", flush=True)
     _free_mem()
 
     # 3. Evaluate FIXED probes ZERO-SHOT across ALL on-grid AND off-grid shifts!
@@ -347,32 +366,28 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
 
     for dt_ms in all_deltas:
         dt_s = dt_ms / 1000.0
-        # (a) Native 2-patch FIXED probe zero-shot AUROC (all trials) + exact autograd COM (40 balanced trials/sub)
+        # (a) Native 2-patch FIXED probe zero-shot AUROC (streaming!) + exact autograd COM (40 balanced trials/sub)
         Xd_2, _, _, _ = _slice_all(-dt_s, 1.0)
-        Fd_2 = _ext(Xd_2, P_all)
-        pr_nat = np.zeros(len(y_all), dtype=np.float64)
-        for te, w_c, b_c, mu_c, sd_c in folds_2:
-            ft = torch.from_numpy(Fd_2[te]).to(device)
-            pr_nat[te] = (((ft - mu_c.to(device)) / sd_c.to(device)) @ w_c.to(device) + b_c.to(device)).cpu().numpy()
-            del ft
-        del Fd_2; _free_mem()
+        pr_nat = _stream_score_folds(Xd_2, P_all, folds_2)
 
         sub_coms = {sb: [] for sb in us}
         for te, w_c, b_c, mu_c, sd_c in folds_2:
-            w_t, b_t, mu_t, sd_t = w_c.to(device), b_c.to(device), mu_c.to(device), sd_c.to(device)
+            w_eff = (w_c / sd_c).to(device)
+            b_eff = float(b_c.item() - torch.dot(mu_c / sd_c, w_c).item())
             g_te = np.array([ix for ix in te if int(ix) in grad_idx_set], dtype=np.int64)
             for i in range(0, len(g_te), 24):
                 idx = g_te[i : i + 24]
                 xb = torch.from_numpy(Xd_2[idx]).to(device).requires_grad_(True)
                 pb = torch.from_numpy(P_all[idx]).to(device)
                 tk = ub_model(x=xb, channel_positions=pb).reshape(len(idx), -1)
-                lg = ((tk - mu_t) / sd_t) @ w_t + b_t
+                lg = tk @ w_eff + b_eff
                 gr = torch.autograd.grad(lg.sum(), xb)[0].detach().cpu().numpy()
                 env2 = np.mean(gr ** 2, axis=1)
                 coms = (env2 @ t_ms_2) / (env2.sum(axis=1) + 1e-12)
                 for sb, cm in zip(s_all[idx], coms):
                     sub_coms[str(sb)].append(float(cm))
-            del w_t, b_t, mu_t, sd_t
+                del xb, pb, tk, lg
+            del w_eff
         del Xd_2; _free_mem()
 
         nat_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_nat[s_all == sb])) for sb in us])
@@ -384,8 +399,8 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
         # (b) Sliding 50-ms FIXED single-token probe (instant lookup from pre-scored bank!)
         # Bilateral N2pc (Left vs Right) has opposite-sign symmetric classes -> use CLASS-SYMMETRIC pooling!
         sc_mat = np.column_stack([tok_scores_by_start[-dt_ms + o] for o in slide_offs_ms])  # (N, 11)
-        # Standardize per-column to zero mean so sign symmetry is exact
-        sc_c = sc_mat - sc_mat.mean(axis=0, keepdims=True)
+        # Strictly single-trial i.i.d. logits (balanced L2 logreg intercept already centers classes at 0; zero test-set stats!)
+        sc_c = sc_mat
         beta = 2.0
         pr_symlse = (special.logsumexp(beta * sc_c, axis=1) - special.logsumexp(-beta * sc_c, axis=1)) / (2.0 * beta)
         idx_abs = np.argmax(np.abs(sc_c), axis=1)
