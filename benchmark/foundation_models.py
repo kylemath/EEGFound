@@ -97,6 +97,29 @@ def _resolve_reve_positions(ch_names: list[str], fallback_pos: np.ndarray) -> np
     return np.asarray(resolved, dtype=np.float32)
 
 
+def _context_patch_geometry(
+    spec: dict[str, Any], duration: float, context_sec: float | None
+) -> tuple[float, tuple[int, int] | None]:
+    """Return exact (ctx_offset_s, (p0, p1)) aligned to integer multiples of each encoder's patch duration.
+
+    Guarantees 0-ms misalignment between the target [tmin, tmin + duration] event window and the sliced
+    output patches across ALL five model families (0.5 s UB, 1.0 s REVE/CBraMod/LaBraM, 0.15625 s LUNA).
+    """
+    if context_sec is None or context_sec <= duration + 1e-6:
+        return 0.0, None
+    family = spec["family"]
+    if family == "ub":
+        patch_dur_s = 0.5
+    elif family == "luna":
+        patch_dur_s = float(spec["kwargs"]["patch_size"]) / float(spec["sfreq"])
+    else:  # reve, cbramod, labram (all 1.0 s patches)
+        patch_dur_s = 1.0
+    p0 = int(np.floor(((context_sec - duration) / 2.0 + 1e-9) / patch_dur_s))
+    n_tgt = max(1, int(np.ceil((duration - 1e-9) / patch_dur_s)))
+    ctx_offset_s = float(p0 * patch_dur_s)
+    return ctx_offset_s, (p0, p0 + n_tgt)
+
+
 def _preprocess_recording_for_spec(
     rec: SubjectRecording,
     spec: dict[str, Any],
@@ -155,13 +178,8 @@ def _preprocess_recording_for_spec(
     win_sec = float(context_sec) if context_sec is not None else float(duration)
     n_win = int(round(win_sec * sfreq))
 
-    # For 8s context steelman: center target [tmin, tmin+duration] inside 8.0s window
-    # Target starts at patch 7 (3.5s) -> patches 7..7+n_target_patches-1
-    ctx_offset_s = 0.0
-    if context_sec is not None:
-        ctx_offset_s = (context_sec - duration) / 2.0
-        # Align ctx_offset_s to exact 0.5s patch grid
-        ctx_offset_s = round(ctx_offset_s * 2.0) / 2.0
+    # Exact integer-patch-aligned context offset across all 5 FM families
+    ctx_offset_s, _ = _context_patch_geometry(spec, duration, context_sec)
 
     epochs = []
     valid_idx = []
@@ -339,19 +357,8 @@ def extract_fm_features(
     )
     load_s = time.perf_counter() - t_load0
 
-    # Uniform target patch slice indices when using context_sec (e.g., 8.0 s) across ALL 5 FM families
-    ctx_patch_slice = None
-    if context_sec is not None and context_sec > duration + 1e-6:
-        ctx_start_s = (context_sec - duration) / 2.0
-        if family == "ub":
-            patch_dur_s = 0.5
-        elif family == "luna":
-            patch_dur_s = float(spec["kwargs"]["patch_size"]) / float(spec["sfreq"])
-        else:  # reve, cbramod, labram (all 1.0 s patches)
-            patch_dur_s = 1.0
-        p0 = int(round(ctx_start_s / patch_dur_s))
-        n_tgt = max(1, int(round(duration / patch_dur_s)))
-        ctx_patch_slice = (p0, p0 + n_tgt)
+    # Uniform exact integer-patch slice indices across ALL 5 FM families
+    _, ctx_patch_slice = _context_patch_geometry(spec, duration, context_sec)
 
     t_inf0 = time.perf_counter()
     mean_chunks = []

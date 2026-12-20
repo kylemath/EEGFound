@@ -50,7 +50,7 @@ OUT_DIR = REVAMP / "figures"
 plt.rcParams.update(
     {
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans"],
+        "font.sans-serif": ["DejaVu Sans", "Helvetica", "Arial"],
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "font.size": 8.4,
@@ -420,36 +420,54 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     ax_map.plot([-rad * 0.13, 0.0, rad * 0.13], [rad * 0.99, rad * 1.13, rad * 0.99], color="#333333", linewidth=1.1)
     idx_a = [all_chs.index(c) for c in mon_a]
     idx_b = [all_chs.index(c) for c in mon_b]
-    ax_map.scatter(pos_2d[idx_a, 0], pos_2d[idx_a, 1], s=28, marker="o", color=CONCEPT_COLORS["montage_a"], edgecolor="#FFFFFF", linewidth=0.55, zorder=4, label="Montage A (15 Sensors)")
-    ax_map.scatter(pos_2d[idx_b, 0], pos_2d[idx_b, 1], s=32, marker="^", color=CONCEPT_COLORS["montage_b"], edgecolor="#FFFFFF", linewidth=0.55, zorder=4, label="Montage B (15 Sensors)")
+    ax_map.scatter(pos_2d[idx_a, 0], pos_2d[idx_a, 1], s=18, marker="o", color=CONCEPT_COLORS["montage_a"], edgecolor="#FFFFFF", linewidth=0.50, zorder=4, label="Montage A (15 Sensors)")
+    ax_map.scatter(pos_2d[idx_b, 0], pos_2d[idx_b, 1], s=21, marker="^", color=CONCEPT_COLORS["montage_b"], edgecolor="#FFFFFF", linewidth=0.50, zorder=4, label="Montage B (15 Sensors)")
 
-    nudges = {
-        "Fp1": (-0.09, -0.105), "Fp2": (0.09, -0.105),
-        "F7": (-0.115, 0.055), "F8": (0.115, 0.055),
-        "F3": (-0.075, 0.075), "Fz": (0.0, 0.085), "F4": (0.075, 0.075),
-        "FC3": (-0.120, 0.025), "FCz": (0.115, 0.040), "FC4": (0.120, 0.025),
-        "C5": (-0.115, 0.065), "C3": (-0.040, -0.095), "Cz": (0.095, -0.035), "C4": (0.040, -0.095), "C6": (0.115, 0.065),
-        "CP3": (-0.115, -0.035), "CPz": (-0.115, -0.010), "CP4": (0.115, -0.035),
-        "P7": (-0.115, 0.065), "P3": (-0.095, 0.065), "Pz": (0.095, 0.035), "P4": (0.095, 0.065), "P8": (0.115, 0.065),
-        "P9": (-0.135, -0.095), "P10": (0.135, -0.095),
-        "PO7": (-0.115, -0.075), "PO3": (-0.120, 0.030), "PO4": (0.120, 0.030), "PO8": (0.115, -0.075),
-        "O1": (-0.075, -0.105), "Oz": (0.0, -0.115), "O2": (0.075, -0.105),
+    # Explicit per-channel (dx, dy, ha, va) in head-radius units for zero overlap
+    label_layout = {
+        "Fp1": (0.00, +0.080, "center", "bottom"),
+        "Fp2": (0.00, +0.080, "center", "bottom"),
+        "F7":  (-0.080, +0.055, "right", "bottom"),
+        "F3":  (0.00, +0.080, "center", "bottom"),
+        "Fz":  (0.00, +0.080, "center", "bottom"),
+        "F4":  (0.00, +0.080, "center", "bottom"),
+        "F8":  (+0.080, +0.055, "left", "bottom"),
+        "FC3": (-0.080, +0.010, "right", "center"),
+        "FCz": (0.00, +0.068, "center", "bottom"),
+        "FC4": (+0.080, +0.010, "left", "center"),
+        "C5":  (-0.080, 0.000, "right", "center"),
+        "C3":  (+0.080, 0.000, "left", "center"),
+        "Cz":  (0.00, +0.068, "center", "bottom"),
+        "C4":  (-0.080, 0.000, "right", "center"),
+        "C6":  (+0.080, 0.000, "left", "center"),
+        "CPz": (0.00, +0.068, "center", "bottom"),
+        "P7":  (-0.080, +0.025, "right", "center"),
+        "P3":  (0.00, +0.080, "center", "bottom"),
+        "Pz":  (0.00, +0.068, "center", "bottom"),
+        "P4":  (0.00, +0.080, "center", "bottom"),
+        "P8":  (+0.080, +0.025, "left", "center"),
+        "P9":  (-0.075, -0.050, "right", "top"),
+        "P10": (+0.075, -0.050, "left", "top"),
+        "PO7": (-0.070, -0.060, "right", "top"),
+        "PO3": (-0.055, +0.062, "center", "bottom"),
+        "PO4": (+0.055, +0.062, "center", "bottom"),
+        "PO8": (+0.070, -0.060, "left", "top"),
+        "O1":  (-0.030, -0.080, "right", "top"),
+        "Oz":  (0.00, -0.080, "center", "top"),
+        "O2":  (+0.030, -0.080, "left", "top"),
     }
     for i, ch in enumerate(all_chs):
-        if ch in nudges:
-            dx_n, dy_n = nudges[ch][0] * rad, nudges[ch][1] * rad
-            va = "center" if abs(dy_n) < 0.04 * rad else ("bottom" if dy_n > 0 else "top")
-        else:
-            dx_n = 0.0
-            dy_n = rad * 0.072 if pos_2d[i, 1] >= -rad * 0.42 else -rad * 0.082
-            va = "bottom" if dy_n > 0 else "top"
-        ax_map.text(pos_2d[i, 0] + dx_n, pos_2d[i, 1] + dy_n, ch, ha="center", va=va, fontsize=4.6, color="#222222")
+        dx_f, dy_f, ha, va = label_layout.get(ch, (0.0, 0.08, "center", "bottom"))
+        ax_map.text(
+            pos_2d[i, 0] + dx_f * rad, pos_2d[i, 1] + dy_f * rad, ch,
+            ha=ha, va=va, fontsize=4.6, color="#222222", zorder=6,
+        )
     ax_map.set_aspect("equal")
     ax_map.set_xlim(-rad * 1.32, rad * 1.32)
     ax_map.set_ylim(-rad * 1.54, rad * 1.28)
     ax_map.axis("off")
     ax_map.legend(loc="lower center", ncol=1, fontsize=6.1)
-    ax_map.set_title("Disjoint Fifteen-Sensor Layout", loc="left", fontsize=8.8, pad=8)
+    ax_map.set_title("Disjoint Fifteen-Sensor Layout", loc="left", fontsize=8.6, pad=8)
     ax_map.text(-0.16, 1.10, "A", transform=ax_map.transAxes, fontsize=12.0, fontweight="bold", va="top", ha="left")
 
     ax_tr = fig.add_subplot(sub_a[0, 1])
@@ -479,7 +497,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     ax_tr.set_ylim(-0.60, len(tr_specs) + 1.05)
     ax_tr.grid(axis="x", alpha=0.20, linewidth=0.6)
     ax_tr.legend(handles=[h_ab, h_ba, h_or], loc="upper left", fontsize=6.1)
-    ax_tr.set_title("Zero-Overlap Montage Transfer (N = 40)", loc="left", fontsize=8.8, pad=8)
+    ax_tr.set_title("Zero-Overlap Transfer (N = 40)", loc="left", fontsize=8.4, pad=8)
 
     # Panel B: Disconnected Zero-Shot vs. In-Domain Cross-Amplifier P300 Transfer
     ax = fig.add_subplot(gs[0, 1])
@@ -576,7 +594,14 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
             color=tint(st.color, 0.80), edgecolor="#222222", linewidth=0.7,
             error_kw=ekw, label=lbl_ov, zorder=2,
         )
-    # Overlay UB shifted 500-ms single-token markers (± SEM) and 60-ms cosine taper diamonds (point mean; no per-sub SEM stored)
+    # Overlay UB shifted 500-ms single-token markers (± SEM) and 60-ms cosine taper diamonds (± SEM from script 16)
+    j16_fp = REVAMP_RES / "table_t3_f2c_eegnet_v1.json"
+    j16 = _load(j16_fp) if j16_fp.exists() else {}
+    taper_d = j16.get("f2c_cosine_taper_sem", {})
+    t350_m = taper_d.get("ub_base_cosine_taper_0_350ms", {}).get("cross_auroc_mean", pr["ub_base_cosine_taper_0_350ms"]["cross_auroc"])
+    t350_s = taper_d.get("ub_base_cosine_taper_0_350ms", {}).get("cross_auroc_sem", 0.0)
+    t400_m = taper_d.get("ub_base_cosine_taper_0_400ms", {}).get("cross_auroc_mean", pr["ub_base_cosine_taper_0_400ms"]["cross_auroc"])
+    t400_s = taper_d.get("ub_base_cosine_taper_0_400ms", {}).get("cross_auroc_sem", 0.0)
     ax.errorbar(
         [0 + w_bar - 0.06, 1 + w_bar - 0.06],
         [pr["UB_shift_m150_p350_1tok"]["cross_auroc"], pr["UB_shift_m100_p400_1tok"]["cross_auroc"]],
@@ -590,11 +615,14 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
         ecolor="#222222", elinewidth=0.95, capsize=2.0, zorder=5,
         label="UB Shifted 500-ms Token (± SEM)",
     )
-    ax.scatter(
+    ax.errorbar(
         [0 + w_bar + 0.06, 1 + w_bar + 0.06],
-        [pr["ub_base_cosine_taper_0_350ms"]["cross_auroc"], pr["ub_base_cosine_taper_0_400ms"]["cross_auroc"]],
-        marker="D", s=44, facecolor="#FFFFFF", edgecolor=MODELS["universal_brain"].color, linewidth=1.6, zorder=5,
-        label="UB 60-ms Cosine Taper (Mean Only)",
+        [t350_m, t400_m],
+        yerr=[t350_s, t400_s],
+        fmt="D", markersize=5.6, color=MODELS["universal_brain"].color,
+        markerfacecolor="#FFFFFF", markeredgecolor=MODELS["universal_brain"].color, markeredgewidth=1.5,
+        ecolor="#222222", elinewidth=0.95, capsize=2.0, zorder=5,
+        label="UB 60-ms Cosine Taper (± SEM)",
     )
     ax.axhline(0.50, color="#666666", linestyle=":", linewidth=0.85)
     ax.set_xticks(x_c)
@@ -722,7 +750,7 @@ def make_figF2_stage1b_hardware_montage_timing() -> None:
     ax.set_xlim(-0.38, 3.40)
     ax.set_ylim(0.56, 0.90)
     ax.grid(True, alpha=0.20, linewidth=0.6)
-    ax.legend(loc="upper right", ncol=1, fontsize=5.6)
+    ax.legend(loc="upper right", ncol=1, fontsize=5.8, handletextpad=0.7)
     ax.set_title("Cleaned Fine-Tuning, L2 Logistic Probing, and Sub-Patch Stride", loc="left", pad=6)
     _panel(ax, "D")
 

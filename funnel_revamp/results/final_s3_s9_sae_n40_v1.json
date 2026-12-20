@@ -40,16 +40,62 @@
       "dr2": -0.014494178152424375
     }
   },
-  "s3_latency_matched_veog_swap_b11_n40": {
-    "n_subjects": 40,
-    "mean_abs_latency_gap_rand_ms": 259.4375,
-    "mean_abs_latency_gap_matched_ms": 19.5625,
-    "random_swap_b11_pct_mean": 15.46841482588314,
-    "random_swap_b11_pct_sem": 3.787162960943227,
-    "latency_matched_b11_pct_mean": 12.12889824200727,
-    "latency_matched_b11_pct_sem": 0.729899568427347,
-    "paired_t": -1.0009577452062872,
-    "paired_p": 0.32301755091156076
+  "s3_oof_c1_latency_matched_veog_swap_n40": {
+    "block_3": {
+      "n_subjects": 40,
+      "mean_gap_rand_ms": 256.890625,
+      "mean_gap_match_ms": 17.140625,
+      "denoise_net_rand_pct": 30.629406106931935,
+      "denoise_net_match_pct": -2.4732243975564523,
+      "denoise_match_vs_rand_p": 0.04118818992853307,
+      "noise_net_rand_pct": -8.99877631881144,
+      "noise_net_match_pct": 18.332990377720975,
+      "noise_match_vs_rand_p": 0.0028862227882180545
+    },
+    "block_4": {
+      "n_subjects": 40,
+      "mean_gap_rand_ms": 256.890625,
+      "mean_gap_match_ms": 17.140625,
+      "denoise_net_rand_pct": 18.10670115098209,
+      "denoise_net_match_pct": -17.828354083544912,
+      "denoise_match_vs_rand_p": 0.008573552406484454,
+      "noise_net_rand_pct": -18.56054603202175,
+      "noise_net_match_pct": 9.369808883461861,
+      "noise_match_vs_rand_p": 0.014157367732690699
+    },
+    "block_9": {
+      "n_subjects": 40,
+      "mean_gap_rand_ms": 256.890625,
+      "mean_gap_match_ms": 17.140625,
+      "denoise_net_rand_pct": 5.833752787243236,
+      "denoise_net_match_pct": 2.612485740986829,
+      "denoise_match_vs_rand_p": 0.14241169768661088,
+      "noise_net_rand_pct": 1.4099714514569246,
+      "noise_net_match_pct": 1.3486417214319206,
+      "noise_match_vs_rand_p": 0.9741271754345799
+    },
+    "block_11": {
+      "n_subjects": 40,
+      "mean_gap_rand_ms": 256.890625,
+      "mean_gap_match_ms": 17.140625,
+      "denoise_net_rand_pct": 5.622817302832624,
+      "denoise_net_match_pct": 4.3656533264901425,
+      "denoise_match_vs_rand_p": 0.4064969512130335,
+      "noise_net_rand_pct": 5.669373861885937,
+      "noise_net_match_pct": 5.623238896947165,
+      "noise_match_vs_rand_p": 0.9753295371920889
+    },
+    "block_12": {
+      "n_subjects": 40,
+      "mean_gap_rand_ms": 256.890625,
+      "mean_gap_match_ms": 17.140625,
+      "denoise_net_rand_pct": 1.9206475325400703,
+      "denoise_net_match_pct": -1.2841810191990568,
+      "denoise_match_vs_rand_p": 0.3284945611149234,
+      "noise_net_rand_pct": -1.2353432554188664,
+      "noise_net_match_pct": -6.336824224083291,
+      "noise_match_vs_rand_p": 0.1774752448119616
+    }
   },
-  "total_elapsed_s": 78.78027462499449
+  "total_elapsed_s": 251.03498179197777
 }
