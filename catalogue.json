@@ -5,7 +5,19 @@
   "demoUrl": "https://github.com/kylemath/EEGFound",
   "screenshot": "https://raw.githubusercontent.com/kylemath/EEGFound/main/screenshot.png",
   "kind": "project",
-  "categories": ["science", "neuroscience", "eeg", "foundation-models", "interpretability"],
-  "tags": ["science", "neuroscience", "eeg", "foundation-models", "interpretability"],
+  "categories": [
+    "science",
+    "neuroscience",
+    "eeg",
+    "foundation-models",
+    "interpretability"
+  ],
+  "tags": [
+    "science",
+    "neuroscience",
+    "eeg",
+    "foundation-models",
+    "interpretability"
+  ],
   "status": "published"
 }

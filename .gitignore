@@ -79,3 +79,10 @@ results/cache/erpcore_N170_human.npz
 results/cache/erpcore_P3_fm_embeddings.npz
 results/cache/erpcore_P3_human.npz
 results/cache/p3_40sub_psych_features.npz
+
+# Files added by launcher publish
+inverse_projection/results/stage1_probes_and_sae.pt
+venv/bin/python3
+venv/bin/python
+venv/bin/python3.12
+funnel_revamp/figures/figS1_fig7_all3_n40_panoramic_tiles.png
