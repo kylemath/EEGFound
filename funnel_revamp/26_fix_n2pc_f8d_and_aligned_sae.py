@@ -288,83 +288,107 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
             flist.append((te, w_t, b_t, torch.from_numpy(mu).to(device), torch.from_numpy(sd).to(device)))
     del F0_2, F0_1, X0_2, X0_1; _free_mem()
 
-    # 2. Evaluate FIXED probes ZERO-SHOT across on-grid AND off-grid shifts!
+    # 2. Pre-score the UNIQUE 500-ms token bank ONCE (16 on-grid + 15 off-grid = 31 total instead of 121 -> 4x faster!)
     on_grid = [0, 50, 100, 150, 200, 250]
     off_grid = [25, 75, 125, 175, 225]
     all_deltas = sorted(on_grid + off_grid)
-    # Sliding 50-ms offsets covering the 1.0-s window: t_off in [0.00, 0.05, ..., 0.50] s (11 centers: 250..750 ms)
-    slide_offs = [round(0.05 * k, 2) for k in range(11)]
-    centers_ms = np.array([o * 1000.0 + 250.0 for o in slide_offs])
-    t_ms_2 = np.linspace(0.0, 1000.0, 200, endpoint=False)
-    us = sorted(np.unique(s_all))
+    slide_offs_ms = [50 * k for k in range(11)]  # 0..500 ms -> centers 250..750 ms
+    centers_ms = np.array([o + 250.0 for o in slide_offs_ms], dtype=np.float64)
+    unique_starts_ms = sorted({-d + o for d in all_deltas for o in slide_offs_ms})
+    print(f"  Scoring {len(unique_starts_ms)} unique 500-ms single-token positions once with fixed dt=0 probe...", flush=True)
+    tok_scores_by_start: dict[int, np.ndarray] = {}
+    for st_ms in unique_starts_ms:
+        Xs1, _, _, _ = _slice_all(st_ms / 1000.0, 0.5)
+        Fs1 = _ext(model_1tok, Xs1, P_all)
+        sc = np.zeros(len(y_all), dtype=np.float64)
+        for te, w_t, b_t, mu_t, sd_t in folds_1:
+            ft = torch.from_numpy(Fs1[te]).to(device)
+            sc[te] = (((ft - mu_t) / sd_t) @ w_t + b_t).cpu().numpy()
+        tok_scores_by_start[st_ms] = sc
+        del Xs1, Fs1
+    _free_mem()
 
-    nat_auc_by_dt, slide_mm_by_dt, slide_lse_by_dt, slide_max_by_dt = {}, {}, {}, {}
-    nat_sem_by_dt, slide_mm_sem_by_dt, slide_lse_sem_by_dt = {}, {}, {}
-    nat_sub_by_dt, slide_mm_sub_by_dt, slide_lse_sub_by_dt = {}, {}, {}
-    nat_com_by_dt, slide_com_by_dt = {}, {}
+    # 3. Evaluate FIXED probes ZERO-SHOT across ALL on-grid AND off-grid shifts!
+    t_ms_2 = (np.arange(200, dtype=np.float64) + 0.5) * 5.0
+    us = sorted(np.unique(s_all))
+    # Subsample 40 balanced trials/sub for fast exact native autograd COM (matches script 08!)
+    rng = np.random.default_rng(42)
+    grad_idx_set = set()
+    for sb in us:
+        for cl in (0, 1):
+            c_idx = np.where((s_all == sb) & (y_all == cl))[0]
+            if len(c_idx) > 20:
+                c_idx = rng.choice(c_idx, size=20, replace=False)
+            grad_idx_set.update(int(x) for x in c_idx)
+
+    nat_auc_by_dt, nat_sem_by_dt, nat_sub_by_dt, nat_com_by_dt = {}, {}, {}, {}
+    sym_lse_by_dt, sym_lse_sem_by_dt, sym_lse_sub_by_dt = {}, {}, {}
+    sym_max_by_dt, slide_mean_by_dt, slide_com_by_dt = {}, {}, {}
+
     for dt_ms in all_deltas:
         dt_s = dt_ms / 1000.0
-        # (a) Native 2-patch FIXED probe zero-shot AUROC + gradient COM
+        # (a) Native 2-patch FIXED probe zero-shot AUROC (all trials) + exact autograd COM (40 balanced trials/sub)
         Xd_2, _, _, _ = _slice_all(-dt_s, 1.0)
+        Fd_2 = _ext(model_2tok, Xd_2, P_all)
         pr_nat = np.zeros(len(y_all), dtype=np.float64)
+        for te, w_t, b_t, mu_t, sd_t in folds_2:
+            ft = torch.from_numpy(Fd_2[te]).to(device)
+            pr_nat[te] = (((ft - mu_t) / sd_t) @ w_t + b_t).cpu().numpy()
+        del Fd_2
+
         sub_coms = {sb: [] for sb in us}
         for te, w_t, b_t, mu_t, sd_t in folds_2:
-            for i in range(0, len(te), 24):
-                idx = te[i : i + 24]
+            g_te = np.array([ix for ix in te if int(ix) in grad_idx_set], dtype=np.int64)
+            for i in range(0, len(g_te), 24):
+                idx = g_te[i : i + 24]
                 xb = torch.from_numpy(Xd_2[idx]).to(device).requires_grad_(True)
                 pb = torch.from_numpy(P_all[idx]).to(device)
                 tk = model_2tok(x=xb, channel_positions=pb).reshape(len(idx), -1)
                 lg = ((tk - mu_t) / sd_t) @ w_t + b_t
-                pr_nat[idx] = lg.detach().cpu().numpy()
                 gr = torch.autograd.grad(lg.sum(), xb)[0].detach().cpu().numpy()
                 env2 = np.mean(gr ** 2, axis=1)
                 coms = (env2 @ t_ms_2) / (env2.sum(axis=1) + 1e-12)
                 for sb, cm in zip(s_all[idx], coms):
                     sub_coms[str(sb)].append(float(cm))
-        nat_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_nat[s_all == sb])) for sb in us])
-        nat_auc = float(nat_subs.mean())
-        nat_com = float(np.mean([np.mean(sub_coms[sb]) for sb in us]))
-        nat_auc_by_dt[dt_ms] = nat_auc
-        nat_sem_by_dt[dt_ms] = float(nat_subs.std(ddof=1) / np.sqrt(len(us)))
-        nat_sub_by_dt[dt_ms] = nat_subs
-        nat_com_by_dt[dt_ms] = nat_com
         del Xd_2
 
-        # (b) Sliding 50-ms FIXED single-token probe zero-shot scores -> Mean+Max, LSE, Max AUROC + AUROC-weighted COM!
-        sc_mat = np.zeros((len(y_all), len(slide_offs)), dtype=np.float64)
-        for oi, off_s in enumerate(slide_offs):
-            Xd_1, _, _, _ = _slice_all(-dt_s + off_s, 0.5)
-            Fd_1 = _ext(model_1tok, Xd_1, P_all)
-            for te, w_t, b_t, mu_t, sd_t in folds_1:
-                ft = torch.from_numpy(Fd_1[te]).to(device)
-                sc_mat[te, oi] = (((ft - mu_t) / sd_t) @ w_t + b_t).cpu().numpy()
-            del Xd_1, Fd_1
-        pr_mmax = 0.5 * (sc_mat.mean(axis=1) + sc_mat.max(axis=1))
-        pr_lse = special.logsumexp(sc_mat, axis=1)
-        pr_max = sc_mat.max(axis=1)
-        mm_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_mmax[s_all == sb])) for sb in us])
-        lse_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_lse[s_all == sb])) for sb in us])
-        max_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_max[s_all == sb])) for sb in us])
-        sl_auc = float(mm_subs.mean())
-        lse_auc = float(lse_subs.mean())
-        max_auc = float(max_subs.mean())
+        nat_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_nat[s_all == sb])) for sb in us])
+        nat_auc_by_dt[dt_ms] = float(nat_subs.mean())
+        nat_sem_by_dt[dt_ms] = float(nat_subs.std(ddof=1) / np.sqrt(len(us)))
+        nat_sub_by_dt[dt_ms] = nat_subs
+        nat_com_by_dt[dt_ms] = float(np.mean([np.mean(sub_coms[sb]) for sb in us]))
+
+        # (b) Sliding 50-ms FIXED single-token probe (instant lookup from pre-scored bank!)
+        # Bilateral N2pc (Left vs Right) has opposite-sign symmetric classes -> use CLASS-SYMMETRIC pooling!
+        sc_mat = np.column_stack([tok_scores_by_start[-dt_ms + o] for o in slide_offs_ms])  # (N, 11)
+        # Standardize per-column to zero mean so sign symmetry is exact
+        sc_c = sc_mat - sc_mat.mean(axis=0, keepdims=True)
+        beta = 2.0
+        pr_symlse = (special.logsumexp(beta * sc_c, axis=1) - special.logsumexp(-beta * sc_c, axis=1)) / (2.0 * beta)
+        idx_abs = np.argmax(np.abs(sc_c), axis=1)
+        pr_symmax = sc_c[np.arange(len(sc_c)), idx_abs]
+        pr_mean = sc_c.mean(axis=1)
+
+        slse_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_symlse[s_all == sb])) for sb in us])
+        smax_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_symmax[s_all == sb])) for sb in us])
+        mean_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_mean[s_all == sb])) for sb in us])
+
         sl_coms = []
         for sb in us:
             mk = s_all == sb
-            aucs_o = np.array([roc_auc_score(y_all[mk], sc_mat[mk, oi]) for oi in range(len(slide_offs))])
+            aucs_o = np.array([roc_auc_score(y_all[mk], sc_mat[mk, oi]) for oi in range(len(slide_offs_ms))])
             w_o = np.maximum(0.0, aucs_o - 0.5)
             sl_coms.append(float(np.dot(w_o, centers_ms) / (w_o.sum() + 1e-12)) if w_o.sum() > 1e-6 else float(np.mean(centers_ms)))
-        sl_com = float(np.mean(sl_coms))
-        slide_mm_by_dt[dt_ms] = sl_auc
-        slide_mm_sem_by_dt[dt_ms] = float(mm_subs.std(ddof=1) / np.sqrt(len(us)))
-        slide_mm_sub_by_dt[dt_ms] = mm_subs
-        slide_lse_by_dt[dt_ms] = lse_auc
-        slide_lse_sem_by_dt[dt_ms] = float(lse_subs.std(ddof=1) / np.sqrt(len(us)))
-        slide_lse_sub_by_dt[dt_ms] = lse_subs
-        slide_max_by_dt[dt_ms] = max_auc
-        slide_com_by_dt[dt_ms] = sl_com
-        print(f"  [Fixed-Probe N2pc dt={dt_ms:3d}ms] Nat={nat_auc:.4f} (COM={nat_com:.1f}ms) | "
-              f"Slide M+M={sl_auc:.4f} LSE={lse_auc:.4f} Max={max_auc:.4f} (COM={sl_com:.1f}ms)", flush=True)
+
+        sym_lse_by_dt[dt_ms] = float(slse_subs.mean())
+        sym_lse_sem_by_dt[dt_ms] = float(slse_subs.std(ddof=1) / np.sqrt(len(us)))
+        sym_lse_sub_by_dt[dt_ms] = slse_subs
+        sym_max_by_dt[dt_ms] = float(smax_subs.mean())
+        slide_mean_by_dt[dt_ms] = float(mean_subs.mean())
+        slide_com_by_dt[dt_ms] = float(np.mean(sl_coms))
+
+        print(f"  [Fixed-Probe N2pc dt={dt_ms:3d}ms] Nat={nat_auc_by_dt[dt_ms]:.4f} (COM={nat_com_by_dt[dt_ms]:.1f}ms) | "
+              f"Slide SymLSE={sym_lse_by_dt[dt_ms]:.4f} SymMax={sym_max_by_dt[dt_ms]:.4f} Mean={slide_mean_by_dt[dt_ms]:.4f} (COM={slide_com_by_dt[dt_ms]:.1f}ms)", flush=True)
 
     def _fit_line(ds: list[int], m: dict[int, float]) -> dict[str, Any]:
         x = np.asarray(ds, dtype=np.float64)
@@ -372,24 +396,21 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
         sl, ic, r, p, _ = stats.linregress(x, y)
         return {"deltas_ms": ds, "com_ms": [float(v) for v in y], "slope": float(sl), "intercept": float(ic), "r": float(r), "p": float(p)}
 
-    t_250_lse, p_250_lse = stats.ttest_rel(slide_lse_sub_by_dt[250], nat_sub_by_dt[250])
-    t_250_mm, p_250_mm = stats.ttest_rel(slide_mm_sub_by_dt[250], nat_sub_by_dt[250])
-    t_225_lse, p_225_lse = stats.ttest_rel(slide_lse_sub_by_dt[225], nat_sub_by_dt[225])
+    t_250_lse, p_250_lse = stats.ttest_rel(sym_lse_sub_by_dt[250], nat_sub_by_dt[250])
+    t_225_lse, p_225_lse = stats.ttest_rel(sym_lse_sub_by_dt[225], nat_sub_by_dt[225])
 
     del model_2tok, model_1tok, cont_data; _free_mem()
     return {
-        "protocol": "FIXED dt=0 ms 5-fold cross-subject probes evaluated ZERO-SHOT across on-grid & off-grid shifts (0/40 UB-seen EOG-regressed N2pc)",
+        "protocol": "FIXED dt=0 ms 5-fold cross-subject probes evaluated ZERO-SHOT across on-grid & off-grid shifts (0/40 UB-seen EOG-regressed N2pc; class-symmetric signed LSE/Max pooling for bilateral Left/Right N2pc)",
         "zero_shot_auroc_native": {str(d): nat_auc_by_dt[d] for d in all_deltas},
         "zero_shot_sem_native": {str(d): nat_sem_by_dt[d] for d in all_deltas},
-        "zero_shot_auroc_slide50_meanmax": {str(d): slide_mm_by_dt[d] for d in all_deltas},
-        "zero_shot_sem_slide50_meanmax": {str(d): slide_mm_sem_by_dt[d] for d in all_deltas},
-        "zero_shot_auroc_slide50_lse": {str(d): slide_lse_by_dt[d] for d in all_deltas},
-        "zero_shot_sem_slide50_lse": {str(d): slide_lse_sem_by_dt[d] for d in all_deltas},
-        "zero_shot_auroc_slide50_max": {str(d): slide_max_by_dt[d] for d in all_deltas},
+        "zero_shot_auroc_slide50_symlse": {str(d): sym_lse_by_dt[d] for d in all_deltas},
+        "zero_shot_sem_slide50_symlse": {str(d): sym_lse_sem_by_dt[d] for d in all_deltas},
+        "zero_shot_auroc_slide50_symmax": {str(d): sym_max_by_dt[d] for d in all_deltas},
+        "zero_shot_auroc_slide50_mean": {str(d): slide_mean_by_dt[d] for d in all_deltas},
         "paired_tests": {
-            "dt250_lse_vs_nat": {"diff": float(slide_lse_by_dt[250] - nat_auc_by_dt[250]), "t": float(t_250_lse), "p": float(p_250_lse)},
-            "dt250_meanmax_vs_nat": {"diff": float(slide_mm_by_dt[250] - nat_auc_by_dt[250]), "t": float(t_250_mm), "p": float(p_250_mm)},
-            "dt225_lse_vs_nat": {"diff": float(slide_lse_by_dt[225] - nat_auc_by_dt[225]), "t": float(t_225_lse), "p": float(p_225_lse)},
+            "dt250_symlse_vs_nat": {"diff": float(sym_lse_by_dt[250] - nat_auc_by_dt[250]), "t": float(t_250_lse), "p": float(p_250_lse)},
+            "dt225_symlse_vs_nat": {"diff": float(sym_lse_by_dt[225] - nat_auc_by_dt[225]), "t": float(t_225_lse), "p": float(p_225_lse)},
         },
         "on_grid_native_com": _fit_line(on_grid, nat_com_by_dt),
         "on_grid_slide50_com": _fit_line(on_grid, slide_com_by_dt),
@@ -402,9 +423,13 @@ def main() -> None:
     t0 = time.perf_counter()
     device = get_device()
     print(f"=== Script 26: Fixed-Probe N2pc F8D (On+Off Grid) + Cross-Fold Aligned SAE (device={device}) ===", flush=True)
-    out: dict[str, Any] = {"device": str(device)}
-    out["fm31_aligned_sae_n40"] = _run_aligned_sae_fm31(device)
-    _save(out)
+    out: dict[str, Any] = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
+    out["device"] = str(device)
+    if "fm31_aligned_sae_n40" not in out:
+        out["fm31_aligned_sae_n40"] = _run_aligned_sae_fm31(device)
+        _save(out)
+    else:
+        print("[1/2] Resuming: fm31_aligned_sae_n40 already cached.", flush=True)
     out["fixed_probe_n2pc_f8d_on_and_off_grid"] = _run_fixed_probe_n2pc_f8d(device)
     out["total_elapsed_s"] = float(time.perf_counter() - t0)
     _save(out)

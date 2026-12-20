@@ -337,6 +337,8 @@ def extract_fm_features(
     y_all = np.concatenate(y_list, axis=0)
     subs_all = np.concatenate(sub_list, axis=0)
     pos_all = np.concatenate(pos_list, axis=0)
+    del X_list, y_list, sub_list, pos_list
+    gc.collect()
     preprocess_s = time.perf_counter() - t_pre0
 
     n_trials, n_chans, n_times = X_all.shape
@@ -471,6 +473,8 @@ def extract_fm_features(
 
             mean_chunks.append(feat_mean.float().cpu().numpy())
             struct_chunks.append(feat_struct.float().cpu().numpy())
+            if device.type == "mps" and ((i // eff_bs) % 40 == 39):
+                torch.mps.empty_cache()
 
     if device.type == "cuda":
         torch.cuda.synchronize()
@@ -478,7 +482,7 @@ def extract_fm_features(
         torch.mps.synchronize()
     inference_s = time.perf_counter() - t_inf0
 
-    del model
+    del model, X_all, pos_all
     gc.collect()
     if device.type == "cuda":
         torch.cuda.empty_cache()

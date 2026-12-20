@@ -20,7 +20,11 @@ Cross Matched Linear and Spectral Power & \PsychAUROCCrossPSD & \textbf{\PsychRS
 Cross Universal-Brain & \textbf{\PsychAUROCCrossUB} & \PsychRSBCrossUB & \textbf{\PsychDZCrossUB} & \textbf{\PsychSNRCrossUB} & \textbf{\PsychPowTenCrossUB}\% / \textbf{\PsychPowTwentyCrossUB}\% & \PsychPartRCrossUB & \PsychPartRCleanCrossUB\ [\PsychDisattCleanBivCrossUB\ / \PsychDisattCleanResCrossUB] & $\PsychRTRhoCrossUB$ ($q = \PsychRTQCrossUB$) \\
 Cross REVE-Large & \PsychAUROCCrossREVE & \PsychRSBCrossREVE & \PsychDZCrossREVE & \PsychSNRCrossREVE & \textbf{\PsychPowTenCrossREVE}\% / \textbf{\PsychPowTwentyCrossREVE}\% & \PsychPartRCrossREVE & \PsychPartRCleanCrossREVE\ [\PsychDisattCleanBivCrossREVE\ / \PsychDisattCleanResCrossREVE] & $\mathbf{\PsychRTRhoCrossREVE}$ ($q = \PsychRTQCrossREVE$) \\
 Cross LUNA-Huge & \PsychAUROCCrossLUNA & \PsychRSBCrossLUNA & \PsychDZCrossLUNA & \PsychSNRCrossLUNA & \PsychPowTenCrossLUNA\% / \PsychPowTwentyCrossLUNA\% & \PsychPartRCrossLUNA & \PsychPartRCleanCrossLUNA\ [\PsychDisattCleanBivCrossLUNA\ / \PsychDisattCleanResCrossLUNA] & $\PsychRTRhoCrossLUNA$ ($q = \PsychRTQCrossLUNA$) \\
+\midrule
+Cross Recentered xDAWN$^\dagger$ & \PsychAUROCCrossRecXDAWN & \PsychRSBCrossRecXDAWN\ (\PsychRSBChronoCrossRecXDAWN) & \PsychDZCrossRecXDAWN & \PsychSNRCrossRecXDAWN & -- & -- & \textbf{\PsychPartRCleanCrossRecXDAWN}\ [matched 85\%: \PsychPartRCleanMatchedCrossRecXDAWN] & -- \\
+Cross Canonical MVPA ($[0,1]\text{~s}$, P9/P10)$^\dagger$ & \PsychAUROCCrossMVPAPNineZeroOne & -- & -- & -- & -- & -- & \PsychPartRCleanCrossMVPAPNineZeroOne\ [matched 85\%: \PsychPartRCleanMatchedCrossMVPAPNineZeroOne] & -- \\
 \bottomrule
+\multicolumn{9}{@{}p{1.22\textwidth}@{}}{\footnotesize $^\dagger$Supplemental construct-specificity rows evaluated with uniform $>500~\mu\text{V}$ railed-channel guarding: Recentered xDAWN reports odd--even (chronological) split-half $r_{\mathrm{SB}}$, 1{,}000-resample bootstrap $\mathrm{SNR}/\mathrm{SME}$ matching analytic SME within $<2\%$, and full / matched-85\%-clean partial $r$ ($p = 0.0020 / 0.0007$); $[0,1]\text{~s}$ Canonical MVPA holds P9/P10 referencing fixed ($p = 0.0098 / 0.0003$; vs.\ $[-0.2, 0.8]\text{~s}$ P9/P10 AUROC $0.738$, partial $r = 0.447 / 0.590$).}
 \end{tabular}%
 }
 \end{table}

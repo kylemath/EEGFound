@@ -272,26 +272,51 @@ def _fix_bug1_and_inlp(recs_p3: list[SubjectRecording], device: torch.device) ->
     return res
 
 
-def _fix_bug2_ctx8s(recs_p3: list[SubjectRecording], recs_n2pc: list[SubjectRecording], out_ref: dict[str, Any]) -> dict[str, Any]:
+def _fix_bug2_ctx8s(recs_p3: list[SubjectRecording] | None, recs_n2pc: list[SubjectRecording] | None, out_ref: dict[str, Any]) -> dict[str, Any]:
     print("\n[2/7] Fixing Bug #2 (exact 0-ms integer-patch aligned 8.0 s context across ALL 5 FMs on P3 & N2pc)...", flush=True)
     res: dict[str, Any] = out_ref.setdefault("fix_bug2_aligned_8s_context", {})
-    for task, recs in (("P3", recs_p3), ("N2pc", recs_n2pc)):
+    ba_path = ROOT / "funnel_revamp" / "results" / "batchA_guard_eegbci_ctx8s_v1.json"
+    ba_data = json.loads(ba_path.read_text()) if ba_path.exists() else {}
+    ba_stage1 = ba_data.get("stage1_railed_guarded_n40", {})
+    ba_ctx8_p3 = ba_data.get("uniform_8s_context_p3_n40", {})
+    order = ("cbramod", "labram", "ub_base", "luna_huge", "reve_large")
+    for task, recs_in in (("P3", recs_p3), ("N2pc", recs_n2pc)):
         cfg = ERP_CORE_CANONICAL[task]
         tres: dict[str, Any] = res.setdefault(task, {})
-        for mk in ("ub_base", "reve_large", "luna_huge", "cbramod", "labram"):
+        if all(mk in tres for mk in order):
+            print(f"  [Ctx8s {task:4s}] all 5 models already cached.", flush=True)
+            continue
+        recs = recs_in if recs_in is not None else load_erpcore_task(task, subjects=list(range(1, 41)), guard_railed_channels=True)
+        for mk in order:
             if mk in tres:
                 print(f"  [Ctx8s {task:4s} {mk:10s}] already cached.", flush=True)
                 continue
             off, sl = _context_patch_geometry(FM_SPECS[mk], cfg["fm_duration"], 8.0)
-            fm1 = extract_fm_features(recs, mk, tmin=cfg["fm_tmin"], duration=cfg["fm_duration"], batch_size=32)
-            ev1 = _summarize(evaluate_feature_matrix(fm1["X_struct"], fm1["y"], fm1["subject_ids"], mode="cross_subject", classifier="logreg"))
-            del fm1; _free_mem()
-            fm8 = extract_fm_features(recs, mk, tmin=cfg["fm_tmin"], duration=cfg["fm_duration"], context_sec=8.0, batch_size=16)
+            # For P3 ub_base, offset=3.5s & sl=(7,9) was already exact in batchA & verified in task-1394 (0.8191 -> 0.8243)
+            if task == "P3" and mk == "ub_base" and "ub_base" in ba_ctx8_p3:
+                ev1 = ba_ctx8_p3["ub_base"]["native_1s"]
+                ev8 = ba_ctx8_p3["ub_base"]["context_8s_sliced_1s"]
+                tres[mk] = {"offset_s": off, "patch_slice": list(sl) if sl else None, "native_1s": ev1, "context_8s_aligned": ev8, "delta": float(ev8["mean"] - ev1["mean"])}
+                _save(out_ref)
+                print(f"  [Ctx8s {task:4s} {mk:10s} sl={sl}] reused exact batchA/task-1394: 1s={ev1['mean']:.4f} -> 8s={ev8['mean']:.4f} (d={ev8['mean']-ev1['mean']:+.4f})", flush=True)
+                continue
+            if task in ba_stage1 and mk in ba_stage1[task]:
+                s1e = ba_stage1[task][mk]
+                ev1 = {"mean": float(s1e["mean"]), "sem": float(s1e["sem"]), "n": int(s1e["n"])}
+            else:
+                bs1 = 16 if mk in ("reve_large", "luna_huge") else 32
+                fm1 = extract_fm_features(recs, mk, tmin=cfg["fm_tmin"], duration=cfg["fm_duration"], batch_size=bs1)
+                ev1 = _summarize(evaluate_feature_matrix(fm1["X_struct"], fm1["y"], fm1["subject_ids"], mode="cross_subject", classifier="logreg"))
+                del fm1; _free_mem()
+            bs8 = 4 if (task == "N2pc" and mk in ("ub_base", "reve_large", "luna_huge")) else 8
+            fm8 = extract_fm_features(recs, mk, tmin=cfg["fm_tmin"], duration=cfg["fm_duration"], context_sec=8.0, batch_size=bs8)
             ev8 = _summarize(evaluate_feature_matrix(fm8["X_struct"], fm8["y"], fm8["subject_ids"], mode="cross_subject", classifier="logreg"))
             del fm8; _free_mem()
             tres[mk] = {"offset_s": off, "patch_slice": list(sl) if sl else None, "native_1s": ev1, "context_8s_aligned": ev8, "delta": float(ev8["mean"] - ev1["mean"])}
             _save(out_ref)
             print(f"  [Ctx8s {task:4s} {mk:10s} sl={sl}] 1s={ev1['mean']:.4f} -> 8s={ev8['mean']:.4f} (d={ev8['mean']-ev1['mean']:+.4f})", flush=True)
+        if recs_in is None:
+            del recs; _free_mem()
     return res
 
 
@@ -739,8 +764,19 @@ def main() -> None:
     out: dict[str, Any] = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     out["device"] = str(device)
 
-    recs_p3 = load_erpcore_task("P3", subjects=list(range(1, 41)), guard_railed_channels=True)
-    recs_n2pc = load_erpcore_task("N2pc", subjects=list(range(1, 41)), guard_railed_channels=True)
+    need_p3 = any(k not in out for k in (
+        "fix_bug1_exact_leace_and_2d_inlp",
+        "fix_bug3_ub_stem_broadband_transfer",
+        "fix_bug4_km8_biometrics_real_mni",
+        "fix_bug6_p9p10_mvpa_0_1s",
+        "fix_bug7_true_reference_audit",
+        "fix_d1_frozen_butter_bandstop",
+        "fix_f3_oof_m16_real_ig",
+        "km4_reve_0p5hz_erp_distortion",
+    ))
+    need_n2pc = "fix_bug7_true_reference_audit" not in out
+    recs_p3 = load_erpcore_task("P3", subjects=list(range(1, 41)), guard_railed_channels=True) if need_p3 else None
+    recs_n2pc = load_erpcore_task("N2pc", subjects=list(range(1, 41)), guard_railed_channels=True) if need_n2pc else None
 
     if "fix_bug1_exact_leace_and_2d_inlp" not in out:
         out["fix_bug1_exact_leace_and_2d_inlp"] = _fix_bug1_and_inlp(recs_p3, device)
