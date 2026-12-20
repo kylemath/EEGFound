@@ -120,7 +120,7 @@ Participants $01$--$40$ across \textbf{(A)}~linear Oz projections ($\pm 5~\mu\te
 \centering
 \includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{mi_fig7_cross_model_generalization.pdf}
 \caption{\textbf{Exploratory $N = 8$ Cross-Model Patching, Register-Sink, and Attention Diagnostics.}
-\emph{Scope note:} These auxiliary diagnostics originate from an earlier $N = 8$ strictly held-out mechanistic suite and remain preliminary pending full $N = 40$ replication. Register tokens act primarily as constant-bias attention sinks ($\MIRegMaxSinkMassPct\%$ peak sink mass; mean-clamping preserves accuracy relative to zeroing).}
+\emph{Scope note:} These auxiliary diagnostics originate from an earlier $N = 8$ strictly held-out mechanistic suite; full $N = 40$ five-fold verification of Universal-Brain's four register tokens (\texttt{reg\_slice = [60:64]}, $\cos = 1.000$) confirms passive attention-sink behavior (mean-clamping $\Delta\mathrm{P3} = -0.0006$, $\Delta R^2_{\mathrm{VEOG}} = +0.0027$; Supplementary Table~S19D).}
 \label{fig:s_mi_cross_model}
 \end{figure}
 
@@ -128,8 +128,8 @@ Participants $01$--$40$ across \textbf{(A)}~linear Oz projections ($\pm 5~\mu\te
 \begin{figure}[p!]
 \centering
 \includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig3_reinjection_and_variance_decomposition.pdf}
-\caption{\textbf{Exploratory $N = 8$ Closed-Loop Haufe Re-Injection and Variance Decomposition.}
-\emph{Scope note:} Originating from the $N = 8$ exploratory inverse-projection suite (full $N = 40$ five-fold closed-loop re-injection remains for follow-up validation). Complementary full-$N = 40$ classical variance decomposition and rank-1 Haufe subtraction results appear in main-text Figure~\ref{fig:funnel_f8_stage4c}B and Table~\ref{tab:funnel_t4_whitebox}.}
+\caption{\textbf{Exploratory $N = 8$ Closed-Loop Haufe Causal-Sufficiency Re-Injection and Variance Decomposition.}
+\emph{Scope note:} Originating from the $N = 8$ exploratory forward-projection suite; full $N = 40$ five-fold unclamped inner-\emph{GroupKFold} variance decomposition (voltage $R^2 = +0.417$, combined $+0.377$, circular-shift null $-0.038$) and closed-loop rank-1 causal-sufficiency class-mean re-injection ($0.819 \rightarrow 0.576 \rightarrow 0.700$, $51.0\%$ recovery) are verified in main-text Figure~\ref{fig:funnel_f8_stage4c}B, Table~\ref{tab:funnel_t4_whitebox}, and Supplementary Table~S19B--C.}
 \label{fig:s_inv_reinjection}
 \end{figure}
 
@@ -533,10 +533,10 @@ Exact Mahalanobis LEACE & $+0.821$ / 0.759 [100\%] & $\mathbf{-0.052}$ / \textbf
 \end{table}
 
 \clearpage
-\section*{Table S15: Strictly Unseen \emph{N2pc} Onset-Shift Latency Tracking and Cleaned $100\text{-ms}$ Sub-Patch Stride ($N = 40$)}
+\section*{Table S15: Strictly Unseen \emph{N2pc} Fixed-Probe Zero-Shot On-Grid/Off-Grid Onset-Shift Tracking and Cleaned $100\text{-ms}$ Sub-Patch Stride ($N = 40$)}
 \begin{table}[h!]
 \centering
-\caption{\textbf{Zero-Overlap ($0/40$ Universal-Brain Corpus-Seen) EOG-Regressed \emph{N2pc} Sub-Patch Stride and Real-EEG Onset-Shift Generalization ($N = 40$).} All recordings apply the uniform $>500~\mu\text{V}$ spherical-spline guard (sub-029 F8, sub-030 F8, sub-032 P4) and bipolar EOG regression. Eliminates the $32/40$ corpus-overlap caveat of \emph{N170} in Figure~\ref{fig:funnel_f8_stage4c}D. In Panel~A, a single $500\text{-ms}$ token starting at $+200\text{~ms}$ ($[200, 700]\text{~ms}$) exceeds the full $1.0\text{-s}$ native two-patch encoder. In Panel~B, dense $50\text{-ms}$ sliding-stride single-token AUROC center-of-mass tracks real onset shifts $2.27\times$ more steeply than native two-patch input gradients.}
+\caption{\textbf{Zero-Overlap ($0/40$ Universal-Brain Corpus-Seen) EOG-Regressed \emph{N2pc} Sub-Patch Stride and Fixed-Probe Zero-Shot Real-EEG Onset-Shift Generalization ($N = 40$).} All recordings apply the uniform $>500~\mu\text{V}$ spherical-spline guard (sub-029 F8, sub-030 F8, sub-032 P4) and bipolar EOG regression, eliminating the $32/40$ corpus-overlap caveat of \emph{N170} in Figure~\ref{fig:funnel_f8_stage4c}D. In Panel~A, a single $500\text{-ms}$ token starting at $+200\text{~ms}$ ($[200, 700]\text{~ms}$) exceeds the full $1.0\text{-s}$ native two-patch encoder. In Panels~B--C (matching Figure~\ref{fig:funnel_f8_stage4c}C--D's exact \emph{fixed-probe} zero-shot protocol: ONE 5-fold probe trained strictly at $\Delta t = 0\text{~ms}$, evaluated zero-shot without retraining across all eleven on-grid and off-grid shifts; class-symmetric antisymmetric \texttt{SymLSE} pooling used for bilateral Left/Right \emph{N2pc}), native two-patch AUROC collapses to chance by $+225/+250\text{~ms}$ while fixed-probe sliding stride stays completely shift-invariant ($+0.060/+0.074$, $p \le 3.15 \times 10^{-6}$) and tracks both on-grid and off-grid latency $9.5\text{--}9.8\times$ more steeply than seam-pinned native input gradients.}
 \label{tab:s15_n2pc_f8d}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -547,12 +547,22 @@ Native 2-Token & 100-ms Mean & 100-ms Mean+Max & $t_0 = 0\text{~ms}$ & $t_0 = 10
 \midrule
 $0.678 \pm 0.012$ & $\mathbf{0.687 \pm 0.012}$ & $0.679 \pm 0.012$ ($p=0.886$) & 0.663 & 0.677 & \textbf{0.682} & 0.651 / 0.593 / 0.563 \\
 \midrule
-\multicolumn{7}{@{}l}{\textbf{Panel B: Real-EEG Onset-Shift Center-of-Mass (ms) on Strictly Unseen \emph{N2pc} (Linear Fit Across $\Delta t = 0\text{--}250\text{~ms}$)}} \\
+\multicolumn{7}{@{}l}{\textbf{Panel B: Fixed-Probe Zero-Shot AUROC Across On-Grid ($0\text{--}250\text{~ms}$) and Off-Grid ($25\text{--}225\text{~ms}$) Shifts (No Retraining)}} \\
 \midrule
-Attribution Method & $+0\text{~ms}$ & $+50\text{~ms}$ & $+100\text{~ms}$ & $+150\text{~ms}$ & $+200\text{~ms}$ & $+250\text{~ms}$ (Slope, $r$, $p$) \\
+Fixed $\Delta t{=}0$ Probe & $+0 / +25\text{~ms}$ & $+50 / +75\text{~ms}$ & $+100 / +125\text{~ms}$ & $+150 / +175\text{~ms}$ & $+200 / +225\text{~ms}$ & $+250\text{~ms}$ (vs.\ Nat paired $t$, $p$) \\
 \midrule
-Native 2-Patch Grad COM & 473.1 & 483.7 & 500.7 & 510.7 & 524.0 & 537.3 (0.258, 0.998, $3.48\times 10^{-6}$) \\
-Slide-50ms AUROC COM & 373.6 & 408.5 & 441.0 & 468.6 & 497.5 & 519.9 (\textbf{0.586}, 0.998, $9.03\times 10^{-6}$) \\
+Native 2-Patch & $\mathbf{0.675} / \mathbf{0.644}$ & $\mathbf{0.588} / 0.539$ & $0.522 / 0.532$ & $0.546 / 0.539$ & $0.523 / 0.503$ & $0.488 \pm 0.006$ (chance collapse) \\
+Slide-50ms \texttt{SymLSE} & $0.560 / 0.569$ & $0.569 / \mathbf{0.566}$ & $\mathbf{0.565} / \mathbf{0.564}$ & $\mathbf{0.566} / \mathbf{0.565}$ & $\mathbf{0.563} / \mathbf{0.563}$ & $\mathbf{0.563 \pm 0.009}$ ($+0.074$, $t=6.15$, $p=3.16\times 10^{-7}$) \\
+Slide-50ms Mean / \texttt{SymMax} & $0.556 / 0.549$ & $0.566 / 0.556$ & $0.562 / 0.553$ & $0.563 / 0.556$ & $0.562 / 0.554$ & $0.560 / 0.552$ (off-grid $+225$: $t=5.43$, $p=3.15\times 10^{-6}$) \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel C: Fixed-Probe Zero-Shot Attribution Center-of-Mass (ms) --- On-Grid ($0\text{--}250\text{~ms}$) and Off-Grid ($25\text{--}225\text{~ms}$)}} \\
+\midrule
+Attribution Method (Grid) & Shift 1 & Shift 2 & Shift 3 & Shift 4 & Shift 5 & Shift 6 / Linear Fit (Slope, $r$, $p$) \\
+\midrule
+Native 2-Patch Grad (On-Grid) & 476.4 & 480.7 & 485.4 & 487.7 & 488.3 & 489.4 ($0.052$, $0.947$, $0.0041$) \\
+Slide-50ms AUROC (On-Grid) & 391.1 & 404.6 & 437.2 & 459.7 & 485.1 & 514.6 (\textbf{0.504}, $0.996$, $2.03\times 10^{-5}$) \\
+Native 2-Patch Grad (Off-Grid) & 477.9 & 483.1 & 486.7 & 487.9 & 488.8 & -- ($0.053$, $0.943$, $0.0160$) \\
+Slide-50ms AUROC (Off-Grid) & 399.9 & 428.7 & 456.3 & 478.9 & 500.8 & -- (\textbf{0.504}, $0.998$, $1.10\times 10^{-4}$) \\
 \bottomrule
 \end{tabular}%
 }

@@ -371,7 +371,7 @@ def make_fig3(j5: dict) -> None:
     axA.set_xlim(0, 105)
     axA.set_ylim(len(order) - 0.3, -1.75)
     axA.set_xlabel("Participant-Mean Variance Explained (R², % ± SEM)")
-    axA.set_title("Out-of-Sample Inverse-ICA Variance Decomposition (N = 8)")
+    axA.set_title("Out-of-Sample Linear Back-Projection Variance Decomposition (N = 8)")
     axA.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.48, 1.02))
 
     # Panel B: Closed-Loop Re-Injection Dose-Response with real N=8 SEM error bars
