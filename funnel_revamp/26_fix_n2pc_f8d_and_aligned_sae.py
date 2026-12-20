@@ -215,9 +215,10 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
     del recs_raw; _free_mem()
 
     spec = FM_SPECS["ub_base"]
-    model_2tok, _ = _build_fm_model("ub_base", n_chans=30, n_times=200, device=device)
-    model_1tok, _ = _build_fm_model("ub_base", n_chans=30, n_times=100, device=device)
-    model_2tok.eval(); model_1tok.eval()
+    ub_model, _ = _build_fm_model("ub_base", n_chans=30, n_times=200, device=device)
+    ub_model.eval()
+    for prm in ub_model.parameters():
+        prm.requires_grad_(False)
 
     # Pre-preprocess continuous recording data ONCE for each subject so shifting by any dt_ms is instantaneous!
     cont_data, cont_evs, cont_y, cont_pos, cont_subs = [], [], [], [], []
@@ -260,33 +261,48 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
             pl.append(np.repeat(pos[None, :, :], len(labs), axis=0))
         return np.concatenate(Xl, 0), np.concatenate(yl, 0), np.concatenate(sl, 0), np.concatenate(pl, 0)
 
-    def _ext(m: torch.nn.Module, X: np.ndarray, P: np.ndarray) -> np.ndarray:
+    def _ext(X: np.ndarray, P: np.ndarray) -> np.ndarray:
         ch = []
         with torch.no_grad():
             for i in range(0, len(X), 32):
-                ch.append(m(x=torch.from_numpy(X[i : i + 32]).to(device), channel_positions=torch.from_numpy(P[i : i + 32]).to(device)).reshape(len(X[i : i + 32]), -1).float().cpu().numpy())
+                ch.append(ub_model(x=torch.from_numpy(X[i : i + 32]).to(device), channel_positions=torch.from_numpy(P[i : i + 32]).to(device)).reshape(len(X[i : i + 32]), -1).float().cpu().numpy())
+                if device.type == "mps" and ((i // 32) % 40 == 39):
+                    torch.mps.empty_cache()
         return np.concatenate(ch, 0)
 
-    # 1. Fit ONE fixed 5-fold native 2-patch probe at dt = 0 ms AND ONE fixed 5-fold single-patch probe on canonical N2pc [0, 500] ms!
-    X0_2, y_all, s_all, P_all = _slice_all(0.0, 1.0)
-    F0_2 = _ext(model_2tok, X0_2, P_all)
-    # Single-patch canonical probe trained STRICTLY on unshifted [0.0, 0.5] s (where the N2pc 200-350 ms lives!)
-    X0_1, _, _, _ = _slice_all(0.0, 0.5)
-    F0_1 = _ext(model_1tok, X0_1, P_all)
-
-    gkf = GroupKFold(n_splits=5)
-    folds_2, folds_1 = [], []
-    for tr, te in gkf.split(F0_2, y_all, s_all):
-        yt = y_all[tr]
-        cnt = np.bincount(yt, minlength=2).astype(np.float64)
-        sw = torch.from_numpy(((len(yt) / (2.0 * np.maximum(cnt, 1.0)))[yt]).astype(np.float32)).to(device)
-        ytr_t = torch.from_numpy(yt.astype(np.float32)).to(device)
-        for F0, flist in ((F0_2, folds_2), (F0_1, folds_1)):
+    def _fit_5fold_probes(F0: np.ndarray, y_arr: np.ndarray, s_arr: np.ndarray) -> list[tuple[np.ndarray, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]:
+        gkf_loc = GroupKFold(n_splits=5)
+        flist = []
+        for tr, te in gkf_loc.split(F0, y_arr, s_arr):
+            yt = y_arr[tr]
+            cnt = np.bincount(yt, minlength=2).astype(np.float64)
+            sw = torch.from_numpy(((len(yt) / (2.0 * np.maximum(cnt, 1.0)))[yt]).astype(np.float32)).to(device)
+            ytr_t = torch.from_numpy(yt.astype(np.float32)).to(device)
             mu = F0[tr].mean(axis=0, dtype=np.float64).astype(np.float32)
             sd = (F0[tr].std(axis=0, dtype=np.float64) + 1e-6).astype(np.float32)
-            w_t, b_t = _torch_exact_l2_logreg_fit(torch.from_numpy(((F0[tr] - mu) / sd).astype(np.float32)).to(device), ytr_t, sw, c=1e-4)
-            flist.append((te, w_t, b_t, torch.from_numpy(mu).to(device), torch.from_numpy(sd).to(device)))
-    del F0_2, F0_1, X0_2, X0_1; _free_mem()
+            Xtr_t = torch.from_numpy(F0[tr]).to(device)
+            mu_t, sd_t = torch.from_numpy(mu).to(device), torch.from_numpy(sd).to(device)
+            Xtr_t.sub_(mu_t).div_(sd_t)
+            w_t, b_t = _torch_exact_l2_logreg_fit(Xtr_t, ytr_t, sw, c=1e-4)
+            flist.append((te, w_t.cpu(), b_t.cpu(), mu_t.cpu(), sd_t.cpu()))
+            del Xtr_t, ytr_t, sw, w_t, b_t, mu_t, sd_t
+            _free_mem()
+        return flist
+
+    # 1. Fit ONE fixed 5-fold native 2-patch probe at dt = 0 ms, FREE, then fit single-patch probe!
+    X0_2, y_all, s_all, P_all = _slice_all(0.0, 1.0)
+    F0_2 = _ext(X0_2, P_all)
+    del X0_2; _free_mem()
+    folds_2 = _fit_5fold_probes(F0_2, y_all, s_all)
+    del F0_2; _free_mem()
+    print("  Fitted fixed dt=0 ms 5-fold native 2-patch probes.", flush=True)
+
+    X0_1, _, _, _ = _slice_all(0.0, 0.5)
+    F0_1 = _ext(X0_1, P_all)
+    del X0_1; _free_mem()
+    folds_1 = _fit_5fold_probes(F0_1, y_all, s_all)
+    del F0_1; _free_mem()
+    print("  Fitted fixed dt=0 ms 5-fold single-patch probes.", flush=True)
 
     # 2. Pre-score the UNIQUE 500-ms token bank ONCE (16 on-grid + 15 off-grid = 31 total instead of 121 -> 4x faster!)
     on_grid = [0, 50, 100, 150, 200, 250]
@@ -297,21 +313,25 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
     unique_starts_ms = sorted({-d + o for d in all_deltas for o in slide_offs_ms})
     print(f"  Scoring {len(unique_starts_ms)} unique 500-ms single-token positions once with fixed dt=0 probe...", flush=True)
     tok_scores_by_start: dict[int, np.ndarray] = {}
-    for st_ms in unique_starts_ms:
+    for si_u, st_ms in enumerate(unique_starts_ms, start=1):
         Xs1, _, _, _ = _slice_all(st_ms / 1000.0, 0.5)
-        Fs1 = _ext(model_1tok, Xs1, P_all)
+        Fs1 = _ext(Xs1, P_all)
+        del Xs1
         sc = np.zeros(len(y_all), dtype=np.float64)
-        for te, w_t, b_t, mu_t, sd_t in folds_1:
+        for te, w_c, b_c, mu_c, sd_c in folds_1:
             ft = torch.from_numpy(Fs1[te]).to(device)
-            sc[te] = (((ft - mu_t) / sd_t) @ w_t + b_t).cpu().numpy()
+            sc[te] = (((ft - mu_c.to(device)) / sd_c.to(device)) @ w_c.to(device) + b_c.to(device)).cpu().numpy()
+            del ft
         tok_scores_by_start[st_ms] = sc
-        del Xs1, Fs1
+        del Fs1
+        if si_u % 4 == 0:
+            _free_mem()
+            print(f"    scored {si_u}/{len(unique_starts_ms)} unique token positions...", flush=True)
     _free_mem()
 
     # 3. Evaluate FIXED probes ZERO-SHOT across ALL on-grid AND off-grid shifts!
     t_ms_2 = (np.arange(200, dtype=np.float64) + 0.5) * 5.0
     us = sorted(np.unique(s_all))
-    # Subsample 40 balanced trials/sub for fast exact native autograd COM (matches script 08!)
     rng = np.random.default_rng(42)
     grad_idx_set = set()
     for sb in us:
@@ -329,28 +349,31 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
         dt_s = dt_ms / 1000.0
         # (a) Native 2-patch FIXED probe zero-shot AUROC (all trials) + exact autograd COM (40 balanced trials/sub)
         Xd_2, _, _, _ = _slice_all(-dt_s, 1.0)
-        Fd_2 = _ext(model_2tok, Xd_2, P_all)
+        Fd_2 = _ext(Xd_2, P_all)
         pr_nat = np.zeros(len(y_all), dtype=np.float64)
-        for te, w_t, b_t, mu_t, sd_t in folds_2:
+        for te, w_c, b_c, mu_c, sd_c in folds_2:
             ft = torch.from_numpy(Fd_2[te]).to(device)
-            pr_nat[te] = (((ft - mu_t) / sd_t) @ w_t + b_t).cpu().numpy()
-        del Fd_2
+            pr_nat[te] = (((ft - mu_c.to(device)) / sd_c.to(device)) @ w_c.to(device) + b_c.to(device)).cpu().numpy()
+            del ft
+        del Fd_2; _free_mem()
 
         sub_coms = {sb: [] for sb in us}
-        for te, w_t, b_t, mu_t, sd_t in folds_2:
+        for te, w_c, b_c, mu_c, sd_c in folds_2:
+            w_t, b_t, mu_t, sd_t = w_c.to(device), b_c.to(device), mu_c.to(device), sd_c.to(device)
             g_te = np.array([ix for ix in te if int(ix) in grad_idx_set], dtype=np.int64)
             for i in range(0, len(g_te), 24):
                 idx = g_te[i : i + 24]
                 xb = torch.from_numpy(Xd_2[idx]).to(device).requires_grad_(True)
                 pb = torch.from_numpy(P_all[idx]).to(device)
-                tk = model_2tok(x=xb, channel_positions=pb).reshape(len(idx), -1)
+                tk = ub_model(x=xb, channel_positions=pb).reshape(len(idx), -1)
                 lg = ((tk - mu_t) / sd_t) @ w_t + b_t
                 gr = torch.autograd.grad(lg.sum(), xb)[0].detach().cpu().numpy()
                 env2 = np.mean(gr ** 2, axis=1)
                 coms = (env2 @ t_ms_2) / (env2.sum(axis=1) + 1e-12)
                 for sb, cm in zip(s_all[idx], coms):
                     sub_coms[str(sb)].append(float(cm))
-        del Xd_2
+            del w_t, b_t, mu_t, sd_t
+        del Xd_2; _free_mem()
 
         nat_subs = np.array([float(roc_auc_score(y_all[s_all == sb], pr_nat[s_all == sb])) for sb in us])
         nat_auc_by_dt[dt_ms] = float(nat_subs.mean())
@@ -399,7 +422,7 @@ def _run_fixed_probe_n2pc_f8d(device: torch.device) -> dict[str, Any]:
     t_250_lse, p_250_lse = stats.ttest_rel(sym_lse_sub_by_dt[250], nat_sub_by_dt[250])
     t_225_lse, p_225_lse = stats.ttest_rel(sym_lse_sub_by_dt[225], nat_sub_by_dt[225])
 
-    del model_2tok, model_1tok, cont_data; _free_mem()
+    del ub_model, cont_data; _free_mem()
     return {
         "protocol": "FIXED dt=0 ms 5-fold cross-subject probes evaluated ZERO-SHOT across on-grid & off-grid shifts (0/40 UB-seen EOG-regressed N2pc; class-symmetric signed LSE/Max pooling for bilateral Left/Right N2pc)",
         "zero_shot_auroc_native": {str(d): nat_auc_by_dt[d] for d in all_deltas},
