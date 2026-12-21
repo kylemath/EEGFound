@@ -38,6 +38,8 @@ FM_SPECS: dict[str, dict[str, Any]] = {
     "luna_huge_rand": {"family": "luna", "filename": "LUNA_huge.safetensors", "random_init": True, "kwargs": {"patch_size": 40, "embed_dim": 128, "num_heads": 2, "depth": 24, "num_queries": 8}, "sfreq": 256.0, "l_freq": 0.1, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "window_zscore", "clamp": None},
     "cbramod": {"family": "cbramod", "sfreq": 200.0, "l_freq": 0.3, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "scale_100uv", "clamp": None},
     "labram": {"family": "labram", "sfreq": 200.0, "l_freq": 0.1, "h_freq": 75.0, "notch": [50.0, 60.0], "scaler": "scale_100uv", "clamp": None},
+    "mind_eeg_large": {"family": "mind_eeg", "repo": "OrangeJuicy/mind-eeg", "filename": "mind-large.safetensors", "variant": "large", "sfreq": 200.0, "l_freq": 0.5, "h_freq": 99.5, "notch": [50.0, 60.0], "scaler": "standard", "clamp": 15.0},
+    "mind_eeg_large_rand": {"family": "mind_eeg", "repo": "OrangeJuicy/mind-eeg", "filename": "mind-large.safetensors", "variant": "large", "random_init": True, "sfreq": 200.0, "l_freq": 0.5, "h_freq": 99.5, "notch": [50.0, 60.0], "scaler": "standard", "clamp": 15.0},
 }
 
 
@@ -112,6 +114,8 @@ def _context_patch_geometry(
         patch_dur_s = 0.5
     elif family == "luna":
         patch_dur_s = float(spec["kwargs"]["patch_size"]) / float(spec["sfreq"])
+    elif family == "mind_eeg":
+        patch_dur_s = 0.9  # 1.0 s patch (200 samples), 0.1 s overlap -> 0.9 s stride (180 samples)
     else:  # reve, cbramod, labram (all 1.0 s patches)
         patch_dur_s = 1.0
     p0 = int(np.floor(((context_sec - duration) / 2.0 + 1e-9) / patch_dur_s))
@@ -261,6 +265,12 @@ def _build_fm_model(
             n_times=n_times,
             use_mean_pooling=False,
         )
+    elif family == "mind_eeg":
+        from huggingface_hub import hf_hub_download
+        from benchmark.mind_eeg import MIND
+
+        ckpt_path = hf_hub_download(repo_id=spec["repo"], filename=spec["filename"])
+        model = MIND.from_pretrained(ckpt_path, variant=spec["variant"])
     else:
         raise ValueError(f"Unknown family: {family}")
 
@@ -348,6 +358,8 @@ def extract_fm_features(
         eff_bs = min(batch_size, 8 if family in ("ub", "cbramod", "labram") else 4)
     elif model_key in ("reve_large", "reve_large_rand") and n_chans * (n_times // 200) > 64:
         eff_bs = min(batch_size, 12)
+    elif model_key in ("mind_eeg_large", "mind_eeg_large_rand"):
+        eff_bs = min(batch_size, 12)
     elif model_key in ("luna_huge", "luna_huge_rand"):
         eff_bs = min(batch_size, 16)
     else:
@@ -365,6 +377,7 @@ def extract_fm_features(
     t_inf0 = time.perf_counter()
     mean_chunks = []
     struct_chunks = []
+    cls_chunks = []
     token_chunks = []
 
     with torch.no_grad():
@@ -471,6 +484,36 @@ def extract_fm_features(
                         dim=1,
                     )
 
+            elif family == "mind_eeg":
+                if xb.shape[-1] < 200:
+                    xb = torch.nn.functional.pad(xb, (0, 200 - xb.shape[-1]))
+                mind_ch_names = [c.rstrip(".") for c in ch_names]
+                toks = model(xb, mind_ch_names)  # (B, C * n_patches, D)
+                n_patches = (xb.shape[-1] - 200) // 180 + 1
+                toks_4d = toks.reshape(bs, n_chans, n_patches, -1)
+                if ctx_patch_slice is not None:
+                    p0, p1 = ctx_patch_slice
+                    p0 = max(0, min(p0, toks_4d.shape[2] - 1))
+                    p1 = max(p0 + 1, min(p1, toks_4d.shape[2]))
+                    toks_4d = toks_4d[:, :, p0:p1, :]
+                feat_mean = toks_4d.mean(dim=(1, 2))
+                n_tp = toks_4d.shape[2]
+                if n_chans <= 32 and n_tp <= 2:
+                    feat_struct = toks_4d.reshape(bs, -1)
+                else:
+                    feat_struct = torch.cat(
+                        [toks_4d.mean(dim=2).reshape(bs, -1), toks_4d.mean(dim=1).reshape(bs, -1)],
+                        dim=1,
+                    )
+                if return_tokens_for_attn:
+                    token_chunks.append(toks_4d.reshape(bs, -1, toks_4d.shape[-1]).float().cpu().numpy())
+                # Also compute native pretrained cls_query_token attention-pooled vector
+                flat_toks = toks_4d.reshape(bs, -1, toks_4d.shape[-1])
+                q = model.cls_query_token.expand(bs, -1, -1)
+                scores = torch.matmul(q, flat_toks.transpose(-1, -2)) / (model.embed_dim ** 0.5)
+                feat_cls = torch.matmul(torch.softmax(scores, dim=-1), flat_toks).squeeze(1)
+                cls_chunks.append(feat_cls.float().cpu().numpy())
+
             mean_chunks.append(feat_mean.float().cpu().numpy())
             struct_chunks.append(feat_struct.float().cpu().numpy())
             if device.type == "mps" and ((i // eff_bs) % 40 == 39):
@@ -500,6 +543,8 @@ def extract_fm_features(
         "inference_s": inference_s,
         "ms_per_trial": 1000.0 * inference_s / max(1, n_trials),
     }
+    if cls_chunks:
+        res["X_cls"] = np.concatenate(cls_chunks, axis=0).astype(np.float32)
     if return_tokens_for_attn and token_chunks:
         res["tokens"] = np.concatenate(token_chunks, axis=0).astype(np.float16)
     return res

@@ -193,3 +193,15 @@ Based on these verified results, projecting a single output decision node or int
 | [05\_skeptical\_audit\_and\_uncertainty.py](file:///Users/fulkanjou/EEGFound/inverse_projection/05_skeptical_audit_and_uncertainty.py) | Independent 5-part skeptical audit (static scan, raw-BIDS fresh reproduction, 50× permutation null, 15-seed random/spectrum-matched subtraction controls, `GroupNorm` IG singularity proof & fix) + real per-participant `N = 8`, 5-seed, and 500-bootstrap uncertainty engine $\rightarrow$ [05\_uncertainty\_and\_audit.json](file:///Users/fulkanjou/EEGFound/inverse_projection/results/05_uncertainty_and_audit.json). |
 | [04\_make\_figures.py](file:///Users/fulkanjou/EEGFound/inverse_projection/04_make_figures.py) | Generates all 5 publication-grade figures with real empirical error bars & individual participant overlays (300 DPI `.png` + Ghostscript PDF 1.7 `.pdf`). |
 | **Figures 1–5** | [fig1\_three\_domain\_decision\_projection.png](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig1_three_domain_decision_projection.png) ([PDF](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig1_three_domain_decision_projection.pdf)), [fig2\_filter\_vs\_pattern\_causal\_alignment.png](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig2_filter_vs_pattern_causal_alignment.png) ([PDF](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig2_filter_vs_pattern_causal_alignment.pdf)), [fig3\_reinjection\_and\_variance\_decomposition.png](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig3_reinjection_and_variance_decomposition.png) ([PDF](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig3_reinjection_and_variance_decomposition.pdf)), [fig4\_superposition\_sae\_vs\_decision\_and\_nonstationarity.png](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig4_superposition_sae_vs_decision_and_nonstationarity.png) ([PDF](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig4_superposition_sae_vs_decision_and_nonstationarity.pdf)), [fig5\_cross\_architecture\_feasibility\_atlas.png](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig5_cross_architecture_feasibility_atlas.png) ([PDF](file:///Users/fulkanjou/EEGFound/inverse_projection/figures/fig5_cross_architecture_feasibility_atlas.pdf)). |
+
+
+---
+
+## Addendum: MIND-EEG-Large (108.2M, 800,000 h) 3-Domain Inverse Projection ($N = 40$ P3)
+
+Computed via 5-fold cross-subject Ridge back-projection (`funnel_revamp/results/mind_eeg_stage4_v1.json`):
+
+- **FM → Temporal ERP $R^2$:** `0.565`
+- **FM → Spatial Topography $R^2$:** `0.587`
+- **FM → Spectral PSD $R^2$:** `0.682` (strongest preserved classical domain)
+- **Classical (Temporal + Spatial + Spectral) → FM Invertibility $R^2$:** `0.384` (`61.6%` nonlinear residual — matching Universal-Brain `38.1%` and REVE-Large `39.1%` almost identically despite 800,000 h of pretraining).

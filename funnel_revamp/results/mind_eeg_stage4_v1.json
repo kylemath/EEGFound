@@ -1,0 +1,1370 @@
+{
+  "model": "mind_eeg_large",
+  "weight_spectrum": {
+    "median_csn_alpha": 3.5163565985799847,
+    "mean_csn_alpha": 3.6166661993818683,
+    "n_matrices": 90,
+    "matrices": [
+      {
+        "name": "encoder.transformer.layers.0.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 1.482004980678908,
+        "csn_ks": 0.062379193305969194,
+        "eff_rank": 63.53732681274414,
+        "stable_rank": 9.629683494567871
+      },
+      {
+        "name": "encoder.transformer.layers.0.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.1578993199378296,
+        "csn_ks": 0.05752604264839023,
+        "eff_rank": 155.98724365234375,
+        "stable_rank": 8.8015718460083
+      },
+      {
+        "name": "encoder.transformer.layers.0.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 2.664990848526629,
+        "csn_ks": 0.045293839265268754,
+        "eff_rank": 238.10939025878906,
+        "stable_rank": 18.15538215637207
+      },
+      {
+        "name": "encoder.transformer.layers.0.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 2.3469184328837507,
+        "csn_ks": 0.03159939107440768,
+        "eff_rank": 185.9095458984375,
+        "stable_rank": 11.270896911621094
+      },
+      {
+        "name": "encoder.transformer.layers.1.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 1.359957591273596,
+        "csn_ks": 0.09110867407010947,
+        "eff_rank": 100.54881286621094,
+        "stable_rank": 14.554948806762695
+      },
+      {
+        "name": "encoder.transformer.layers.1.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.3339892217229217,
+        "csn_ks": 0.03809204555693124,
+        "eff_rank": 206.85516357421875,
+        "stable_rank": 14.740158081054688
+      },
+      {
+        "name": "encoder.transformer.layers.1.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 2.6945734484702717,
+        "csn_ks": 0.05272637784870626,
+        "eff_rank": 234.2657470703125,
+        "stable_rank": 17.173786163330078
+      },
+      {
+        "name": "encoder.transformer.layers.1.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 2.769940534803057,
+        "csn_ks": 0.026810706251918726,
+        "eff_rank": 284.9728088378906,
+        "stable_rank": 19.672239303588867
+      },
+      {
+        "name": "encoder.transformer.layers.2.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 2.350628271004875,
+        "csn_ks": 0.031460992906285457,
+        "eff_rank": 94.40751647949219,
+        "stable_rank": 3.774099349975586
+      },
+      {
+        "name": "encoder.transformer.layers.2.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.9538420488222727,
+        "csn_ks": 0.061696929931640665,
+        "eff_rank": 222.0747833251953,
+        "stable_rank": 44.14447784423828
+      },
+      {
+        "name": "encoder.transformer.layers.2.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 2.9400079965869494,
+        "csn_ks": 0.05722550443700847,
+        "eff_rank": 308.802001953125,
+        "stable_rank": 23.50014305114746
+      },
+      {
+        "name": "encoder.transformer.layers.2.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 2.887238527210523,
+        "csn_ks": 0.01913033367751482,
+        "eff_rank": 312.8387756347656,
+        "stable_rank": 29.13573455810547
+      },
+      {
+        "name": "encoder.transformer.layers.3.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.275688073560418,
+        "csn_ks": 0.044957333140903,
+        "eff_rank": 270.95391845703125,
+        "stable_rank": 15.87589168548584
+      },
+      {
+        "name": "encoder.transformer.layers.3.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.717390016036038,
+        "csn_ks": 0.05479471413594372,
+        "eff_rank": 242.9401397705078,
+        "stable_rank": 61.46294021606445
+      },
+      {
+        "name": "encoder.transformer.layers.3.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.134243103692246,
+        "csn_ks": 0.04350572565327521,
+        "eff_rank": 361.109130859375,
+        "stable_rank": 33.997318267822266
+      },
+      {
+        "name": "encoder.transformer.layers.3.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.200892219966348,
+        "csn_ks": 0.022630976695640403,
+        "eff_rank": 331.70196533203125,
+        "stable_rank": 35.93037414550781
+      },
+      {
+        "name": "encoder.transformer.layers.4.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.421520931230541,
+        "csn_ks": 0.03626595568238644,
+        "eff_rank": 281.9032287597656,
+        "stable_rank": 42.39274215698242
+      },
+      {
+        "name": "encoder.transformer.layers.4.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.624533935376386,
+        "csn_ks": 0.060262871755136005,
+        "eff_rank": 244.14437866210938,
+        "stable_rank": 51.90821075439453
+      },
+      {
+        "name": "encoder.transformer.layers.4.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.1898896208551433,
+        "csn_ks": 0.048038003444671684,
+        "eff_rank": 387.6042175292969,
+        "stable_rank": 34.01387405395508
+      },
+      {
+        "name": "encoder.transformer.layers.4.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.1983216364371305,
+        "csn_ks": 0.033554297227125884,
+        "eff_rank": 316.3108215332031,
+        "stable_rank": 40.489830017089844
+      },
+      {
+        "name": "encoder.transformer.layers.5.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 2.9522790403244166,
+        "csn_ks": 0.03240046578068889,
+        "eff_rank": 301.7572326660156,
+        "stable_rank": 37.444114685058594
+      },
+      {
+        "name": "encoder.transformer.layers.5.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.096608789899399,
+        "csn_ks": 0.04416023282443776,
+        "eff_rank": 262.8716125488281,
+        "stable_rank": 82.16177368164062
+      },
+      {
+        "name": "encoder.transformer.layers.5.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.335032010655739,
+        "csn_ks": 0.02216570671290563,
+        "eff_rank": 385.8081970214844,
+        "stable_rank": 40.638004302978516
+      },
+      {
+        "name": "encoder.transformer.layers.5.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.7636003084838743,
+        "csn_ks": 0.041064354089590194,
+        "eff_rank": 333.5216064453125,
+        "stable_rank": 54.59392166137695
+      },
+      {
+        "name": "encoder.transformer.layers.6.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 2.4089755595129594,
+        "csn_ks": 0.01844831516868195,
+        "eff_rank": 283.3740234375,
+        "stable_rank": 32.740875244140625
+      },
+      {
+        "name": "encoder.transformer.layers.6.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.5651504096879023,
+        "csn_ks": 0.038039414033497865,
+        "eff_rank": 332.0776672363281,
+        "stable_rank": 68.40850830078125
+      },
+      {
+        "name": "encoder.transformer.layers.6.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.1322545662462096,
+        "csn_ks": 0.01928427846808184,
+        "eff_rank": 386.43511962890625,
+        "stable_rank": 47.39668273925781
+      },
+      {
+        "name": "encoder.transformer.layers.6.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.4732994966254807,
+        "csn_ks": 0.028779236996760105,
+        "eff_rank": 351.4710693359375,
+        "stable_rank": 43.80317306518555
+      },
+      {
+        "name": "encoder.transformer.layers.7.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 2.991449516116438,
+        "csn_ks": 0.024998810447630304,
+        "eff_rank": 354.4005126953125,
+        "stable_rank": 55.045677185058594
+      },
+      {
+        "name": "encoder.transformer.layers.7.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.157852599123104,
+        "csn_ks": 0.055714045252118816,
+        "eff_rank": 259.0235900878906,
+        "stable_rank": 66.92227172851562
+      },
+      {
+        "name": "encoder.transformer.layers.7.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.4514892285986942,
+        "csn_ks": 0.043980399174476714,
+        "eff_rank": 382.7702331542969,
+        "stable_rank": 49.120338439941406
+      },
+      {
+        "name": "encoder.transformer.layers.7.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.2668738457917077,
+        "csn_ks": 0.04262861648163241,
+        "eff_rank": 331.8954772949219,
+        "stable_rank": 51.159950256347656
+      },
+      {
+        "name": "encoder.transformer.layers.8.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.1412131003703303,
+        "csn_ks": 0.024223506450653076,
+        "eff_rank": 323.0608215332031,
+        "stable_rank": 54.532833099365234
+      },
+      {
+        "name": "encoder.transformer.layers.8.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.530028484416291,
+        "csn_ks": 0.07350718975067139,
+        "eff_rank": 261.59918212890625,
+        "stable_rank": 74.05647277832031
+      },
+      {
+        "name": "encoder.transformer.layers.8.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.5184635945737237,
+        "csn_ks": 0.025557082090804872,
+        "eff_rank": 386.6629638671875,
+        "stable_rank": 66.25296020507812
+      },
+      {
+        "name": "encoder.transformer.layers.8.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.8553835185251657,
+        "csn_ks": 0.02938467264175415,
+        "eff_rank": 336.8556213378906,
+        "stable_rank": 59.116641998291016
+      },
+      {
+        "name": "encoder.transformer.layers.9.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 2.63474694356157,
+        "csn_ks": 0.040177819181661134,
+        "eff_rank": 301.4447326660156,
+        "stable_rank": 52.4215087890625
+      },
+      {
+        "name": "encoder.transformer.layers.9.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.426414807729927,
+        "csn_ks": 0.046274781227111816,
+        "eff_rank": 266.7891540527344,
+        "stable_rank": 66.84073638916016
+      },
+      {
+        "name": "encoder.transformer.layers.9.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.153700427134339,
+        "csn_ks": 0.019760561089555706,
+        "eff_rank": 365.5912780761719,
+        "stable_rank": 35.51199722290039
+      },
+      {
+        "name": "encoder.transformer.layers.9.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.884626300001797,
+        "csn_ks": 0.06433752269455884,
+        "eff_rank": 358.0130615234375,
+        "stable_rank": 79.52607727050781
+      },
+      {
+        "name": "encoder.transformer.layers.10.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.908458779356754,
+        "csn_ks": 0.02127659574468085,
+        "eff_rank": 354.63818359375,
+        "stable_rank": 53.792388916015625
+      },
+      {
+        "name": "encoder.transformer.layers.10.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 5.9138003346859165,
+        "csn_ks": 0.0930015768323626,
+        "eff_rank": 275.6668395996094,
+        "stable_rank": 82.78681182861328
+      },
+      {
+        "name": "encoder.transformer.layers.10.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.2307305231735217,
+        "csn_ks": 0.02238204611672301,
+        "eff_rank": 353.1602478027344,
+        "stable_rank": 50.19015121459961
+      },
+      {
+        "name": "encoder.transformer.layers.10.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.482169742342369,
+        "csn_ks": 0.05878644763377677,
+        "eff_rank": 358.0069274902344,
+        "stable_rank": 77.00932312011719
+      },
+      {
+        "name": "encoder.transformer.layers.11.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.3547690470750386,
+        "csn_ks": 0.01837235689163208,
+        "eff_rank": 344.3250427246094,
+        "stable_rank": 53.1281623840332
+      },
+      {
+        "name": "encoder.transformer.layers.11.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 5.3968312053850465,
+        "csn_ks": 0.08614619572957355,
+        "eff_rank": 284.0203552246094,
+        "stable_rank": 86.81182098388672
+      },
+      {
+        "name": "encoder.transformer.layers.11.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.266456284448287,
+        "csn_ks": 0.04043201396339813,
+        "eff_rank": 336.76470947265625,
+        "stable_rank": 57.62165069580078
+      },
+      {
+        "name": "encoder.transformer.layers.11.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.094174956493624,
+        "csn_ks": 0.04697441203253605,
+        "eff_rank": 332.80242919921875,
+        "stable_rank": 69.9761962890625
+      },
+      {
+        "name": "encoder.transformer.layers.12.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.4037125464123634,
+        "csn_ks": 0.027735352516174316,
+        "eff_rank": 322.57501220703125,
+        "stable_rank": 52.90481185913086
+      },
+      {
+        "name": "encoder.transformer.layers.12.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.7611051464657765,
+        "csn_ks": 0.09772724269041377,
+        "eff_rank": 257.3639831542969,
+        "stable_rank": 85.87876892089844
+      },
+      {
+        "name": "encoder.transformer.layers.12.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.4179902964561775,
+        "csn_ks": 0.04013290166854855,
+        "eff_rank": 316.42169189453125,
+        "stable_rank": 34.916072845458984
+      },
+      {
+        "name": "encoder.transformer.layers.12.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.67631314290961,
+        "csn_ks": 0.05998648000213336,
+        "eff_rank": 353.1412353515625,
+        "stable_rank": 69.73149108886719
+      },
+      {
+        "name": "encoder.transformer.layers.13.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.2112663615205905,
+        "csn_ks": 0.03945204221977383,
+        "eff_rank": 321.75128173828125,
+        "stable_rank": 50.6140251159668
+      },
+      {
+        "name": "encoder.transformer.layers.13.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.43673019218074,
+        "csn_ks": 0.05060447887940844,
+        "eff_rank": 277.3954162597656,
+        "stable_rank": 60.01599884033203
+      },
+      {
+        "name": "encoder.transformer.layers.13.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.9494541597496897,
+        "csn_ks": 0.04833765463395556,
+        "eff_rank": 326.1468811035156,
+        "stable_rank": 48.161502838134766
+      },
+      {
+        "name": "encoder.transformer.layers.13.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.202474475211691,
+        "csn_ks": 0.037387288752056325,
+        "eff_rank": 319.00927734375,
+        "stable_rank": 69.26358032226562
+      },
+      {
+        "name": "encoder.transformer.layers.14.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.1795161806505643,
+        "csn_ks": 0.035325879400426696,
+        "eff_rank": 321.2140197753906,
+        "stable_rank": 55.33075714111328
+      },
+      {
+        "name": "encoder.transformer.layers.14.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.2277077183565535,
+        "csn_ks": 0.055092152527400406,
+        "eff_rank": 249.4270477294922,
+        "stable_rank": 36.573551177978516
+      },
+      {
+        "name": "encoder.transformer.layers.14.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.7636084285466116,
+        "csn_ks": 0.04698281961938611,
+        "eff_rank": 326.0202941894531,
+        "stable_rank": 51.1722412109375
+      },
+      {
+        "name": "encoder.transformer.layers.14.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.402382217628422,
+        "csn_ks": 0.05287256565960968,
+        "eff_rank": 318.6527404785156,
+        "stable_rank": 70.05583190917969
+      },
+      {
+        "name": "encoder.transformer.layers.15.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.514725249388927,
+        "csn_ks": 0.029037718115181743,
+        "eff_rank": 331.91302490234375,
+        "stable_rank": 55.432861328125
+      },
+      {
+        "name": "encoder.transformer.layers.15.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.348895439636423,
+        "csn_ks": 0.06534121433893841,
+        "eff_rank": 266.79071044921875,
+        "stable_rank": 42.55355453491211
+      },
+      {
+        "name": "encoder.transformer.layers.15.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.7377288177548422,
+        "csn_ks": 0.03808360657793408,
+        "eff_rank": 341.65362548828125,
+        "stable_rank": 51.5510368347168
+      },
+      {
+        "name": "encoder.transformer.layers.15.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.920400498677653,
+        "csn_ks": 0.06487097788830193,
+        "eff_rank": 341.3412780761719,
+        "stable_rank": 84.14067077636719
+      },
+      {
+        "name": "encoder.transformer.layers.16.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.4091628861486907,
+        "csn_ks": 0.03834076722462976,
+        "eff_rank": 335.8780517578125,
+        "stable_rank": 44.96074295043945
+      },
+      {
+        "name": "encoder.transformer.layers.16.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 5.150245841479336,
+        "csn_ks": 0.11995419936302382,
+        "eff_rank": 259.32574462890625,
+        "stable_rank": 86.24899291992188
+      },
+      {
+        "name": "encoder.transformer.layers.16.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.791920658068806,
+        "csn_ks": 0.04396139967198276,
+        "eff_rank": 358.6077880859375,
+        "stable_rank": 48.259796142578125
+      },
+      {
+        "name": "encoder.transformer.layers.16.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.211484927395015,
+        "csn_ks": 0.0706943558223212,
+        "eff_rank": 347.7166748046875,
+        "stable_rank": 87.38385009765625
+      },
+      {
+        "name": "encoder.transformer.layers.17.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.114262976110192,
+        "csn_ks": 0.02767387656278386,
+        "eff_rank": 326.353759765625,
+        "stable_rank": 49.03418731689453
+      },
+      {
+        "name": "encoder.transformer.layers.17.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.6173433902115706,
+        "csn_ks": 0.05753638063158306,
+        "eff_rank": 246.38821411132812,
+        "stable_rank": 59.697391510009766
+      },
+      {
+        "name": "encoder.transformer.layers.17.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.705734779646857,
+        "csn_ks": 0.035817376538819,
+        "eff_rank": 358.5293273925781,
+        "stable_rank": 40.624168395996094
+      },
+      {
+        "name": "encoder.transformer.layers.17.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.12030924765506,
+        "csn_ks": 0.05017974717276441,
+        "eff_rank": 341.4759521484375,
+        "stable_rank": 60.654747009277344
+      },
+      {
+        "name": "encoder.transformer.layers.18.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.0077588293311646,
+        "csn_ks": 0.03168123960494995,
+        "eff_rank": 344.2961730957031,
+        "stable_rank": 58.645328521728516
+      },
+      {
+        "name": "encoder.transformer.layers.18.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 2.890136051746334,
+        "csn_ks": 0.04952681064605713,
+        "eff_rank": 223.77749633789062,
+        "stable_rank": 50.66484451293945
+      },
+      {
+        "name": "encoder.transformer.layers.18.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 4.175077606738579,
+        "csn_ks": 0.029252645817208767,
+        "eff_rank": 387.53271484375,
+        "stable_rank": 56.5472297668457
+      },
+      {
+        "name": "encoder.transformer.layers.18.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.525403701167681,
+        "csn_ks": 0.05791048074172711,
+        "eff_rank": 347.87255859375,
+        "stable_rank": 95.39484405517578
+      },
+      {
+        "name": "encoder.transformer.layers.19.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.5179879477710427,
+        "csn_ks": 0.02094225932474003,
+        "eff_rank": 353.22271728515625,
+        "stable_rank": 47.61640167236328
+      },
+      {
+        "name": "encoder.transformer.layers.19.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 3.132425930224601,
+        "csn_ks": 0.07870146171333864,
+        "eff_rank": 276.2476501464844,
+        "stable_rank": 79.89201354980469
+      },
+      {
+        "name": "encoder.transformer.layers.19.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 4.175279647259981,
+        "csn_ks": 0.024912144456590957,
+        "eff_rank": 389.3562316894531,
+        "stable_rank": 59.642337799072266
+      },
+      {
+        "name": "encoder.transformer.layers.19.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.700340715291973,
+        "csn_ks": 0.036189899444580065,
+        "eff_rank": 316.83990478515625,
+        "stable_rank": 59.74993133544922
+      },
+      {
+        "name": "encoder.transformer.layers.20.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.530218979041559,
+        "csn_ks": 0.026086506389436215,
+        "eff_rank": 370.5106506347656,
+        "stable_rank": 56.047489166259766
+      },
+      {
+        "name": "encoder.transformer.layers.20.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 6.7155764828365,
+        "csn_ks": 0.07567870616912842,
+        "eff_rank": 272.95654296875,
+        "stable_rank": 84.9999771118164
+      },
+      {
+        "name": "encoder.transformer.layers.20.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.790081767285069,
+        "csn_ks": 0.02272059455994635,
+        "eff_rank": 375.1366882324219,
+        "stable_rank": 53.99732971191406
+      },
+      {
+        "name": "encoder.transformer.layers.20.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 3.9730047836461146,
+        "csn_ks": 0.06331992149353027,
+        "eff_rank": 326.5997314453125,
+        "stable_rank": 91.50473022460938
+      },
+      {
+        "name": "encoder.transformer.layers.21.0.to_qkv.weight",
+        "shape": [
+          1920,
+          640
+        ],
+        "csn_alpha": 3.037602768018548,
+        "csn_ks": 0.04682454608735587,
+        "eff_rank": 317.6286315917969,
+        "stable_rank": 40.037776947021484
+      },
+      {
+        "name": "encoder.transformer.layers.21.0.to_out.weight",
+        "shape": [
+          640,
+          640
+        ],
+        "csn_alpha": 4.590748542755297,
+        "csn_ks": 0.06545436382293701,
+        "eff_rank": 253.7269744873047,
+        "stable_rank": 62.648529052734375
+      },
+      {
+        "name": "encoder.transformer.layers.21.1.net.1.weight",
+        "shape": [
+          3404,
+          640
+        ],
+        "csn_alpha": 3.3115142474654484,
+        "csn_ks": 0.024143667033549088,
+        "eff_rank": 362.1055908203125,
+        "stable_rank": 60.57569885253906
+      },
+      {
+        "name": "encoder.transformer.layers.21.1.net.3.weight",
+        "shape": [
+          640,
+          1702
+        ],
+        "csn_alpha": 4.210248357675841,
+        "csn_ks": 0.0661122008245818,
+        "eff_rank": 269.06964111328125,
+        "stable_rank": 64.64021301269531
+      },
+      {
+        "name": "encoder.to_patch_embedding.0.weight",
+        "shape": [
+          640,
+          200
+        ],
+        "csn_alpha": 5.130041372061367,
+        "csn_ks": 0.04954258380112819,
+        "eff_rank": 189.12185668945312,
+        "stable_rank": 66.3411865234375
+      },
+      {
+        "name": "encoder.geometry_encoder.net.2.weight",
+        "shape": [
+          640,
+          128
+        ],
+        "csn_alpha": 1.7207304563733836,
+        "csn_ks": 0.026739500603585875,
+        "eff_rank": 36.698974609375,
+        "stable_rank": 6.856420040130615
+      }
+    ]
+  },
+  "first_layer_fft": {
+    "freqs_hz": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0,
+      16.0,
+      17.0,
+      18.0,
+      19.0,
+      20.0,
+      21.0,
+      22.0,
+      23.0,
+      24.0,
+      25.0,
+      26.0,
+      27.0,
+      28.0,
+      29.0,
+      30.0,
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0,
+      41.0,
+      42.0,
+      43.0,
+      44.0,
+      45.0,
+      46.0,
+      47.0,
+      48.0,
+      49.0,
+      50.0,
+      51.0,
+      52.0,
+      53.0,
+      54.0,
+      55.0,
+      56.0,
+      57.0,
+      58.0,
+      59.0,
+      60.0,
+      61.0,
+      62.0,
+      63.0,
+      64.0,
+      65.0,
+      66.0,
+      67.0,
+      68.0,
+      69.0,
+      70.0,
+      71.0,
+      72.0,
+      73.0,
+      74.0,
+      75.0,
+      76.0,
+      77.0,
+      78.0,
+      79.0,
+      80.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      88.0,
+      89.0,
+      90.0,
+      91.0,
+      92.0,
+      93.0,
+      94.0,
+      95.0,
+      96.0,
+      97.0,
+      98.0,
+      99.0,
+      100.0
+    ],
+    "mean_power": [
+      0.5371391177177429,
+      0.523526132106781,
+      0.7121785283088684,
+      0.9051186442375183,
+      1.1092002391815186,
+      1.277943730354309,
+      1.3882372379302979,
+      1.444008708000183,
+      1.6074222326278687,
+      1.6412461996078491,
+      1.6644575595855713,
+      1.691253423690796,
+      1.6968777179718018,
+      1.7813838720321655,
+      1.7987167835235596,
+      1.763059377670288,
+      1.3970825672149658,
+      1.8853957653045654,
+      1.7923542261123657,
+      1.9443385601043701,
+      1.32096266746521,
+      1.9589431285858154,
+      1.6786067485809326,
+      1.6673387289047241,
+      1.5638058185577393,
+      1.549028754234314,
+      1.5100836753845215,
+      1.4391206502914429,
+      1.3724302053451538,
+      1.492655873298645,
+      1.3431549072265625,
+      1.3756744861602783,
+      1.3016164302825928,
+      1.8416540622711182,
+      1.468567132949829,
+      1.3381218910217285,
+      1.327646017074585,
+      1.3265118598937988,
+      1.2992973327636719,
+      1.440329670906067,
+      1.3344348669052124,
+      1.2897436618804932,
+      1.2970420122146606,
+      1.37253999710083,
+      1.916943907737732,
+      1.3456122875213623,
+      1.25746750831604,
+      1.2749066352844238,
+      1.2074424028396606,
+      1.335578203201294,
+      1.4857910871505737,
+      1.2243605852127075,
+      1.217882752418518,
+      1.230431318283081,
+      1.1946187019348145,
+      1.196173906326294,
+      1.1940513849258423,
+      1.200360655784607,
+      1.2449384927749634,
+      1.4554283618927002,
+      1.2415128946304321,
+      1.3538243770599365,
+      1.1708180904388428,
+      1.1424981355667114,
+      1.135631799697876,
+      1.2028284072875977,
+      1.3590365648269653,
+      1.5310581922531128,
+      1.2946268320083618,
+      1.2567741870880127,
+      1.2347915172576904,
+      1.2430039644241333,
+      1.2777926921844482,
+      1.3297494649887085,
+      1.3633135557174683,
+      1.5816848278045654,
+      1.3411881923675537,
+      1.5782694816589355,
+      1.405393362045288,
+      1.3840317726135254,
+      1.30840265750885,
+      1.314571738243103,
+      1.377715826034546,
+      1.5465075969696045,
+      1.306270718574524,
+      1.3421249389648438,
+      1.353300929069519,
+      1.3434929847717285,
+      1.2668980360031128,
+      1.3630826473236084,
+      1.3769208192825317,
+      1.3731474876403809,
+      1.1882309913635254,
+      1.3966128826141357,
+      1.3750808238983154,
+      1.3982528448104858,
+      1.4023630619049072,
+      1.4208266735076904,
+      1.4189202785491943,
+      1.4418137073516846,
+      1.515484094619751
+    ],
+    "band_power_fractions": {
+      "delta_0.5_4": 0.015382467769086361,
+      "theta_4_8": 0.03750290721654892,
+      "alpha_8_13": 0.05964706093072891,
+      "beta_13_30": 0.20057998597621918,
+      "gamma_30_99": 0.6759984493255615
+    }
+  },
+  "layer_trajectory": [
+    {
+      "layer": 0,
+      "cross_auroc": 0.6896015625,
+      "pz_erp_r2": 0.22552354982908906,
+      "veog_r2": 0.06409926222680817
+    },
+    {
+      "layer": 1,
+      "cross_auroc": 0.69603125,
+      "pz_erp_r2": 0.22549408882223998,
+      "veog_r2": 0.3844305283022381
+    },
+    {
+      "layer": 2,
+      "cross_auroc": 0.7045234375,
+      "pz_erp_r2": 0.18333401666171123,
+      "veog_r2": -0.004671747747246657
+    },
+    {
+      "layer": 3,
+      "cross_auroc": 0.7149687499999999,
+      "pz_erp_r2": 0.23872023233416328,
+      "veog_r2": -0.12516510764629318
+    },
+    {
+      "layer": 4,
+      "cross_auroc": 0.741375,
+      "pz_erp_r2": 0.246899614334245,
+      "veog_r2": 0.34288779687258
+    },
+    {
+      "layer": 5,
+      "cross_auroc": 0.74333203125,
+      "pz_erp_r2": 0.2504221821474596,
+      "veog_r2": 0.3500443745839008
+    },
+    {
+      "layer": 6,
+      "cross_auroc": 0.7443554687499999,
+      "pz_erp_r2": 0.24839173230744083,
+      "veog_r2": 0.3790891234368623
+    },
+    {
+      "layer": 7,
+      "cross_auroc": 0.75081640625,
+      "pz_erp_r2": 0.23091103320145967,
+      "veog_r2": 0.41881395817380795
+    },
+    {
+      "layer": 8,
+      "cross_auroc": 0.75087109375,
+      "pz_erp_r2": 0.2702510957605304,
+      "veog_r2": 0.43797895915447116
+    },
+    {
+      "layer": 9,
+      "cross_auroc": 0.7507304687499999,
+      "pz_erp_r2": 0.2862523156411182,
+      "veog_r2": 0.4249062269542858
+    },
+    {
+      "layer": 10,
+      "cross_auroc": 0.7544570312500001,
+      "pz_erp_r2": 0.25098545277549267,
+      "veog_r2": 0.4466103981241013
+    },
+    {
+      "layer": 11,
+      "cross_auroc": 0.76243359375,
+      "pz_erp_r2": 0.32325226003080787,
+      "veog_r2": 0.4463617457283302
+    },
+    {
+      "layer": 12,
+      "cross_auroc": 0.76466015625,
+      "pz_erp_r2": 0.32588952334589827,
+      "veog_r2": 0.4387917340910299
+    },
+    {
+      "layer": 13,
+      "cross_auroc": 0.7642226562500001,
+      "pz_erp_r2": 0.3254007889798719,
+      "veog_r2": 0.4652204565178456
+    },
+    {
+      "layer": 14,
+      "cross_auroc": 0.7610234375,
+      "pz_erp_r2": 0.32371693518271405,
+      "veog_r2": 0.47387138112809624
+    },
+    {
+      "layer": 15,
+      "cross_auroc": 0.76613671875,
+      "pz_erp_r2": 0.3440711683686478,
+      "veog_r2": 0.4902332530280411
+    },
+    {
+      "layer": 16,
+      "cross_auroc": 0.765296875,
+      "pz_erp_r2": 0.33559792314363357,
+      "veog_r2": 0.4844470592743968
+    },
+    {
+      "layer": 17,
+      "cross_auroc": 0.7639921875,
+      "pz_erp_r2": 0.348714848474427,
+      "veog_r2": 0.4788481992337691
+    },
+    {
+      "layer": 18,
+      "cross_auroc": 0.76462109375,
+      "pz_erp_r2": 0.3363643130476818,
+      "veog_r2": 0.4570554870584268
+    },
+    {
+      "layer": 19,
+      "cross_auroc": 0.7555,
+      "pz_erp_r2": 0.3251748940441316,
+      "veog_r2": 0.44086122447622267
+    },
+    {
+      "layer": 20,
+      "cross_auroc": 0.75380859375,
+      "pz_erp_r2": 0.3084409801930301,
+      "veog_r2": 0.41721602632923516
+    },
+    {
+      "layer": 21,
+      "cross_auroc": 0.7546328124999999,
+      "pz_erp_r2": 0.3282770917000264,
+      "veog_r2": 0.426784865398145
+    },
+    {
+      "layer": 22,
+      "cross_auroc": 0.75026171875,
+      "pz_erp_r2": 0.3315448067516037,
+      "veog_r2": 0.41276996428792545
+    }
+  ],
+  "cross_model_cka": {
+    "mind_eeg_large_vs_ub_base": 0.40319343061344903,
+    "mind_eeg_large_vs_reve_large": 0.8251898432693768
+  },
+  "inverse_projection_3domain": {
+    "fm_to_temporal_r2": 0.5647832345009169,
+    "fm_to_spatial_r2": 0.5872155633934835,
+    "fm_to_spectral_r2": 0.681796592160137,
+    "classical_explains_fm_r2": 0.38384724485254673,
+    "rank1_subtraction_base_auroc": 0.74969921875,
+    "rank1_subtraction_frozen_after_auroc": 0.749732421875,
+    "rank1_subtraction_retrained_after_auroc": 0.73324609375
+  },
+  "n_params": 108181632,
+  "elapsed_s": 365.66
+}

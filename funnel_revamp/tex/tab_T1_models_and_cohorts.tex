@@ -9,11 +9,12 @@ Model & Venue & Public Checkpoint & Parameters & Patch ($T_{1\mathrm{s}}$) & Nat
 \midrule
 REVE-Large & NeurIPS 2025 & \texttt{brain-bzh/reve-large} & 390.1M & 1000~ms ($T=1$) & 200~Hz, 0.5--95~Hz, $z$-score, $\pm 15$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
 LUNA-Huge & NeurIPS 2025 & \texttt{PulpBio/LUNA} (\texttt{huge}) & 311.8M & 156~ms ($T=7$) & 256~Hz (40 samp), 0.1--75~Hz, window $z$-score & No & No & No & No & No (0\% Overlap) \\
+MIND-EEG-Large & arXiv 2026 & \texttt{OrangeJuicy/mind-eeg} (\texttt{large}, 800k~h) & 108.2M & 1000~ms ($T=1$, stride 900~ms) & 200~Hz, 0.5--99.5~Hz, $z$-score, $\pm 15$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
 Universal-Brain & Meta FAIR 2026 & \texttt{universal-brain-base} & 85.4M & 500~ms ($T=2$) & 200~Hz, 0.1--75~Hz, RobustScaler, $\pm 20$ & No & Yes (32/40; $N=8$ Holdout) & No & Holdout ($N=20$) & No (0\% Overlap) \\
 LaBraM & ICLR 2024 & \texttt{labram-pretrained} & 5.8M & 1000~ms ($T=1$) & 200~Hz, 0.1--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & Yes$^*$ & No (0\% Overlap) \\
 CBraMod & ICLR 2025 & \texttt{cbramod-pretrained} & 4.9M & 1000~ms ($T=1$) & 200~Hz, 0.3--75~Hz, $\div 100~\mu\text{V}$ & No & No & No & No & No (0\% Overlap) \\
 \bottomrule
-\multicolumn{11}{@{}p{1.22\textwidth}@{}}{\footnotesize $^*$PhysioNet EEGBCI was included in REVE-Large and LaBraM pretraining corpora without published participant-level holdout splits; motor-imagery analyses in Figure~\ref{fig:funnel_f4}D therefore restrict primary holdout claims to overlap-free encoders and Universal-Brain's documented $N = \MIHoldoutNSubs$ strictly unseen holdout cohort.}
+\multicolumn{11}{@{}p{1.22\textwidth}@{}}{\footnotesize $^*$PhysioNet EEGBCI was included in REVE-Large, LaBraM, and MIND-EEG-Large (via OpenNeuro \texttt{ds004362}, Table~9 of Chen et al., 2026; 109 participants, 48.5~h) pretraining corpora without published participant-level holdout splits; motor-imagery analyses in Figure~\ref{fig:funnel_f4}D therefore restrict primary holdout claims to overlap-free encoders and Universal-Brain's documented $N = \MIHoldoutNSubs$ strictly unseen holdout cohort.}
 \end{tabular}%
 }
 \end{table}

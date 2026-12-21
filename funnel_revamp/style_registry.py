@@ -146,6 +146,14 @@ MODELS: dict[str, ModelStyle] = {
         marker="X",
         linestyle="-",
     ),
+    "mind_eeg_large": ModelStyle(
+        key="mind_eeg_large",
+        full_name="MIND-EEG-Large",
+        multiline_name="MIND-EEG-\nLarge",
+        color="#1B7F3A",
+        marker="+",
+        linestyle="-",
+    ),
     "eog_confound": ModelStyle(
         key="eog_confound",
         full_name="Bipolar Electrooculogram",

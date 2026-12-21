@@ -188,6 +188,7 @@ EEGNet (Matched 0.1--75~Hz) & 0.778 $\pm$ 0.014 & 0.720 $\pm$ 0.015 & 0.747 $\pm
 Universal-Brain (85.4M) & 0.819 $\pm$ 0.013 & 0.720 $\pm$ 0.014 & 0.759 $\pm$ 0.053 & 0.954 $\pm$ 0.012 & 0.874 $\pm$ 0.029 & 0.604 $\pm$ 0.013 & 0.770 $\pm$ 0.026 \\
 REVE-Large (390.1M) & 0.795 $\pm$ 0.014 & 0.712 $\pm$ 0.013 & 0.733 $\pm$ 0.047 & 0.951 $\pm$ 0.015 & 0.871 $\pm$ 0.029 & 0.608 $\pm$ 0.014 & 0.752 $\pm$ 0.023 \\
 LUNA-Huge (311.8M) & 0.774 $\pm$ 0.013 & 0.642 $\pm$ 0.011 & 0.701 $\pm$ 0.049 & 0.920 $\pm$ 0.018 & 0.730 $\pm$ 0.025 & 0.584 $\pm$ 0.012 & 0.694 $\pm$ 0.022 \\
+MIND-EEG-Large (108.2M, 800k~h) & 0.795 $\pm$ 0.013 & 0.702 $\pm$ 0.014 & 0.729 $\pm$ 0.051 & 0.940 $\pm$ 0.015 & 0.854 $\pm$ 0.029 & 0.603 $\pm$ 0.013 & 0.733 $\pm$ 0.024 \\
 CBraMod (4.9M) & 0.730 $\pm$ 0.015 & 0.664 $\pm$ 0.012 & 0.668 $\pm$ 0.038 & 0.898 $\pm$ 0.017 & 0.779 $\pm$ 0.027 & 0.585 $\pm$ 0.009 & 0.721 $\pm$ 0.026 \\
 LaBraM (5.8M) & 0.648 $\pm$ 0.012 & 0.608 $\pm$ 0.008 & 0.637 $\pm$ 0.038 & 0.856 $\pm$ 0.018 & 0.720 $\pm$ 0.021 & 0.546 $\pm$ 0.010 & 0.632 $\pm$ 0.030 \\
 \midrule
@@ -204,6 +205,7 @@ EEGNet (Canonical 0.1--30~Hz) & \multicolumn{2}{c}{0.793 $\pm$ 0.018} & 0.957 $\
 EEGNet (Matched 0.1--75~Hz) & \multicolumn{2}{c}{0.820 $\pm$ 0.016} & 0.951 $\pm$ 0.007 & 0.883 $\pm$ 0.011 & 0.623 $\pm$ 0.009 & \multicolumn{2}{c}{0.769 $\pm$ 0.014} \\
 REVE-Large (390.1M) & \multicolumn{2}{c}{0.810 $\pm$ 0.016} & 0.952 $\pm$ 0.007 & 0.898 $\pm$ 0.009 & 0.604 $\pm$ 0.006 & \multicolumn{2}{c}{0.769 $\pm$ 0.012} \\
 LUNA-Huge (311.8M) & \multicolumn{2}{c}{0.766 $\pm$ 0.018} & 0.917 $\pm$ 0.010 & 0.752 $\pm$ 0.010 & 0.590 $\pm$ 0.007 & \multicolumn{2}{c}{0.743 $\pm$ 0.013} \\
+MIND-EEG-Large (108.2M, 800k~h) & \multicolumn{2}{c}{0.786 $\pm$ 0.016} & 0.946 $\pm$ 0.007 & 0.885 $\pm$ 0.010 & 0.602 $\pm$ 0.006 & \multicolumn{2}{c}{0.757 $\pm$ 0.011} \\
 CBraMod (4.9M) & \multicolumn{2}{c}{0.736 $\pm$ 0.014} & 0.911 $\pm$ 0.009 & 0.808 $\pm$ 0.010 & 0.577 $\pm$ 0.005 & \multicolumn{2}{c}{0.746 $\pm$ 0.011} \\
 LaBraM (5.8M) & \multicolumn{2}{c}{0.692 $\pm$ 0.015} & 0.868 $\pm$ 0.012 & 0.739 $\pm$ 0.010 & 0.551 $\pm$ 0.004 & \multicolumn{2}{c}{0.661 $\pm$ 0.011} \\
 \bottomrule
@@ -272,7 +274,7 @@ N2pc & Canonical MVPA (LDA) & 0.672 & 0.693 & 0.687 & 0.704 \\
 \toprule
 Control Suite ($N = 40$ P3) & Experimental Condition & Linear+PSD & Rec.\ xDAWN & Universal-Brain & Comparator FM \\
 \midrule
-Multi-Patch $8.0\text{~s}$ Context & $1.0\text{~s}$ ($T=1/2$) $\rightarrow$ $8.0\text{~s}$ ($T=8/16$) Event Patch & 0.787 ($1.0\text{~s}$) & 0.769 ($1.0\text{~s}$) & 0.819 $\rightarrow$ 0.824 & CBraMod: 0.730 $\rightarrow$ 0.739; LaBraM: 0.648 $\rightarrow$ 0.678 \\
+Multi-Patch $8.0\text{~s}$ Context & $1.0\text{~s}$ ($T=1/2$) $\rightarrow$ $8.0\text{~s}$ ($T=8/16$) Event Patch & 0.787 ($1.0\text{~s}$) & 0.769 ($1.0\text{~s}$) & 0.819 $\rightarrow$ 0.824 & CBraMod: 0.730 $\rightarrow$ 0.739; LaBraM: 0.648 $\rightarrow$ 0.678; MIND-EEG: 0.795 $\rightarrow$ 0.808 \\
 Additive $1/f$ Pink Noise & $+6$~dB $1/f$ Pink Noise & 0.580 & 0.561 & 0.554 & REVE-Large: 0.550 \\
 Additive $1/f$ Pink Noise & $0$~dB $1/f$ Pink Noise & 0.536 & 0.528 & 0.512 & REVE-Large: 0.504 \\
 Additive $1/f$ Pink Noise & $-6$~dB $1/f$ Pink Noise & 0.506 & 0.496 & 0.506 & REVE-Large: 0.505 \\
@@ -303,6 +305,7 @@ EEGNet Matched (0.1--75~Hz, MPS$^\dagger$) & zero-pretrain & $\sim 2.6$~K & 47.9
 \texttt{facebook/universal-brain-base} & \texttt{dacd78fe5461a9} & 85.4M & 44.4 & 21.8 [2.73] & 166.7 & 232.9 & 367.4 \\
 \texttt{brain-bzh/reve-large} & \texttt{317531c7b8e6d9} & 390.1M & 32.6 & 38.9 [4.87] & 142.3 & 213.8 & 428.5 \\
 \texttt{PulpBio/LUNA} & \texttt{999c1af0fd6fbf} & 311.8M & 40.3 & 21.2 [2.65] & 43.4 & 104.9 & 366.6 \\
+\texttt{OrangeJuicy/mind-eeg} (\texttt{large}) & \texttt{dc02c9be036120} & 108.2M & 37.9 & 9.6 [1.20] & -- & -- & -- \\
 \texttt{braindecode/cbramod-pretrained} & \texttt{f97752d786867c} & 4.9M & 33.0 & 1.1 [0.14] & 49.0 & 83.2 & 206.8 \\
 \texttt{braindecode/labram-pretrained} & \texttt{c644177b77f70f} & 5.8M & 39.5 & 1.0 [0.13] & 56.4 & 96.8 & 221.4 \\
 \bottomrule
@@ -324,12 +327,16 @@ Paradigm & Condition & Model & Mean-Pool & Frozen AP ($Q=1$) & Frozen AP ($Q=4$)
 \midrule
 P3 & Raw EEG & Universal-Brain & 0.762 & 0.778 & 0.773 & 0.819 & 0.789 \\
 P3 & Raw EEG & REVE-Large & 0.767 & 0.762 & 0.751 & 0.795 & 0.742 \\
+P3 & Raw EEG & MIND-EEG-Large & 0.750 & 0.747 (\texttt{cls}: 0.748) & -- & 0.795 & -- \\
 P3 & EOG-Regressed & Universal-Brain & 0.762 & 0.784 & 0.778 & 0.821 & -- \\
 P3 & EOG-Regressed & REVE-Large & 0.769 & 0.757 & 0.755 & 0.802 & -- \\
+P3 & EOG-Regressed & MIND-EEG-Large & 0.757 & \texttt{cls}: 0.750 & -- & 0.809 & 0.758 \\
 N2pc & Raw EEG & Universal-Brain & 0.585 & 0.674 & 0.710 & 0.720 & 0.717 \\
 N2pc & Raw EEG & REVE-Large & 0.630 & 0.680 & 0.686 & 0.712 & 0.664 \\
+N2pc & Raw EEG & MIND-EEG-Large & 0.570 & 0.661 (\texttt{cls}: 0.589) & -- & 0.702 & -- \\
 N2pc & EOG-Regressed & Universal-Brain & 0.573 & 0.652 & 0.655 & 0.678 & 0.663 \\
 N2pc & EOG-Regressed & REVE-Large & 0.604 & 0.644 & 0.638 & 0.666 & -- \\
+N2pc & EOG-Regressed & MIND-EEG-Large & 0.559 & \texttt{cls}: 0.560 & -- & 0.651 & 0.617 \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{Panel B: LaBraM and CBraMod Amplitude Scaling Quantiles and \emph{P3} Frozen Probing} (30/30 Channels Mapped, 0 CLS Collisions)} \\
 \midrule
@@ -364,6 +371,7 @@ Recentered xDAWN & Cross AUROC & 0.609 & 0.648 & 0.689 & 0.721 & 0.747 & 0.769 \
 EEGNet (Matched) & Cross AUROC & 0.571 & 0.639 & 0.652 & 0.716 & 0.755 & 0.777 \\
 Universal-Brain & Cross AUROC & 0.679 & 0.709 & 0.750 & 0.777 & 0.801 & 0.819 \\
 REVE-Large & Cross AUROC & 0.646 & 0.680 & 0.729 & 0.759 & 0.780 & 0.795 \\
+MIND-EEG-Large (800k~h) & Cross AUROC & -- & 0.669 & 0.699 & 0.747 & 0.766 & 0.775 \\
 CBraMod & Cross AUROC & 0.582 & 0.597 & 0.642 & 0.678 & 0.702 & 0.730 \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{Panel B: Within-Subject Few-Trial Calibration Curve on Unseen \emph{P3}} ($K_{\text{train}} \in \{10, 20, 40, 80, 160\}$ Trials/Participant)} \\
@@ -390,6 +398,7 @@ In-Domain g.USBamp ($N_{\text{train}}=2$) & 16-Ch BNCI2014\_009 Cross & 0.763 & 
 In-Domain g.USBamp ($N_{\text{train}}=9$) & 16-Ch BNCI2014\_009 Cross & 0.843 & 0.894 & 0.888 & 0.901 & 0.898 & 0.838 \\
 Disjoint $15\text{-ch} \rightarrow 15\text{-ch}$ (P3) & Montage $A \rightarrow B$ (0 Shared Ch) & Naive: 0.669 & 3D Spline: 0.766 & 3D Spline: 0.761 & MNI-8Reg: \textbf{0.782} & MNI-8Reg: 0.758 & AP($Q=4$): 0.761 \\
 Disjoint $15\text{-ch} \rightarrow 15\text{-ch}$ (P3) & Montage $B \rightarrow A$ (0 Shared Ch) & Naive: 0.695 & 3D Spline: 0.764 & 3D Spline: 0.749 & MNI-8Reg: \textbf{0.779} & MNI-8Reg: 0.760 & AP($Q=4$): 0.754 \\
+\multicolumn{8}{@{}p{1.08\textwidth}@{}}{\footnotesize Note: On BNCI2014\_009, MIND-EEG-Large (108.2M, 800k~h) reproduces the same reference-polarity inversion under unreferenced $1.0\text{-s}$ zero-shot transfer (\BNCIZeroUnrefMINDEEG\ $\rightarrow$ \BNCIZeroCARMINDEEG\ under CAR, \texttt{cls\_query\_token}), achieves \BNCIGUSBampLOOMINDEEG\ in-domain LOO ($N_{\text{train}}=9$), and reaches \DisjointMontageMINDEEG\ on zero-interpolation disjoint $15\text{-ch}$ $A \rightarrow B$ \emph{P3} transfer ($X_{\mathrm{mean}}$).} \\
 \bottomrule
 \end{tabular}%
 }
@@ -398,7 +407,7 @@ Disjoint $15\text{-ch} \rightarrow 15\text{-ch}$ (P3) & Montage $B \rightarrow A
 \section*{Table S9: Imbalanced Precision--Recall, Nested-Platt Calibration, and Stratified EEGBCI}
 \begin{table}[h!]
 \centering
-\caption{\textbf{Panel A: Precision--Recall and Fold-Internal Platt Calibration on Imbalanced ERP CORE Tasks. Panel B: Complete PhysioNet EEGBCI Benchmark ($N = 20$ Unseen Holdout / $N = 103$ Valid Cohort).} Note that full-cohort $N = 103$ columns in Panel~B include in-corpus participants for Universal-Brain ($83/103$), REVE-Large$^*$, and LaBraM$^*$; overlap-free claims rest exclusively on the unseen $N = 20$ holdout split (and zero-overlap LUNA-Huge/CBraMod).}
+\caption{\textbf{Panel A: Precision--Recall and Fold-Internal Platt Calibration on Imbalanced ERP CORE Tasks. Panel B: Complete PhysioNet EEGBCI Benchmark ($N = 20$ Unseen Holdout / $N = 103$ Valid Cohort).} Note that full-cohort $N = 103$ columns in Panel~B include in-corpus participants for Universal-Brain ($83/103$), REVE-Large$^*$, LaBraM$^*$, and MIND-EEG-Large$^*$ (via OpenNeuro \texttt{ds004362} in Table~9 of Chen et al., 2026); overlap-free claims rest exclusively on the unseen $N = 20$ holdout split (and zero-overlap LUNA-Huge/CBraMod).}
 \label{tab:s9_calibration_eegbci}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
@@ -440,6 +449,7 @@ LUNA-Huge (311.8M) & Zero overlap & \multicolumn{2}{c}{0.887 / 0.837} & \multico
 CBraMod (4.9M, Frozen) & Zero overlap & \multicolumn{2}{c}{0.904 / 0.869} & \multicolumn{2}{c}{0.545 / 0.609} & 0.839 / 0.794 & 0.676 / 0.697 \\
 CBraMod LP-FT (4.9M, Adapted) & Zero overlap & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{--} & 0.925 / 0.893 & 0.714 / 0.747 \\
 REVE-Large$^*$ (390.1M) & In corpus$^*$ & \multicolumn{2}{c}{0.883 / 0.850} & \multicolumn{2}{c}{0.651 / 0.683} & 0.837 / 0.798 & 0.654 / 0.688 \\
+MIND-EEG-Large$^*$ (108.2M, 800k~h) & In corpus$^*$ (\texttt{ds004362}) & \multicolumn{2}{c}{0.937 / 0.900} & \multicolumn{2}{c}{--} & -- & 0.684 / 0.717 (LP-FT: 0.668) \\
 LaBraM$^*$ (5.8M) & In corpus$^*$ & \multicolumn{2}{c}{0.738 / 0.735} & \multicolumn{2}{c}{0.572 / 0.591} & 0.630 / 0.640 & 0.640 / 0.665 \\
 \bottomrule
 \end{tabular}%
@@ -448,7 +458,7 @@ LaBraM$^*$ (5.8M) & In corpus$^*$ & \multicolumn{2}{c}{0.738 / 0.735} & \multico
 
 \clearpage
 \section*{Table S10: Consolidated Full-$N=40$ White-Box Controls, Erasure, Adaptation, and Sub-Patch Audits}
-Summary of the five-fold out-of-fold ($N = 40$) white-box, erasure, adaptation, and sub-patch stride controls across all five open-weight foundation models (REVE-Large true width $D = 1216$; \emph{MMN} stride strictly on the zero-overlap $N = 8$ holdout; complete LUNA-Huge and LaBraM Stage-3 diagnostics in Table~S18).
+Summary of the five-fold out-of-fold ($N = 40$) white-box, erasure, adaptation, and sub-patch stride controls across all six open-weight foundation models (REVE-Large true width $D = 1216$; MIND-EEG-Large $D = 640$, 800k~h; \emph{MMN} stride strictly on the zero-overlap $N = 8$ holdout; complete LUNA-Huge, LaBraM, and MIND-EEG-Large Stage-3 diagnostics in Table~S18).
 \input{../funnel_revamp/tex/tab_T4_whitebox_and_controls.tex}
 
 \clearpage
@@ -572,7 +582,7 @@ Slide-50ms AUROC (Off-Grid) & 399.9 & 428.7 & 456.3 & 478.9 & 500.8 & -- (\textb
 \section*{Table S16: Uniform Railed-Channel Guard, Motor-Imagery Token Pooling ($X_{\mathrm{mean}}$ vs.\ $X_{\mathrm{struct}}$), and Uniform $8.0\text{-s}$ Context Slicing}
 \begin{table}[h!]
 \centering
-\caption{\textbf{Batch A Fairness and Robustness Audits: Shared $>500~\mu\text{V}$ Railed Guard, \emph{EEGBCI} 21-Ch Raw/CSD Pooling \& LaBraM $60\text{-Hz}$ Notch, and Exact $0\text{-ms}$-Aligned $8.0\text{-s}$ Context Slicing Across All Five Foundation Models.} Panel~A confirms that moving the exact $0.1\text{-Hz}$ high-passed spherical-spline guard into \texttt{benchmark/eeg\_data.py} preserves Stage-1 \emph{P3} and \emph{N2pc} ($N = 40$) rankings ($\Delta \le 0.006$). Panel~B ($N = 20$ unseen holdout, 5-fold within-holdout CV) demonstrates that global average pooling ($X_{\mathrm{mean}}$) discards substantial motor-imagery information across every encoder (e.g., CBraMod $+0.226$ on raw, $+0.103$ on CSD). Panel~C aligns every model's $8.0\text{-s}$ context window to exact $0.000\text{-s}$ integer patch boundaries (\texttt{ub\_base}: offset $3.5\text{~s}$, patches $[7, 9)$; \texttt{reve\_large}/\texttt{cbramod}/\texttt{labram}: offset $3.0\text{~s}$, patch $[3, 4)$; \texttt{luna\_huge}: offset $3.4375\text{~s}$, patches $[22, 29)$): four of five models gain modestly on \emph{P3} ($+0.002$ to $+0.031$) and stay flat-to-positive on \emph{N2pc} ($-0.001$ to $+0.013$), while only LUNA-Huge dips slightly ($-0.020$ / $-0.003$) due to $8\text{-s}$ window-level $z$-scoring; crucially, short $1.0\text{-s}$ evaluation does not alter the five-model hierarchy.}
+\caption{\textbf{Batch A Fairness and Robustness Audits: Shared $>500~\mu\text{V}$ Railed Guard, \emph{EEGBCI} 21-Ch Raw/CSD Pooling \& LaBraM $60\text{-Hz}$ Notch, and Exact $0\text{-ms}$-Aligned $8.0\text{-s}$ Context Slicing Across All Six Foundation Models.} Panel~A confirms that moving the exact $0.1\text{-Hz}$ high-passed spherical-spline guard into \texttt{benchmark/eeg\_data.py} preserves Stage-1 \emph{P3} and \emph{N2pc} ($N = 40$) rankings ($\Delta \le 0.006$). Panel~B ($N = 20$ unseen holdout, 5-fold within-holdout CV) demonstrates that global average pooling ($X_{\mathrm{mean}}$) discards substantial motor-imagery information across every encoder (e.g., CBraMod $+0.226$ on raw, $+0.103$ on CSD). Panel~C aligns every model's $8.0\text{-s}$ context window to exact $0.000\text{-s}$ integer patch boundaries (\texttt{ub\_base}: offset $3.5\text{~s}$, patches $[7, 9)$; \texttt{reve\_large}/\texttt{cbramod}/\texttt{labram}: offset $3.0\text{~s}$, patch $[3, 4)$; \texttt{mind\_eeg\_large}: $0.9\text{-s}$ stride aligned; \texttt{luna\_huge}: offset $3.4375\text{~s}$, patches $[22, 29)$): five of six models gain modestly on \emph{P3} ($+0.002$ to $+0.031$) and stay flat-to-positive on \emph{N2pc} ($-0.001$ to $+0.013$), while only LUNA-Huge dips slightly ($-0.020$ / $-0.003$) due to $8\text{-s}$ window-level $z$-scoring; crucially, short $1.0\text{-s}$ evaluation does not alter the six-model hierarchy.}
 \label{tab:s16_batchA}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -597,6 +607,7 @@ Task & UB-Base $[7,9)$ & REVE-Large $[3,4)$ & LUNA-Huge $[22,29)$ & CBraMod $[3,
 \midrule
 \emph{P3} ($1\text{~s} \rightarrow 8\text{~s}$) & $0.819 \rightarrow \mathbf{0.824}$ ($+0.005$) & $0.795 \rightarrow \mathbf{0.798}$ ($+0.002$) & $0.773 \rightarrow 0.753$ ($-0.020$) & $0.728 \rightarrow \mathbf{0.740}$ ($+0.012$) & $0.646 \rightarrow \mathbf{0.678}$ ($+0.031$) & 4/5 improve; rank unchanged \\
 \emph{N2pc} ($1\text{~s} \rightarrow 8\text{~s}$) & $0.719 \rightarrow \mathbf{0.723}$ ($+0.004$) & $0.710 \rightarrow 0.709$ ($-0.001$) & $0.636 \rightarrow 0.633$ ($-0.003$) & $0.667 \rightarrow \mathbf{0.670}$ ($+0.003$) & $0.609 \rightarrow \mathbf{0.622}$ ($+0.013$) & Modest gains; rank unchanged \\
+\multicolumn{7}{@{}p{1.08\textwidth}@{}}{\footnotesize Note: Under identical $>500~\mu\text{V}$ railed-channel guarding, MIND-EEG-Large (108.2M, 800k~h) scores $0.795 \pm 0.013$ on \emph{P3} ($4\text{~s} / 8\text{~s}$ aligned context: $0.803 / 0.808$, $+0.012$) and $0.702 \pm 0.014$ on \emph{N2pc}, confirming that the 6-model ranking is unchanged.} \\
 \bottomrule
 \end{tabular}%
 }
@@ -626,7 +637,7 @@ Task & Encoder & Default AP (Untuned) & Tuned AP (3-Seed Inner-CV) & $\Delta$ (T
 \end{table}
 
 \clearpage
-\section*{Table S18: Complete Five-Model Stage-3 Gap-Fill --- LUNA-Huge \& LaBraM \emph{F5A/C/D}, Full UB Stem, and Random-Init Biometrics}
+\section*{Table S18: Complete Six-Model Stage-3 Gap-Fill --- LUNA-Huge, LaBraM \& MIND-EEG-Large \emph{F5A/C/D}, Full UB Stem, and Random-Init Biometrics}
 \begin{table}[h!]
 \centering
 \caption{\textbf{Batch C Stage-3 Completion ($N = 40$, Railed-Guarded \emph{P3}): First-Layer Spectral Imprints, Small-Signal Full 4-Stage Universal-Brain Stem Transfer, Layerwise Depth Trajectories, Exact 2-D LEACE/INLP Erasure, Anisotropy, and Real-MNI 3-Seed Random-Init Biometric Persistence.} In Panel~A, LUNA-Huge \emph{amplifies} DC/delta ($1.56\times / 1.58\times$), explaining its chance performance on $8\text{--}30\text{-Hz}$ CSD motor imagery, while LaBraM suppresses delta ($0.61\times$), notches $60\text{-Hz}$ ($0.62\times$), and spikes high gamma ($2.39\times$). Measuring small-signal perturbation sensitivity ($\epsilon = 0.05$, 4 phases) atop 400 real \emph{P3} EEG patches---so \texttt{GroupNorm}'s denominator is fixed by broadband EEG rather than an isolated tone---confirms that Universal-Brain's complete 4-stage \texttt{Conv1d}$\rightarrow$\texttt{GroupNorm}$\rightarrow$\texttt{GELU}$\rightarrow$\texttt{Linear} stem still strongly attenuates $1\text{-Hz}$ delta ($1\text{-Hz}/20\text{-Hz} = 0.424$, tracking \texttt{L0 Conv1d}'s $0.364$). In Panel~B, LaBraM exhibits severe top-block masked-reconstruction compression (Block~5 peak $0.699 \rightarrow$ Block~12 $0.631$, $-0.068$), while LUNA-Huge peaks at Block~17 ($0.710 \rightarrow 0.697$). In Panel~C, exact Theorem-1 rank-2 $[\mathrm{VEOG}, \mathrm{HEOG}]$ LEACE ($\|\mathrm{Cov}_{\mathrm{tr}}\| \le 1.0 \times 10^{-5}$) nulls source-fold VEOG decodability ($R^2 = -0.052$) at $99.5\text{--}100.2\%$ \emph{P3} retention on both LUNA-Huge and LaBraM, whereas 2-D Ridge-INLP degrades \emph{P3} retention down to $82.3\text{--}93.7\%$. In Panel~D, full parameter resets (\texttt{\_reset\_weights\_randomly}) with true MNI coordinates retain $37.3\text{--}54.2\%$ 40-way Subject-ID accuracy (chance $2.5\%$).}
@@ -640,11 +651,13 @@ Encoder (Layer) & DC / Delta & Theta & Alpha & Beta & Notch 50 / 60~Hz & Gamma H
 \midrule
 LUNA-Huge (\texttt{proj\_in.0}, 256~Hz) & \textbf{1.56 / 1.58} & 1.50 & 1.25 & 0.99 & 0.94 / 0.74 & 1.20 \\
 LaBraM (\texttt{conv1}, 200~Hz) & 0.57 / 0.61 & 0.71 & 0.84 & 1.07 & 1.06 / 0.62 & \textbf{2.39} \\
+MIND-EEG-Large (\texttt{patch\_embed}, power \%) & 1.5\% (delta) & 3.8\% & 6.0\% & 20.1\% & -- & \textbf{67.6\%} (30--99.5~Hz) \\
 \midrule
 \multicolumn{7}{@{}l}{\textbf{Panel B: Layerwise \emph{P3} Depth Trajectories (\emph{F5C}, $N = 40$ Mean-Pooled Ridge, 5-Fold Cross-Participant AUROC)}} \\
 \midrule
 LUNA-Huge (24 blocks) & B1: 0.633 & B3: 0.650 & B9: 0.695 & B13: 0.703 & \textbf{B17: 0.710} & B23/24: 0.697 / 0.697 \\
 LaBraM (12 blocks) & B1: 0.685 & B3: 0.697 & \textbf{B5: 0.699} & B7: 0.696 & B9: 0.666 & B11/12: 0.643 / 0.631 \\
+MIND-EEG-Large (22 blocks, 800k~h) & B1: 0.696 & B4: 0.741 & B8: 0.751 & B12: 0.765 & \textbf{B15: 0.766} & B21/22: 0.755 / 0.750 \\
 \midrule
 \multicolumn{7}{@{}l}{\textbf{Panel C: Five-Fold Exact 2-D LEACE vs.\ 2-D INLP Erasure \& Cosine Anisotropy (Pooled $N = 40$ \emph{P3}; VEOG $R^2$ [P3 Ret.\ \%])}} \\
 \midrule
@@ -652,12 +665,14 @@ Encoder (Dim, Aniso.) & Base VEOG $R^2$ & Exact LEACE ($r{=}2$) & Base $\rightar
 \midrule
 LUNA-Huge (1024-D, 0.898) & $+0.735$ & $\mathbf{-0.052}$ [100.2\%] & $0.694 \rightarrow 0.695$ & $+0.497$ [97.7\%] & $-0.034$ [88.4\%] & $-0.052$ [82.3\%] \\
 LaBraM (200-D, 0.692) & $+0.723$ & $\mathbf{-0.052}$ [99.5\%] & $0.630 \rightarrow 0.629$ & $+0.042$ [93.3\%] & $-0.052$ [92.4\%] & $-0.052$ [93.7\%] \\
+MIND-EEG-Large (640-D, $\alpha{=}3.52$) & $+0.413$ & $+0.173$ (adv.\ $-0.049$) & $0.750 \rightarrow 0.752$ & -- & $0.000$ [87.7\%] & -- (adv.\ $-0.020$) \\
 \midrule
 \multicolumn{7}{@{}l}{\textbf{Panel D: 40-Way Biometric Subject-ID Persistence (K-m8; Real MNI Coords \& Full Parameter Reset, Chance $= 0.025$)}} \\
 \midrule
 Metric & \multicolumn{2}{c}{LUNA-Huge (311.8M)} & \multicolumn{2}{c}{LaBraM (5.8M)} & \multicolumn{2}{c}{CBraMod (4.9M)} \\
 \midrule
 Pretrained / 3-Seed Random Init & \multicolumn{2}{c}{0.747 / $0.542 \pm 0.013$} & \multicolumn{2}{c}{0.763 / $0.373 \pm 0.016$} & \multicolumn{2}{c}{0.704 / $0.494 \pm 0.004$} \\
+\multicolumn{7}{@{}p{1.08\textwidth}@{}}{\footnotesize Note: MIND-EEG-Large (108.2M, 800k~h) reaches \textbf{0.979} within-\emph{P3} pretrained vs.\ $0.504 \pm 0.011$ 3-seed random-init, and \textbf{0.744} cross-session \emph{P3}$\rightarrow$\emph{N2pc} pretrained vs.\ $0.155 \pm 0.007$ random-init (chance $= 0.025$).} \\
 \bottomrule
 \end{tabular}%
 }

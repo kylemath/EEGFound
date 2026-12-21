@@ -12,11 +12,11 @@
 
 Self-supervised electroencephalography (EEG) foundation models have scaled from 5M to nearly 400M parameters with broad claims of universal, montage-agnostic representation learning across human electrophysiology. However, clinical pathology leaderboards rarely test the scientific criteria that matter for **human cognitive, affective, and sensorimotor psychophysiology**: single-trial decoding under matched signal conditioning, millisecond temporal precision, dipolar scalp interpretability, sample efficiency across realistic participant and trial budgets, psychometric reliability and construct specificity, and robustness to volume-conducted ocular artifacts.
 
-The goal of **EEGFound** is to provide a reproducible, steelmanned **empirical, mechanistic, and psychometric audit** of the five largest open-weight continuous EEG foundation models against modern zero-pretraining psychophysiological pipelines—replacing all-or-nothing claims with an empirically calibrated division of labor and mandatory benchmark controls.
+The goal of **EEGFound** is to provide a reproducible, steelmanned **empirical, mechanistic, and psychometric audit** of the six largest open-weight continuous EEG foundation models (up to 390M parameters and 800,000 hours of pretraining) against modern zero-pretraining psychophysiological pipelines—replacing all-or-nothing claims with an empirically calibrated division of labor and mandatory benchmark controls.
 
 Specifically, the project investigates four linked research pillars:
 
-1. **Matched Psychophysiological Benchmarking (`benchmark/`, `paper/`):** Compare five open-weight EEG foundation models (under frozen structured spatiotemporal probes, multi-query attentive pooling, and warmup-guarded two-phase fine-tuning/LoRA) against canonical univariate ERPs, baseline-corrected Ledoit–Wolf shrinkage MVPA, unsupervised Riemannian-recentered xDAWN and filter-bank tangent-space classifiers, and compact convolutional networks (`EEGNet`, `ShallowFBCSPNet`) across three public human EEG cohorts with strict pretraining-corpus overlap stratification.
+1. **Matched Psychophysiological Benchmarking (`benchmark/`, `paper_v2/`):** Compare six open-weight EEG foundation models (under frozen structured spatiotemporal probes, multi-query attentive pooling, and warmup-guarded two-phase fine-tuning/LoRA) against canonical univariate ERPs, baseline-corrected Ledoit–Wolf shrinkage MVPA, unsupervised Riemannian-recentered xDAWN and filter-bank tangent-space classifiers, and compact convolutional networks (`EEGNet`, `ShallowFBCSPNet`) across three public human EEG cohorts with strict pretraining-corpus overlap stratification.
 2. **Progressive Four-Stage Funnel & Operational Decision Framework (`funnel_revamp/`):** Consolidate empirical decoding, sample-efficiency crossovers, cross-hardware/disjoint-montage transfer, three-domain neurophysiological signals, white-box controls, and a turnkey zero-overlap laboratory cohort adapter into a unified figure/table storyboard and practical decision guide for human EEG labs.
 3. **White-Box Mechanistic Interpretability (`mech_interp/`):** Look directly inside pretrained input stems, transformer residual streams, attention heads, register tokens, Matryoshka sparse autoencoders (SAEs), MLP transcoders, and multimodal tokenizers to explain *why* EEG foundation models behave as they do (spectral high-pass filtering, heavy-tailed weight spectra, cross-session biometric manifolds, P300-MLP vs. ocular-attention double dissociation, and linear ocular erasure limits).
 4. **Three-Domain "Inverse ICA" Back-Projection Feasibility (`inverse_projection/`):** Test whether single scalar decision nodes and monosemantic SAE latents in nonlinear EEG foundation models can be faithfully projected back onto scalp EEG across **Time** (evoked voltage), **Frequency/Time–Frequency** (induced Morlet ERSP and ITPC), and **Space** (30-channel topographies), verified by closed-loop re-injection and surgical subtraction.
@@ -47,6 +47,7 @@ Specifically, the project investigates four linked research pillars:
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | **REVE-Large** | NeurIPS 2025 | `brain-bzh/reve-large` | 390.1M | 1000 ms ($T=1$) | 0.5–95 Hz, z-score, $\pm 15$ |
 | **LUNA-Huge** | NeurIPS 2025 | `PulpBio/LUNA` (`huge`) | 311.8M | 156 ms ($T=7$) | 0.1–75 Hz, window z-score |
+| **MIND-EEG-Large** | arXiv 2026 | `OrangeJuicy/mind-eeg` (`large`, 800k h) | 108.2M | 1000 ms ($T=1$, stride 900 ms) | 0.5–99.5 Hz, z-score, $\pm 15$ |
 | **Universal-Brain** | Meta FAIR 2026 | `universal-brain-base` | 85.4M | 500 ms ($T=2$) | 0.1–75 Hz, RobustScaler, $\pm 20$ |
 | **LaBraM** | ICLR 2024 | `labram-pretrained` | 5.8M | 1000 ms ($T=1$) | 0.1–75 Hz, $\div 100\;\mu\text{V}$ |
 | **CBraMod** | ICLR 2025 | `cbramod-pretrained` | 4.9M | 1000 ms ($T=1$) | 0.3–75 Hz, $\div 100\;\mu\text{V}$ |
@@ -54,7 +55,7 @@ Specifically, the project investigates four linked research pillars:
 ### Human EEG Datasets
 
 - **ERP CORE** ([Kappenman et al., 2021](https://doi.org/10.18115/D5JW4R)): Complete 40-participant, 7-paradigm compendium (**102,925 trials**, 30 BioSemi ActiveTwo scalp channels + reserved bipolar EOG)—strictly unseen `P3` and `N2pc`, plus overlap-stratified `N170`, `ERN`, `LRP`, `MMN`, and `N400` ($N=8$ strict holdout for `Universal-Brain`, full $N=40$ 5-fold CV for zero-overlap encoders).
-- **BNCI2014_009** ([Aricò et al., 2014](https://doi.org/10.1088/1741-2560/11/3/035008)): 10-participant visual P300 speller cohort (**17,280 trials**) recorded on an independent 16-channel earlobe-referenced g.tec `g.USBamp` amplifier (zero overlap across all five models).
+- **BNCI2014_009** ([Aricò et al., 2014](https://doi.org/10.1088/1741-2560/11/3/035008)): 10-participant visual P300 speller cohort (**17,280 trials**) recorded on an independent 16-channel earlobe-referenced g.tec `g.USBamp` amplifier (zero overlap across all six models).
 - **PhysioNet EEGBCI** ([Schalk et al., 2004](https://physionet.org/content/eegmmidb/)): Complete valid **103-participant** left- vs. right-fist motor imagery archive, stratified onto `Universal-Brain`'s strictly unseen $N=20$ holdout cohort with full-cap broadband vs. 21-channel central motor-strip surface Laplacian (`CSD`) controls.
 - **Custom Laboratory Cohort Adapter (`funnel_revamp/custom_dataset_spec.json`):** Drop-in pipeline for evaluating zero-overlap primary lab recordings (`.set`, `.fif`, `.vhdr`, `.edf`, `.bdf`, `.npz`) alongside the public cohorts.
 
@@ -76,7 +77,7 @@ EEGFound/
 ```
 
 Key entry-point documents inside the repository:
-- Manuscript source & compiled PDF: [paper/main.tex](paper/main.tex), [paper/supplement.tex](paper/supplement.tex)
+- Manuscript source & compiled PDF: [paper_v2/main.tex](paper_v2/main.tex), [paper_v2/supplement.tex](paper_v2/supplement.tex)
 - Mechanistic interpretability report (7 pillars, 11 figures): [mech_interp/REPORT.md](mech_interp/REPORT.md) and [mech_interp/ADVERSARIAL_AUDIT.md](mech_interp/ADVERSARIAL_AUDIT.md)
 - Three-domain inverse-projection feasibility report (5 figures): [inverse_projection/REPORT.md](inverse_projection/REPORT.md)
 - Funnel revamp review guide & runner: [funnel_revamp/run_all.sh](funnel_revamp/run_all.sh)

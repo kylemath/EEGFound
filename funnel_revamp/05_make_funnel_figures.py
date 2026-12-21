@@ -240,6 +240,8 @@ def make_figF1_stage1a_benchmark_and_crossovers() -> None:
     _panel(ax, "A")
 
     ax = axes[0, 1]
+    ms1_p = REVAMP_RES / "mind_eeg_stage1_v1.json"
+    ms1 = _load(ms1_p) if ms1_p.exists() else None
     tasks_order = [
         ("Passive MMN (N = 8)", "MMN_cross"),
         ("N2pc Attention (N = 40)", "N2pc_cross"),
@@ -250,21 +252,31 @@ def make_figF1_stage1a_benchmark_and_crossovers() -> None:
         ("ERN Error Mon. (N = 8)", "ERN_cross"),
     ]
     model_dots = [
-        ("recentered_xdawn", "Recentered_xDAWN", -0.18),
-        ("matched_linear_psd", "Matched_Linear_PSD", -0.06),
-        ("eegnet", "EEGNet_Matched", +0.06),
-        ("reve_large", "FM_reve_large", +0.18),
-        ("universal_brain", "FM_ub_base", +0.30),
+        ("recentered_xdawn", "Recentered_xDAWN", -0.22),
+        ("matched_linear_psd", "Matched_Linear_PSD", -0.11),
+        ("eegnet", "EEGNet_Matched", 0.00),
+        ("reve_large", "FM_reve_large", +0.11),
+        ("mind_eeg_large", "FM_mind_eeg_large", +0.22),
+        ("universal_brain", "FM_ub_base", +0.33),
     ]
     y_labels = ["Primary Author Cohort\n(Integration Slot)"] + [t[0] for t in tasks_order]
     for row_i, (_, tkey) in enumerate(tasks_order, start=1):
         means = t2[tkey]["means"]
         sems = t2[tkey]["sems"]
+        t_short = tkey.split("_")[0]
         for skey, jkey, dy in model_dots:
             st = MODELS[skey]
             lbl = ("EEGNet (Matched 0.1–75 Hz)" if skey == "eegnet" else st.full_name) if row_i == 1 else None
+            if skey == "mind_eeg_large":
+                if ms1 is None:
+                    continue
+                md = ms1["erp_core"][t_short]["mind_eeg_large"]
+                sub_d = md["cross_struct"] if t_short in ("P3", "N2pc") else md["holdout_n8_struct"]
+                m_val, s_val = sub_d["mean_auroc"], sub_d.get("sem_auroc", 0.0)
+            else:
+                m_val, s_val = means[jkey], sems[jkey]
             ax.errorbar(
-                [means[jkey]], [row_i + dy], xerr=[sems[jkey]], fmt=st.marker, color=st.color,
+                [m_val], [row_i + dy], xerr=[s_val], fmt=st.marker, color=st.color,
                 markeredgecolor="#222222", markeredgewidth=0.65, markersize=5.6,
                 elinewidth=0.95, capsize=1.8, label=lbl, zorder=4,
             )
@@ -344,6 +356,15 @@ def make_figF1_stage1a_benchmark_and_crossovers() -> None:
         ax.errorbar(
             n_vals, ys, yerr=es, marker=st.marker, linestyle=st.linestyle, color=st.color,
             linewidth=1.9, markersize=5.5, capsize=2.0, label=lbl,
+        )
+    if ms1 is not None and "fewshot_p3" in ms1:
+        st = MODELS["mind_eeg_large"]
+        m_nvals = [2, 4, 8, 16, 32]
+        m_ys = [ms1["fewshot_p3"][str(nb)]["mean_auroc"] for nb in m_nvals]
+        m_es = [ms1["fewshot_p3"][str(nb)]["std_auroc"] / np.sqrt(5.0) for nb in m_nvals]
+        ax.errorbar(
+            m_nvals, m_ys, yerr=m_es, marker=st.marker, linestyle=st.linestyle, color=st.color,
+            linewidth=1.9, markersize=6.2, capsize=2.0, label=st.full_name,
         )
     ax.set_xscale("log", base=2)
     ax.set_xticks(n_vals)
@@ -910,6 +931,16 @@ def make_figF3_stage2a_erp_timefreq_psychometrics() -> None:
             d["r_sb_mean"] + dx_j, d["partial_r_vs_cleaned_pz"],
             marker=st.marker, s=78, facecolor=fc, edgecolor=st.color, linewidth=1.5, zorder=4, label=lbl,
         )
+    ms2_p = REVAMP_RES / "mind_eeg_stage2_v1.json"
+    if ms2_p.exists():
+        t3m = _load(ms2_p).get("p3_psychometrics_t3_exact")
+        if t3m is not None:
+            st_m = MODELS["mind_eeg_large"]
+            ax.scatter(
+                t3m["r_sb_odd_even"], t3m["partial_r_vs_cleaned_pz_full"],
+                marker=st_m.marker, s=110, color=st_m.color, linewidth=2.2, zorder=5,
+                label=f"{st_m.full_name} (800k h)",
+            )
     ax.axhline(0.0, color="#666666", linestyle=":", linewidth=0.85)
     h_w = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#FFFFFF", markeredgecolor="#333333", markeredgewidth=1.4, markersize=6.0, label="Open Symbol: Within-Participant")
     h_c = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#333333", markeredgecolor="#333333", markersize=6.0, label="Filled Symbol: Cross-Participant")
@@ -1207,7 +1238,7 @@ def make_figF5_stage3_between_five_fms() -> None:
     hd_a, lb_a = ax.get_legend_handles_labels()
     hd_cb, lb_cb = ax_cb.get_legend_handles_labels()
     ax.legend(hd_a + hd_cb, lb_a + lb_cb, loc="upper left", ncol=2, fontsize=5.3)
-    ax.set_title("First-Layer Spectral Imprints (3/5 Encoders; Twin Axis for CBraMod)", loc="left", pad=6)
+    ax.set_title("First-Layer Spectral Imprints (3/6 Encoders; Twin Axis for CBraMod)", loc="left", pad=6)
     _panel(ax, "A")
 
     ax = axes[0, 1]
@@ -1220,32 +1251,54 @@ def make_figF5_stage3_between_five_fms() -> None:
         s6_40[mk] = vd["auroc_mean"]
         s6_ps[f"s6_{mk}"] = vd["per_subject_auroc"]
 
+    ms1_p = REVAMP_RES / "mind_eeg_stage1_v1.json"
+    ms2_p = REVAMP_RES / "mind_eeg_stage2_v1.json"
+    ms4_p = REVAMP_RES / "mind_eeg_stage4_v1.json"
+    ms1 = _load(ms1_p) if ms1_p.exists() else None
+    ms2 = _load(ms2_p) if ms2_p.exists() else None
+    ms4 = _load(ms4_p) if ms4_p.exists() else None
+
     fm_p3 = p3["foundation_models_frozen"]
     fm_specs = [
         ("LUNA-Huge\n(156 ms)", "luna_huge", MODELS["luna_huge"]),
         ("Universal-Brain\n(500 ms)", "ub_base", MODELS["universal_brain"]),
         ("REVE-Large\n(1000 ms)", "reve_large", MODELS["reve_large"]),
+        ("MIND-EEG-Large\n(1000 ms, 800k h)", "mind_eeg_large", MODELS["mind_eeg_large"]),
         ("CBraMod\n(1000 ms)", "cbramod", MODELS["cbramod"]),
         ("LaBraM\n(1000 ms)", "labram", MODELS["labram"]),
     ]
     x_b = np.arange(len(fm_specs))
     for i, (_, mk, st) in enumerate(fm_specs):
-        v_int = fm_p3[mk]["struct_cross_40sub"]["auroc_mean"]
-        se_int = _sem_from_dict(fm_p3[mk]["struct_cross_40sub"].get("per_subject_auroc"))
-        v_rnd = ri_p3[mk]["random_cross_mean"]
-        se_rnd = _sem_from_dict(ri_p3[mk]["random_avg_per_subject_auroc"])
-        v_scr = s6_40[mk]
-        se_scr = _sem_from_dict(s6_ps.get(f"s6_{mk}"))
+        if mk == "mind_eeg_large" and ms1 is not None and ms2 is not None:
+            m_p3 = ms1["erp_core"]["P3"]
+            v_int = m_p3["mind_eeg_large"]["cross_struct"]["mean_auroc"]
+            se_int = m_p3["mind_eeg_large"]["cross_struct"]["sem_auroc"]
+            v_rnd = m_p3["mind_eeg_large_rand_3seed"]["mean_auroc"]
+            se_rnd = m_p3["mind_eeg_large_rand"]["cross_struct"]["sem_auroc"]
+            v_scr = ms2["phase_scramble"]["P3"]["scrambled_cross_struct"]["mean_auroc"]
+            se_scr = ms2["phase_scramble"]["P3"]["scrambled_cross_struct"]["sem_auroc"]
+        else:
+            v_int = fm_p3[mk]["struct_cross_40sub"]["auroc_mean"]
+            se_int = _sem_from_dict(fm_p3[mk]["struct_cross_40sub"].get("per_subject_auroc"))
+            v_rnd = ri_p3[mk]["random_cross_mean"]
+            se_rnd = _sem_from_dict(ri_p3[mk]["random_avg_per_subject_auroc"])
+            v_scr = s6_40[mk]
+            se_scr = _sem_from_dict(s6_ps.get(f"s6_{mk}"))
         v_lo, v_hi = min(v_int, v_rnd, v_scr), max(v_int, v_rnd, v_scr)
 
         ax.plot([i, i], [v_lo, v_hi], color=st.color, linewidth=1.8, alpha=0.52, zorder=2)
-        ax.errorbar([i - 0.06], [v_rnd], yerr=[se_rnd], fmt=st.marker, color=st.color, markerfacecolor=tint(st.color, 0.36), markeredgecolor=st.color, markeredgewidth=1.3, markersize=7.2, capsize=2.2, zorder=4)
-        ax.errorbar([i + 0.06], [v_scr], yerr=[se_scr], fmt=st.marker, color=st.color, markerfacecolor="#FFFFFF", markeredgecolor=st.color, markeredgewidth=1.5, markersize=7.2, capsize=2.2, zorder=4)
-        ax.errorbar([i], [v_int], yerr=[se_int], fmt=st.marker, color=st.color, markerfacecolor=st.color, markeredgecolor="#222222", markeredgewidth=0.85, markersize=7.8, capsize=2.2, zorder=5)
+        if st.marker == "+":
+            ax.errorbar([i - 0.06], [v_rnd], yerr=[se_rnd], fmt="o", color=st.color, markerfacecolor=tint(st.color, 0.36), markeredgecolor=st.color, markeredgewidth=1.3, markersize=6.8, capsize=2.2, zorder=4)
+            ax.errorbar([i + 0.06], [v_scr], yerr=[se_scr], fmt="o", color=st.color, markerfacecolor="#FFFFFF", markeredgecolor=st.color, markeredgewidth=1.5, markersize=6.8, capsize=2.2, zorder=4)
+            ax.errorbar([i], [v_int], yerr=[se_int], fmt=st.marker, color=st.color, markeredgewidth=2.2, markersize=9.2, capsize=2.2, zorder=5)
+        else:
+            ax.errorbar([i - 0.06], [v_rnd], yerr=[se_rnd], fmt=st.marker, color=st.color, markerfacecolor=tint(st.color, 0.36), markeredgecolor=st.color, markeredgewidth=1.3, markersize=7.2, capsize=2.2, zorder=4)
+            ax.errorbar([i + 0.06], [v_scr], yerr=[se_scr], fmt=st.marker, color=st.color, markerfacecolor="#FFFFFF", markeredgecolor=st.color, markeredgewidth=1.5, markersize=7.2, capsize=2.2, zorder=4)
+            ax.errorbar([i], [v_int], yerr=[se_int], fmt=st.marker, color=st.color, markerfacecolor=st.color, markeredgecolor="#222222", markeredgewidth=0.85, markersize=7.8, capsize=2.2, zorder=5)
 
     ax.axhline(0.50, color="#666666", linestyle=":", linewidth=0.9)
     ax.set_xticks(x_b)
-    ax.set_xticklabels([s[0] for s in fm_specs], fontsize=7.0)
+    ax.set_xticklabels([s[0] for s in fm_specs], fontsize=6.5)
     ax.set_ylabel("Cross-Participant P3 Area Under Curve (30-Sensor Probe)")
     ax.set_ylim(0.45, 0.89)
     ax.grid(axis="y", alpha=0.20, linewidth=0.6)
@@ -1255,7 +1308,7 @@ def make_figF5_stage3_between_five_fms() -> None:
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#FFFFFF", markeredgecolor="#333333", markeredgewidth=1.4, markersize=6.8, label="Open: Fourier Phase-Scrambled Surrogate"),
     ]
     ax.legend(handles=leg_b, loc="lower left", fontsize=6.3)
-    ax.set_title("Complete Five-Model Patch Duration, Random Floor, and Phase Sensitivity", loc="left", pad=6)
+    ax.set_title("Complete Six-Model Patch Duration, Random Floor, and Phase Sensitivity", loc="left", pad=6)
     _panel(ax, "B")
 
     ax = axes[1, 0]
@@ -1268,15 +1321,25 @@ def make_figF5_stage3_between_five_fms() -> None:
     ]:
         rows = tr[mkey]
         ax.plot([r["depth_frac"] for r in rows], [r["p3_cross_auroc"] for r in rows], marker=st.marker, linestyle=ls, color=st.color, alpha=alpha, linewidth=1.9, markersize=4.6, label=lbl)
+    if ms4 is not None and "layer_trajectory" in ms4:
+        st_m = MODELS["mind_eeg_large"]
+        m_rows = ms4["layer_trajectory"]
+        n_l = max(1, len(m_rows) - 1)
+        ax.plot(
+            [r["layer"] / n_l for r in m_rows],
+            [r["cross_auroc"] for r in m_rows],
+            marker=st_m.marker, linestyle="-", color=st_m.color, linewidth=1.8, markersize=5.2,
+            label="MIND-EEG-Large (Mean-Pooled 22 Blocks)",
+        )
     cb_ft = p3["intended_adaptation_5fold_40sub"]["cbramod_lpft"]["auroc_mean"]
     ax.scatter([1.0], [cb_ft], marker=MODELS["cbramod_ft"].marker, s=110, facecolor=MODELS["cbramod_ft"].color, edgecolor="#222222", linewidth=0.9, zorder=6, label="CBraMod Fine-Tuned (30-Sensor End-to-End LP-FT)")
     ax.annotate("", xy=(1.0, cb_ft - 0.004), xytext=(1.0, tr["cbramod"][-1]["p3_cross_auroc"] + 0.004), arrowprops=dict(arrowstyle="->", color=MODELS["cbramod_ft"].color, lw=1.5))
     ax.set_xlim(-0.04, 1.06)
-    ax.set_ylim(0.68, 0.85)
+    ax.set_ylim(0.64, 0.85)
     ax.set_xlabel("Normalized Transformer Depth (0: Input Stem, 1: Final Transformer Block)")
-    ax.set_ylabel("Cross-Participant P3 Area Under Curve (8-Region Probe)")
+    ax.set_ylabel("Cross-Participant P3 Area Under Curve (8-Region / Pooled Probe)")
     ax.grid(True, alpha=0.20, linewidth=0.6)
-    ax.legend(loc="lower left", fontsize=6.1)
+    ax.legend(loc="lower center", ncol=1, fontsize=5.8, framealpha=0.92)
     ax.set_title("Layerwise Oddball Emergence and Masked-Reconstruction Compression", loc="left", pad=6)
     _panel(ax, "C")
 
@@ -1364,13 +1427,20 @@ def make_figF6_stage4_universal_brain_deepdive() -> None:
         ("Universal-Brain vs.\nCBraMod (Mid Block)", _cka("ub_base_Lfin", "cbramod_Lmid"), MODELS["cbramod"].color),
         ("Universal-Brain vs.\nREVE-Large (Final)", _cka("ub_base_Lfin", "reve_large_Lfin"), MODELS["reve_large"].color),
     ]
+    ms4_p = REVAMP_RES / "mind_eeg_stage4_v1.json"
+    if ms4_p.exists():
+        m_cka = _load(ms4_p).get("cross_model_cka", {})
+        if "mind_eeg_large_vs_ub_base" in m_cka:
+            cka_pairs.append(("MIND-EEG-Large vs.\nUniversal-Brain (Final)", float(m_cka["mind_eeg_large_vs_ub_base"]), tint(MODELS["mind_eeg_large"].color, 0.65)))
+        if "mind_eeg_large_vs_reve_large" in m_cka:
+            cka_pairs.append(("MIND-EEG-Large vs.\nREVE-Large (Final)", float(m_cka["mind_eeg_large_vs_reve_large"]), MODELS["mind_eeg_large"].color))
     y_ck = np.arange(len(cka_pairs))
     for yi, (_, val, col) in enumerate(cka_pairs):
         ax_cka.barh(yi, val, height=0.60, color=col, edgecolor="#222222", linewidth=0.65)
     ax_cka.set_yticks(y_ck)
-    ax_cka.set_yticklabels([p[0] for p in cka_pairs], fontsize=7.1)
+    ax_cka.set_yticklabels([p[0] for p in cka_pairs], fontsize=6.8)
     ax_cka.set_xlabel(r"Debiased Linear CKA ($\mathrm{HSIC}_1$, P3)")
-    ax_cka.set_xlim(0.0, 0.86)
+    ax_cka.set_xlim(0.0, 0.90)
     ax_cka.grid(axis="x", alpha=0.20, linewidth=0.6)
     ax_cka.set_title("Debiased Platonic CKA Alignment Inside Universal-Brain", loc="left", pad=6)
     _panel(ax_cka, "A")

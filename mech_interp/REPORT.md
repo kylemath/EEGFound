@@ -223,3 +223,16 @@ Prior to locking any conclusion, an independent adversarial audit ([ADVERSARIAL_
 9. [mi\_fig9\_deep\_weight\_taxonomy.pdf](file:///Users/fulkanjou/EEGFound/mech_interp/figures/mi_fig9_deep_weight_taxonomy.pdf) ([PNG](file:///Users/fulkanjou/EEGFound/mech_interp/figures/mi_fig9_deep_weight_taxonomy.png))
 10. [mi\_fig10\_head\_topology\_and\_registers.pdf](file:///Users/fulkanjou/EEGFound/mech_interp/figures/mi_fig10_head_topology_and_registers.pdf) ([PNG](file:///Users/fulkanjou/EEGFound/mech_interp/figures/mi_fig10_head_topology_and_registers.png))
 11. [mi\_fig11\_cross\_model\_trajectories\_and\_sae\_curves.pdf](file:///Users/fulkanjou/EEGFound/mech_interp/figures/mi_fig11_cross_model_trajectories_and_sae_curves.pdf) ([PNG](file:///Users/fulkanjou/EEGFound/mech_interp/figures/mi_fig11_cross_model_trajectories_and_sae_curves.png))
+
+
+---
+
+## Addendum: MIND-EEG-Large (108.2M, 800,000 h Pretraining) White-Box Audit
+
+Evaluated on the full $N = 40$ ERP CORE P3 cohort via `funnel_revamp/28_run_mind_eeg_full_suite.py` (`funnel_revamp/results/mind_eeg_stage4_v1.json`, `mind_eeg_stage2_v1.json`):
+
+- **HTSR Weight Spectroscopy:** Median Clauset–Shalizi–Newman power-law exponent $\alpha = 3.516$ across 90 2D weight matrices (`mind-large.safetensors`).
+- **First-Layer Patch-Embedding FFT (`640 × 200`, 200 Hz):** Only `1.54%` of spectral energy falls in delta (`0.5–4 Hz`), `3.75%` in theta (`4–8 Hz`), `5.96%` in alpha (`8–13 Hz`), `20.06%` in beta (`13–30 Hz`), and `67.60%` in gamma (`30–99.5 Hz`), reproducing the low-frequency attenuation observed in Universal-Brain and REVE-Large even at 800,000 h pretraining.
+- **22-Layer Residual-Stream Trajectory (P3, $N = 40$):** Cross-subject P3 AUROC climbs from Layer 0 (`0.654`) to a mid-network peak at Layers 15–18 (`0.765–0.766`, `Pz ERP R² = 0.349`, `VEOG R² = 0.490`) and dips slightly at Layer 22 (`0.750`, `Pz R² = 0.332`, `VEOG R² = 0.413`). Across all 22 transformer blocks, linear VEOG variance exceeds parietal Pz ERP variance.
+- **Cross-Model Debiased Linear CKA ($\mathrm{HSIC}_1$, P3):** `CKA(MIND-EEG-Large, REVE-Large) = 0.825` vs. `CKA(MIND-EEG-Large, Universal-Brain) = 0.403`, confirming representational convergence of 1.0 s patch transformers across a $>10\times$ jump in pretraining hours.
+- **Biometric Persistence & 5-Fold Ocular Erasure ($N = 40$):** Pretraining amplifies 40-way Subject-ID accuracy from `15.5%` (3-seed random-init) to `74.4%` cross-session (`P3 → N2pc`) and `97.9%` within-P3. On pooled `640-D` embeddings (`base VEOG R² = 0.413`), rank-2 oblique LEACE drops source-guarded VEOG $R^2$ to `0.173` (adversarial `-0.049`) while preserving P3 AUROC (`0.750 → 0.752`), whereas rank-32 standardized INLP drops VEOG $R^2$ to `0.000` (adversarial `-0.020`) at a modest P3 cost (`0.720`).

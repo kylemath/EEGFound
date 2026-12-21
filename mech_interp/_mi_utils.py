@@ -91,14 +91,25 @@ def build_fm_model_safe(
     return _build_fm_model(model_key, n_chans=n_chans, n_times=n_times, device=device)
 
 
-def extract_features_tensor(model: nn.Module, fam: str, xb: torch.Tensor, pb: torch.Tensor | None = None) -> torch.Tensor:
-    """Uniformly extract raw token tensor from UB, REVE, or CBraMod (handling dict returns cleanly)."""
+def extract_features_tensor(
+    model: nn.Module,
+    fam: str,
+    xb: torch.Tensor,
+    pb: torch.Tensor | None = None,
+    ch_names: list[str] | None = None,
+) -> torch.Tensor:
+    """Uniformly extract raw token tensor from UB, REVE, CBraMod, or MIND-EEG (handling dict returns cleanly)."""
     if fam == "ub":
         out = model(x=xb, channel_positions=pb)
     elif fam == "reve":
         out = model(xb, pos=pb, return_features=True)
     elif fam == "cbramod":
         out = model(xb, return_features=True)
+    elif fam == "mind_eeg":
+        if xb.shape[-1] < 200:
+            xb = torch.nn.functional.pad(xb, (0, 200 - xb.shape[-1]))
+        assert ch_names is not None, "ch_names required for mind_eeg"
+        out = model(xb, [c.rstrip(".") for c in ch_names])
     else:
         raise ValueError(f"Unsupported family: {fam}")
     if isinstance(out, dict):
