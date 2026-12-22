@@ -1,0 +1,59 @@
+\begin{table}[h!]
+\centering
+\caption{\textbf{Complete Seven-Paradigm Kappenman et al.\ (2021) Gold-Standard Psychophysiology Matrix ($N = 40$, \emph{ERN} $N = 39$; \KapTotalTrialsRetained/\KapTotalTrialsRaw\ Retained Clean Trials).} Full per-paradigm breakdown backing main-text Table~\ref{tab:funnel_t3b_kappenman} across all 12 estimators on identical 256-Hz FastICA ocular-cleaned and artifact-rejected epochs (plus Raw Univariate ERP on uncleaned trials for reference). Panel~A reports single-trial AUROC ($\mathrm{mean}$), Panel~B reports group condition effect size (Cohen's $d_z$), and Panel~C reports confound-controlled partial Pearson $r$ against the Kappenman-2021 Cleaned Univariate ERP anchor (controlling for participant-mean VEOG peak-to-peak amplitude, tonic posterior alpha, and pre-stimulus baseline RMS; $^{\text{n.s.}}$ marks $p \ge 0.05$). Note that Universal-Brain's strictly unseen holdout row mixes $N = 40$ on unseen \emph{P3}/\emph{N2pc} with $N = 8$ unseen holdout participants on \emph{N170}--\emph{N400}.}
+\label{tab:s20_kappenman_full}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textbf{Panel A: Single-Trial AUROC Across All Seven Kappenman-2021 Cleaned ERP CORE Paradigms}} \\
+\midrule
+Estimator & P3 & N170 & N2pc & ERN & LRP & MMN & N400 & 7-Task Mean \\
+\midrule
+Raw Univariate ERP (uncleaned, 1 ch) & 0.648 & 0.574 & 0.567 & 0.730 & 0.731 & 0.557 & 0.694 & 0.643 \\
+Kappenman Cleaned Univariate ERP (1 ch) & 0.671 & 0.573 & 0.561 & 0.716 & 0.717 & 0.561 & 0.682 & 0.640 \\
+Kappenman Cleaned Spatial-ROI ERP (0 ML) & 0.668 & 0.598 & 0.567 & 0.711 & 0.715 & 0.564 & 0.686 & 0.644 \\
+Kappenman Cleaned Multi-Bin ROI LDA & 0.733 & 0.689 & 0.592 & 0.907 & 0.822 & 0.605 & 0.738 & 0.726 \\
+Kappenman Cleaned MVPA (Within) & 0.730 & \textbf{0.846} & 0.630 & 0.920 & 0.829 & 0.605 & 0.689 & 0.750 \\
+Kappenman Cleaned MVPA (Cross) & 0.725 & 0.781 & 0.641 & 0.910 & 0.878 & 0.606 & 0.702 & 0.749 \\
+Kappenman Cleaned Recentered xDAWN (Within) & 0.655 & 0.705 & 0.561 & 0.815 & 0.681 & 0.552 & 0.614 & 0.655 \\
+Kappenman Cleaned Recentered xDAWN (Cross) & 0.754 & 0.785 & 0.641 & 0.935 & 0.870 & \textbf{0.625} & 0.750 & 0.766 \\
+Universal-Brain (Cleaned, Full $N{=}40$, 5/7 overlap) & \textbf{0.809} & 0.817 & 0.654 & \textbf{0.948} & 0.892 & 0.617 & 0.751 & \textbf{0.784} \\
+REVE-Large (Cleaned, 390.1M, 0/7 overlap) & 0.800 & 0.800 & \textbf{0.660} & 0.944 & \textbf{0.895} & 0.623 & \textbf{0.759} & 0.783 \\
+MIND-EEG-Large (Cleaned, 800k~h, 0/7 overlap) & 0.802 & 0.775 & 0.642 & 0.939 & 0.876 & 0.609 & 0.744 & 0.770 \\
+Universal-Brain (Cleaned, Strictly Unseen $N{=}40/8$) & 0.809 & 0.761 & 0.654 & 0.942 & 0.854 & 0.623 & 0.735 & 0.768 \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Panel B: Trial-Averaged Group Effect Size (Cohen's $d_z$) Across All Seven Paradigms}} \\
+\midrule
+Estimator & P3 & N170 & N2pc & ERN & LRP & MMN & N400 & 7-Task Mean \\
+\midrule
+Raw Univariate ERP (uncleaned, 1 ch) & 1.51 & 0.74 & 0.97 & 1.85 & 2.78 & 1.55 & 1.78 & 1.60 \\
+Kappenman Cleaned Univariate ERP (1 ch) & 1.53 & 0.83 & 0.88 & 1.58 & 2.43 & 1.82 & 1.99 & 1.58 \\
+Kappenman Cleaned Spatial-ROI ERP (0 ML) & 1.58 & 1.34 & 1.00 & 1.59 & 2.47 & 1.84 & 2.16 & 1.71 \\
+Kappenman Cleaned Multi-Bin ROI LDA & 1.81 & 1.70 & 1.20 & 2.60 & 2.88 & 2.06 & 2.15 & 2.06 \\
+Kappenman Cleaned MVPA (Within) & 1.41 & 1.69 & 0.63 & 2.29 & 2.25 & 1.63 & 1.57 & 1.64 \\
+Kappenman Cleaned MVPA (Cross) & 1.80 & 1.95 & 1.72 & 2.66 & \textbf{3.85} & 2.17 & 1.96 & 2.30 \\
+Kappenman Cleaned Recentered xDAWN (Within) & 1.13 & 1.52 & 0.70 & 1.13 & 1.00 & 0.16 & 1.07 & 0.96 \\
+Kappenman Cleaned Recentered xDAWN (Cross) & 2.53 & 2.15 & 1.37 & \textbf{3.10} & 3.22 & 2.62 & 2.02 & \textbf{2.43} \\
+Universal-Brain (Cleaned, Full $N{=}40$, 5/7 overlap) & 2.55 & 2.28 & 1.53 & 2.84 & 3.31 & 1.77 & 1.71 & 2.28 \\
+REVE-Large (Cleaned, 390.1M, 0/7 overlap) & 2.42 & \textbf{2.35} & 1.86 & 2.31 & 3.07 & 2.65 & 1.79 & 2.35 \\
+MIND-EEG-Large (Cleaned, 800k~h, 0/7 overlap) & \textbf{2.77} & 2.10 & \textbf{1.91} & 2.40 & 2.16 & \textbf{2.68} & \textbf{2.38} & 2.34 \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Panel C: Confound-Controlled Construct Specificity (Partial $r$ vs.\ Kappenman Cleaned Univariate ERP; $^{\text{n.s.}}$ $p \ge 0.05$)}} \\
+\midrule
+Estimator & P3 & N170 & N2pc & ERN & LRP & MMN & N400 & Mean (Sig.) \\
+\midrule
+Raw Univariate ERP (uncleaned, 1 ch) & +0.776 & +0.936 & +0.926 & +0.842 & +0.922 & +0.635 & +0.660 & +0.814 (7/7) \\
+Kappenman Cleaned Univariate ERP (1 ch) & +1.000 & +1.000 & +1.000 & +1.000 & +1.000 & +1.000 & +1.000 & +1.000 (anchor) \\
+Kappenman Cleaned Spatial-ROI ERP (0 ML) & +0.970 & +0.852 & +0.920 & +0.992 & +0.964 & +0.981 & +0.963 & \textbf{+0.949} (7/7) \\
+Kappenman Cleaned Multi-Bin ROI LDA & +0.701 & +0.519 & +0.802 & +0.636 & +0.799 & +0.606 & +0.782 & \textbf{+0.692} (7/7) \\
+Kappenman Cleaned MVPA (Within) & +0.093$^{\text{n.s.}}$ & +0.502 & +0.414 & +0.404 & +0.501 & +0.216$^{\text{n.s.}}$ & +0.470 & +0.372 (5/7) \\
+Kappenman Cleaned MVPA (Cross) & +0.596 & +0.589 & +0.548 & +0.617 & +0.649 & +0.469 & +0.621 & \textbf{+0.584} (7/7) \\
+Kappenman Cleaned Recentered xDAWN (Within) & +0.308$^{\text{n.s.}}$ & +0.366 & +0.412 & +0.293$^{\text{n.s.}}$ & +0.113$^{\text{n.s.}}$ & -0.050$^{\text{n.s.}}$ & +0.273$^{\text{n.s.}}$ & +0.245 (2/7) \\
+Kappenman Cleaned Recentered xDAWN (Cross) & +0.556 & +0.587 & +0.361 & +0.488 & +0.561 & +0.529 & +0.430 & \textbf{+0.502} (7/7) \\
+Universal-Brain (Cleaned, Full $N{=}40$, 5/7 overlap) & +0.448 & +0.530 & +0.509 & +0.616 & +0.491 & +0.133$^{\text{n.s.}}$ & +0.450 & +0.454 (6/7) \\
+REVE-Large (Cleaned, 390.1M, 0/7 overlap) & +0.353 & +0.501 & +0.513 & +0.482 & +0.424 & +0.436 & +0.298$^{\text{n.s.}}$ & +0.429 (6/7) \\
+MIND-EEG-Large (Cleaned, 800k~h, 0/7 overlap) & +0.357 & +0.524 & +0.460 & +0.192$^{\text{n.s.}}$ & +0.289$^{\text{n.s.}}$ & +0.500 & +0.612 & +0.419 (5/7) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

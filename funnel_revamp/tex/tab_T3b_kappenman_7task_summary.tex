@@ -1,0 +1,23 @@
+\begin{table}[h!]
+\centering
+\caption{\textbf{Seven-Paradigm Kappenman et al.\ (2021) Gold-Standard Psychophysiology Audit on Identical ICA-Cleaned, Artifact-Rejected Trials ($N = 40$, \emph{ERN} $N = 39$; \KapTotalTrialsRetained/\KapTotalTrialsRaw\ Retained Clean Trials, \KapTotalRetPct\%).} Macro-averages across all seven ERP CORE paradigms after uniform 256-Hz FastICA ocular removal (\KapICAMinComps--\KapICAMaxComps\ components/participant), 200-ms moving-window peak-to-peak rejection, and 100-ms bipolar HEOG step-function saccade rejection on \emph{N2pc} (\KapNTwoPCRetPct\% retained). Every classical human psychophysiology pipeline and frozen foundation model is evaluated on the exact same cleaned trial set. Columns report 7-task mean single-trial AUROC, trial-averaged group effect size (Cohen's $d_z$), Luck et al.\ (2021) standardized measurement precision ($\mathrm{SNR}/\mathrm{SME}$), odd--even and chronological split-half Spearman--Brown reliability ($r_{\mathrm{SB}}$), 400-iteration bootstrap small-sample power ($N = 12$, $K = 10$ or $20$ trials/condition), and confound-controlled partial Pearson $r$ against the Kappenman-2021 Cleaned Univariate ERP anchor (controlling for participant-mean VEOG peak-to-peak amplitude, tonic occipital alpha, and pre-stimulus baseline RMS noise; parenthetical counts show paradigms reaching $p < 0.05$). Complete 12-estimator per-paradigm matrices---including uncleaned univariate ERPs, within-participant MVPA/xDAWN, and Universal-Brain's strictly unseen $N = 40/8$ holdout (mean AUROC $\KapSevenAUCUBUnseen$)---appear in Supplementary Table~S20.}
+\label{tab:funnel_t3b_kappenman}
+\vspace{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Pipeline on Identical Kappenman-2021 Cleaned Trials & 7-Task AUROC & Group $d_z$ & $\mathrm{SNR}/\mathrm{SME}$ & $r_{\mathrm{SB}}$ (Odd--Even / Chron.) & Power $N{=}12$ ($K{=}10/20$) & Partial $r$ vs.\ Cleaned ERP (Sig.) \\
+\midrule
+Kappenman Cleaned Univariate ERP (1 ch, 0 ML) & \KapSevenAUCCleanUni & \KapSevenDZCleanUni & \KapSevenSNRCleanUni & \KapSevenRSBOECleanUni\ / \KapSevenRSBChCleanUni & \KapSevenPowTenCleanUni\% / \KapSevenPowTwentyCleanUni\% & +1.000 (anchor) \\
+Kappenman Cleaned Spatial-ROI ERP (cluster, 0 ML) & \KapSevenAUCCleanROI & \KapSevenDZCleanROI & \KapSevenSNRCleanROI & \KapSevenRSBOECleanROI\ / \KapSevenRSBChCleanROI & \KapSevenPowTenCleanROI\% / \KapSevenPowTwentyCleanROI\% & \textbf{\KapSevenPartRCleanROI} (\KapSevenSigTasksCleanROI/7) \\
+Kappenman Cleaned Multi-Bin ROI LDA ($\sim 35$ feats) & \KapSevenAUCMultiBinROI & \KapSevenDZMultiBinROI & \KapSevenSNRMultiBinROI & \KapSevenRSBOEMultiBinROI\ / \KapSevenRSBChMultiBinROI & \KapSevenPowTenMultiBinROI\% / \KapSevenPowTwentyMultiBinROI\% & \textbf{\KapSevenPartRMultiBinROI} (\KapSevenSigTasksMultiBinROI/7) \\
+Kappenman Cleaned Canonical MVPA (Cross, CPU) & \KapSevenAUCMVPACross & \KapSevenDZMVPACross & \KapSevenSNRMVPACross & \KapSevenRSBOEMVPACross\ / \KapSevenRSBChMVPACross & \KapSevenPowTenMVPACross\% / \KapSevenPowTwentyMVPACross\% & \textbf{\KapSevenPartRMVPACross} (\KapSevenSigTasksMVPACross/7) \\
+Kappenman Cleaned Recentered xDAWN (Cross, CPU) & \KapSevenAUCRecXDAWNCross & \textbf{\KapSevenDZRecXDAWNCross} & \KapSevenSNRRecXDAWNCross & \KapSevenRSBOERecXDAWNCross\ / \KapSevenRSBChRecXDAWNCross & \KapSevenPowTenRecXDAWNCross\% / \KapSevenPowTwentyRecXDAWNCross\% & \textbf{\KapSevenPartRRecXDAWNCross} (\KapSevenSigTasksRecXDAWNCross/7) \\
+\midrule
+Universal-Brain (85.4M; 5/7 overlap; unseen $\KapSevenAUCUBUnseen$) & \textbf{\KapSevenAUCUBCross} & \KapSevenDZUBCross & \KapSevenSNRUBCross & \textbf{\KapSevenRSBOEUBCross}\ / \textbf{\KapSevenRSBChUBCross} & \KapSevenPowTenUBCross\% / \KapSevenPowTwentyUBCross\% & \KapSevenPartRUBCross\ (\KapSevenSigTasksUBCross/7) \\
+REVE-Large (390.1M; 0/7 overlap) & \KapSevenAUCREVECross & \KapSevenDZREVECross & \textbf{\KapSevenSNRREVECross} & \KapSevenRSBOEREVECross\ / \KapSevenRSBChREVECross & \textbf{\KapSevenPowTenREVECross\% / \KapSevenPowTwentyREVECross\%} & \KapSevenPartRREVECross\ (\KapSevenSigTasksREVECross/7) \\
+MIND-EEG-Large (108.2M, 800k~h; 0/7 overlap) & \KapSevenAUCMINDEEGCross & \KapSevenDZMINDEEGCross & \KapSevenSNRMINDEEGCross & \KapSevenRSBOEMINDEEGCross\ / \KapSevenRSBChMINDEEGCross & \KapSevenPowTenMINDEEGCross\% / \KapSevenPowTwentyMINDEEGCross\% & \KapSevenPartRMINDEEGCross\ (\KapSevenSigTasksMINDEEGCross/7) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

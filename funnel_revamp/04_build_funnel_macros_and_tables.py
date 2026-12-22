@@ -161,6 +161,31 @@ Cross Canonical MVPA ($[0,1]\text{~s}$, P9/P10)$^\dagger$ & \PsychAUROCCrossMVPA
 \end{table}
 """
 
+    t3b = r"""\begin{table}[h!]
+\centering
+\caption{\textbf{Seven-Paradigm Kappenman et al.\ (2021) Gold-Standard Psychophysiology Audit on Identical ICA-Cleaned, Artifact-Rejected Trials ($N = 40$, \emph{ERN} $N = 39$; \KapTotalTrialsRetained/\KapTotalTrialsRaw\ Retained Clean Trials, \KapTotalRetPct\%).} Macro-averages across all seven ERP CORE paradigms after uniform 256-Hz FastICA ocular removal (\KapICAMinComps--\KapICAMaxComps\ components/participant), 200-ms moving-window peak-to-peak rejection, and 100-ms bipolar HEOG step-function saccade rejection on \emph{N2pc} (\KapNTwoPCRetPct\% retained). Every classical human psychophysiology pipeline and frozen foundation model is evaluated on the exact same cleaned trial set. Columns report 7-task mean single-trial AUROC, trial-averaged group effect size (Cohen's $d_z$), Luck et al.\ (2021) standardized measurement precision ($\mathrm{SNR}/\mathrm{SME}$), odd--even and chronological split-half Spearman--Brown reliability ($r_{\mathrm{SB}}$), 400-iteration bootstrap small-sample power ($N = 12$, $K = 10$ or $20$ trials/condition), and confound-controlled partial Pearson $r$ against the Kappenman-2021 Cleaned Univariate ERP anchor (controlling for participant-mean VEOG peak-to-peak amplitude, tonic occipital alpha, and pre-stimulus baseline RMS noise; parenthetical counts show paradigms reaching $p < 0.05$). Complete 12-estimator per-paradigm matrices---including uncleaned univariate ERPs, within-participant MVPA/xDAWN, and Universal-Brain's strictly unseen $N = 40/8$ holdout (mean AUROC $\KapSevenAUCUBUnseen$)---appear in Supplementary Table~S20.}
+\label{tab:funnel_t3b_kappenman}
+\vspace{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Pipeline on Identical Kappenman-2021 Cleaned Trials & 7-Task AUROC & Group $d_z$ & $\mathrm{SNR}/\mathrm{SME}$ & $r_{\mathrm{SB}}$ (Odd--Even / Chron.) & Power $N{=}12$ ($K{=}10/20$) & Partial $r$ vs.\ Cleaned ERP (Sig.) \\
+\midrule
+Kappenman Cleaned Univariate ERP (1 ch, 0 ML) & \KapSevenAUCCleanUni & \KapSevenDZCleanUni & \KapSevenSNRCleanUni & \KapSevenRSBOECleanUni\ / \KapSevenRSBChCleanUni & \KapSevenPowTenCleanUni\% / \KapSevenPowTwentyCleanUni\% & +1.000 (anchor) \\
+Kappenman Cleaned Spatial-ROI ERP (cluster, 0 ML) & \KapSevenAUCCleanROI & \KapSevenDZCleanROI & \KapSevenSNRCleanROI & \KapSevenRSBOECleanROI\ / \KapSevenRSBChCleanROI & \KapSevenPowTenCleanROI\% / \KapSevenPowTwentyCleanROI\% & \textbf{\KapSevenPartRCleanROI} (\KapSevenSigTasksCleanROI/7) \\
+Kappenman Cleaned Multi-Bin ROI LDA ($\sim 35$ feats) & \KapSevenAUCMultiBinROI & \KapSevenDZMultiBinROI & \KapSevenSNRMultiBinROI & \KapSevenRSBOEMultiBinROI\ / \KapSevenRSBChMultiBinROI & \KapSevenPowTenMultiBinROI\% / \KapSevenPowTwentyMultiBinROI\% & \textbf{\KapSevenPartRMultiBinROI} (\KapSevenSigTasksMultiBinROI/7) \\
+Kappenman Cleaned Canonical MVPA (Cross, CPU) & \KapSevenAUCMVPACross & \KapSevenDZMVPACross & \KapSevenSNRMVPACross & \KapSevenRSBOEMVPACross\ / \KapSevenRSBChMVPACross & \KapSevenPowTenMVPACross\% / \KapSevenPowTwentyMVPACross\% & \textbf{\KapSevenPartRMVPACross} (\KapSevenSigTasksMVPACross/7) \\
+Kappenman Cleaned Recentered xDAWN (Cross, CPU) & \KapSevenAUCRecXDAWNCross & \textbf{\KapSevenDZRecXDAWNCross} & \KapSevenSNRRecXDAWNCross & \KapSevenRSBOERecXDAWNCross\ / \KapSevenRSBChRecXDAWNCross & \KapSevenPowTenRecXDAWNCross\% / \KapSevenPowTwentyRecXDAWNCross\% & \textbf{\KapSevenPartRRecXDAWNCross} (\KapSevenSigTasksRecXDAWNCross/7) \\
+\midrule
+Universal-Brain (85.4M; 5/7 overlap; unseen $\KapSevenAUCUBUnseen$) & \textbf{\KapSevenAUCUBCross} & \KapSevenDZUBCross & \KapSevenSNRUBCross & \textbf{\KapSevenRSBOEUBCross}\ / \textbf{\KapSevenRSBChUBCross} & \KapSevenPowTenUBCross\% / \KapSevenPowTwentyUBCross\% & \KapSevenPartRUBCross\ (\KapSevenSigTasksUBCross/7) \\
+REVE-Large (390.1M; 0/7 overlap) & \KapSevenAUCREVECross & \KapSevenDZREVECross & \textbf{\KapSevenSNRREVECross} & \KapSevenRSBOEREVECross\ / \KapSevenRSBChREVECross & \textbf{\KapSevenPowTenREVECross\% / \KapSevenPowTwentyREVECross\%} & \KapSevenPartRREVECross\ (\KapSevenSigTasksREVECross/7) \\
+MIND-EEG-Large (108.2M, 800k~h; 0/7 overlap) & \KapSevenAUCMINDEEGCross & \KapSevenDZMINDEEGCross & \KapSevenSNRMINDEEGCross & \KapSevenRSBOEMINDEEGCross\ / \KapSevenRSBChMINDEEGCross & \KapSevenPowTenMINDEEGCross\% / \KapSevenPowTwentyMINDEEGCross\% & \KapSevenPartRMINDEEGCross\ (\KapSevenSigTasksMINDEEGCross/7) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+"""
+
     t4 = r"""\begin{table}[h!]
 \centering
 \caption{\textbf{Consolidated Mechanistic Controls, Full-$N$ White-Box Audit, Cleaned Multi-Model Fine-Tuning, Sub-Patch Causality, and Inverse-Projection Bounds.} Panel~A reports the complete six-model \emph{P3} ($N = 40$) triplet comparing pretrained intact waveforms, three-seed norm-audited randomly initialized weights (verified non-degenerate finite activation norms, accounting for LayerNorm $\sqrt{D}$ scaling), and per-trial Fourier phase-scrambled surrogates alongside Clauset--Shalizi--Newman (CSN) power-law exponents ($\alpha$), cross-session 40-way biometric persistence (\emph{P3} $\rightarrow$ \emph{N2pc}; chance $= 2.5\%$), and full five-fold out-of-fold ($N = 40$ unseen participants) vertical electrooculogram $R^2$ after rank-2 oblique LEACE and standardized rank-32 INLP ($--$ denotes analyses scoped to sensor-preserving spatiotemporal residual-stream encoders). Panel~B summarizes physical timing controls, symmetric multi-model cleaned LoRA/LP-FT adaptation, sub-patch sliding-stride causality, register-sink/inter-modal controls, and full $N = 40$ three-domain linear covariance back-projection bounds inside Universal-Brain.}
@@ -205,13 +230,13 @@ LaBraM ($D=200$, 1000~ms) & \PThreeCrossLaBraM & \RandPThreeLaBraMRnd & $\RandPT
 \toprule
 Psychophysiological Regime & Recommended Pipeline & Mandatory Methodological Control & Measured Compute Cost \\
 \midrule
-Within-participant ERP ($\ge 100$ trials), latency, or topography & Baseline-corrected 0.1--30~Hz + EOG reg.\ + Recentered xDAWN or Canonical MVPA & Bipolar HEOG/VEOG audit; railed-sensor spline check & \TimePThreeMVPATotalS--\TimePThreeRecXDAWNTotalS~s total (CPU only) \\
-Brief passive transients (e.g., auditory \emph{MMN}, zero motor response) & Baseline-corrected 0.1--30~Hz + EEGNet or Recentered xDAWN Riemannian & Truncate before next stimulus ($\le 500\text{~ms}$); heavy-shrinkage Ridge only ties EEGNet & \TimeMMNClassicalMinS--\TimeMMNClassicalMaxS~s total (CPU / lightweight GPU) \\
-Semantic/language (\emph{N400}) \& response-locked (\emph{ERN}, \emph{LRP}) ERPs & Matched Linear+PSD, Recentered xDAWN, or frozen Universal-Brain ($N{=}8$ \emph{N400}: $+0.038$ gap) & Verify balanced priors (\emph{N400}) and $\ge 8$ error trials (\emph{ERN}; \emph{sub-005} excluded) & Seconds (CPU) / \TimePThreeUBFwdS~s GPU forward \\
+Within-participant ERP ($\ge 100$ trials), latency, or topography & Kappenman-2021 FastICA + artifact rejection + Recentered xDAWN or Canonical MVPA & Bipolar HEOG/VEOG audit; railed-sensor spline check & \TimePThreeMVPATotalS--\TimePThreeRecXDAWNTotalS~s total (CPU only) \\
+Brief passive transients (e.g., auditory \emph{MMN}, zero motor response) & Kappenman-cleaned 0.1--30~Hz + Recentered xDAWN Riemannian or EEGNet & Truncate before next stimulus ($\le 500\text{~ms}$); heavy-shrinkage Ridge only ties EEGNet & \TimeMMNClassicalMinS--\TimeMMNClassicalMaxS~s total (CPU / lightweight GPU) \\
+Semantic/language (\emph{N400}) \& response-locked (\emph{ERN}, \emph{LRP}) ERPs & Kappenman-cleaned Multi-Bin ROI, Canonical MVPA, or Recentered xDAWN ($d_z$ leader) & Verify balanced priors (\emph{N400}) and $\ge 8$ error trials (\emph{ERN}; \emph{sub-005} excluded) & Seconds (CPU) / \TimePThreeUBFwdS~s GPU forward \\
 Single-trial latency tracking or onset-jittered focal ERPs (\emph{N170}, \emph{N2pc}, \emph{P3}) & Universal-Brain with inference-time $50\text{--}100\text{-ms}$ sliding sub-patch stride & Note unshifted $0\text{-ms}$ penalty (\emph{P3}: $-0.038$ Mean+Max, $-0.098$ LSE; \emph{N2pc}: $-0.115$ \texttt{SymLSE}); verify COM slope & $7\text{--}13\times$ \TimePThreeUBFwdS~s GPU forward (zero retraining) \\
 Ultra-brief calibration ($K_{\mathrm{train}} \le 20$ trials or $N_{\mathrm{train}} \le 8$ participants) & EOG-regressed EEG + frozen Universal-Brain L2 logistic probe & Crossover curve vs.\ Recentered xDAWN; avoid small-$N$ SGD LoRA & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
-Cross-participant active P300 group power / biomarker detection & EOG-regressed EEG + frozen Universal-Brain L2 logistic probe & Input-matched Linear+PSD; 1:1 RT match \& shifted pre-resp. & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
-Individual-differences construct specificity (e.g., pure parietal P3b) & Fixed cross-participant Canonical MVPA hyperplane (never per-participant $C$) & Cleaned-Pz partial $r$, disattenuation, Williams--Steiger test & \TimePThreeMVPATotalS~s total (CPU only) \\
+Cross-participant active P300 group power / biomarker detection & EOG-regressed or FastICA-cleaned EEG + frozen Universal-Brain L2 logistic probe & Input-matched Linear+PSD; 1:1 RT match \& shifted pre-resp. & \TimePThreeUBFwdS~s GPU forward (\TimePThreeUBTotalS~s total) \\
+Individual-differences construct specificity (all 7 ERP CORE tasks) & Kappenman-cleaned Spatial-ROI, Multi-Bin ROI, or fixed Cross Canonical MVPA (never within-subject) & Confound-controlled partial $r$ vs.\ Cleaned ERP, disattenuation, Williams--Steiger test & \TimePThreeMVPATotalS~s total (CPU only) \\
 Disjoint-montage or cross-amplifier P300 transfer & Common-average-referenced EEG + Universal-Brain MNI-region readout & Reference-polarity CAR check vs.\ 3D spherical-spline baseline & \TimePThreeUBFwdS~s GPU forward \\
 Lateralized attention (\emph{N2pc}) or sensorimotor imagery (CSD) & EOG-reg.\ / Surface Laplacian CSD + $100\text{-ms}$-stride UB, Rec.\ FB-Riemann, or CBraMod LP-FT & Pure HEOG / frontal saccade audit + symmetric cleaned baselines & Seconds (CPU) / \TimeAdaptMinMin--\TimeAdaptMaxMin~min (GPU LP-FT) \\
 Integrating a new laboratory cohort (open-schema slot) & Standardized cohort ingestion pipeline with automated controls & Zero-simulation check, 3-seed norm-audited rand-init, phase-scramble, EOG/CSD & Automated end-to-end \\
@@ -226,11 +251,135 @@ Integrating a new laboratory cohort (open-schema slot) & Standardized cohort ing
         ("tab_T1_models_and_cohorts.tex", t1),
         ("tab_T2_erpcore_7task_and_custom.tex", t2),
         ("tab_T3_psychometrics_power_specificity.tex", t3),
+        ("tab_T3b_kappenman_7task_summary.tex", t3b),
         ("tab_T4_whitebox_and_controls.tex", t4),
         ("tab_T5_practical_decision_guide.tex", t5),
     ]:
         (TEX_DIR / fname).write_text(content.strip() + "\n")
         print(f"Wrote modular table {TEX_DIR / fname}")
+
+
+def _write_kappenman_supp_table(kap: dict[str, Any]) -> None:
+    """Emit Supplementary Table S20 (full 12-estimator x 7-task Kappenman-2021 gold audit)."""
+    tasks = ["P3", "N170", "N2pc", "ERN", "LRP", "MMN", "N400"]
+    rows_meta = [
+        ("Raw_Univariate_ERP", "Raw Univariate ERP (uncleaned, 1 ch)"),
+        ("Kappenman_Cleaned_Univariate_ERP", "Kappenman Cleaned Univariate ERP (1 ch)"),
+        ("Kappenman_Cleaned_ROI_ERP", "Kappenman Cleaned Spatial-ROI ERP (0 ML)"),
+        ("Kappenman_Cleaned_MultiBin_ROI_Cross", "Kappenman Cleaned Multi-Bin ROI LDA"),
+        ("Kappenman_Cleaned_MVPA_Within", "Kappenman Cleaned MVPA (Within)"),
+        ("Kappenman_Cleaned_MVPA_Cross", "Kappenman Cleaned MVPA (Cross)"),
+        ("Kappenman_Cleaned_RecXDAWN_Within", "Kappenman Cleaned Recentered xDAWN (Within)"),
+        ("Kappenman_Cleaned_RecXDAWN_Cross", "Kappenman Cleaned Recentered xDAWN (Cross)"),
+        ("Universal_Brain_Cleaned_Cross", "Universal-Brain (Cleaned, Full $N{=}40$, 5/7 overlap)"),
+        ("REVE_Large_Cleaned_Cross", "REVE-Large (Cleaned, 390.1M, 0/7 overlap)"),
+        ("MINDEEG_Large_Cleaned_Cross", "MIND-EEG-Large (Cleaned, 800k~h, 0/7 overlap)"),
+    ]
+
+    lines = [
+        r"\begin{table}[h!]",
+        r"\centering",
+        r"\caption{\textbf{Complete Seven-Paradigm Kappenman et al.\ (2021) Gold-Standard Psychophysiology Matrix ($N = 40$, \emph{ERN} $N = 39$; \KapTotalTrialsRetained/\KapTotalTrialsRaw\ Retained Clean Trials).} Full per-paradigm breakdown backing main-text Table~\ref{tab:funnel_t3b_kappenman} across all 12 estimators on identical 256-Hz FastICA ocular-cleaned and artifact-rejected epochs (plus Raw Univariate ERP on uncleaned trials for reference). Panel~A reports single-trial AUROC ($\mathrm{mean}$), Panel~B reports group condition effect size (Cohen's $d_z$), and Panel~C reports confound-controlled partial Pearson $r$ against the Kappenman-2021 Cleaned Univariate ERP anchor (controlling for participant-mean VEOG peak-to-peak amplitude, tonic posterior alpha, and pre-stimulus baseline RMS; $^{\text{n.s.}}$ marks $p \ge 0.05$). Note that Universal-Brain's strictly unseen holdout row mixes $N = 40$ on unseen \emph{P3}/\emph{N2pc} with $N = 8$ unseen holdout participants on \emph{N170}--\emph{N400}.}",
+        r"\label{tab:s20_kappenman_full}",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{@{}lcccccccc@{}}",
+        r"\toprule",
+        r"\multicolumn{9}{@{}l}{\textbf{Panel A: Single-Trial AUROC Across All Seven Kappenman-2021 Cleaned ERP CORE Paradigms}} \\",
+        r"\midrule",
+        r"Estimator & P3 & N170 & N2pc & ERN & LRP & MMN & N400 & 7-Task Mean \\",
+        r"\midrule",
+    ]
+
+    def _bold_max(vals: list[float], fmt: str = ".3f", idx_best: int | None = None) -> list[str]:
+        if idx_best is None:
+            idx_best = int(np.argmax(vals))
+        out = []
+        for i, v in enumerate(vals):
+            s = format(v, fmt)
+            out.append(f"\\textbf{{{s}}}" if i == idx_best else s)
+        return out
+
+    # Precompute column maxima for Panel A (among N=40/39 rows)
+    auc_mat = {r: [kap["tasks"][t]["estimators"][r]["auroc_mean"] for t in tasks] for r, _ in rows_meta}
+    col_max_auc = [max(auc_mat[r][j] for r, _ in rows_meta) for j in range(len(tasks))]
+    mean_max_auc = max(float(np.mean(auc_mat[r])) for r, _ in rows_meta)
+
+    for rkey, rlab in rows_meta:
+        vals = auc_mat[rkey]
+        cells = [
+            f"\\textbf{{{v:.3f}}}" if abs(v - col_max_auc[j]) < 1e-9 else f"{v:.3f}"
+            for j, v in enumerate(vals)
+        ]
+        mv = float(np.mean(vals))
+        mcell = f"\\textbf{{{mv:.3f}}}" if abs(mv - mean_max_auc) < 1e-9 else f"{mv:.3f}"
+        lines.append(f"{rlab} & " + " & ".join(cells) + f" & {mcell} \\\\")
+    # Strictly unseen UB row
+    ub_u_vals = [
+        kap["tasks"][t]["estimators"]["Universal_Brain_Cleaned_Cross" if t in ("P3", "N2pc") else "Universal_Brain_Cleaned_HoldoutN8"]["auroc_mean"]
+        for t in tasks
+    ]
+    lines.append(
+        "Universal-Brain (Cleaned, Strictly Unseen $N{=}40/8$) & "
+        + " & ".join(f"{v:.3f}" for v in ub_u_vals)
+        + f" & {float(np.mean(ub_u_vals)):.3f} \\\\"
+    )
+
+    # Panel B: Group Cohen's d_z
+    lines.extend([
+        r"\midrule",
+        r"\multicolumn{9}{@{}l}{\textbf{Panel B: Trial-Averaged Group Effect Size (Cohen's $d_z$) Across All Seven Paradigms}} \\",
+        r"\midrule",
+        r"Estimator & P3 & N170 & N2pc & ERN & LRP & MMN & N400 & 7-Task Mean \\",
+        r"\midrule",
+    ])
+    dz_mat = {r: [kap["tasks"][t]["estimators"][r]["cohen_dz"] for t in tasks] for r, _ in rows_meta}
+    col_max_dz = [max(dz_mat[r][j] for r, _ in rows_meta) for j in range(len(tasks))]
+    mean_max_dz = max(float(np.mean(dz_mat[r])) for r, _ in rows_meta)
+    for rkey, rlab in rows_meta:
+        vals = dz_mat[rkey]
+        cells = [
+            f"\\textbf{{{v:.2f}}}" if abs(v - col_max_dz[j]) < 1e-9 else f"{v:.2f}"
+            for j, v in enumerate(vals)
+        ]
+        mv = float(np.mean(vals))
+        mcell = f"\\textbf{{{mv:.2f}}}" if abs(mv - mean_max_dz) < 1e-9 else f"{mv:.2f}"
+        lines.append(f"{rlab} & " + " & ".join(cells) + f" & {mcell} \\\\")
+
+    # Panel C: Confound-controlled partial r
+    lines.extend([
+        r"\midrule",
+        r"\multicolumn{9}{@{}l}{\textbf{Panel C: Confound-Controlled Construct Specificity (Partial $r$ vs.\ Kappenman Cleaned Univariate ERP; $^{\text{n.s.}}$ $p \ge 0.05$)}} \\",
+        r"\midrule",
+        r"Estimator & P3 & N170 & N2pc & ERN & LRP & MMN & N400 & Mean (Sig.) \\",
+        r"\midrule",
+    ])
+    for rkey, rlab in rows_meta:
+        rs = [kap["tasks"][t]["estimators"][rkey]["partial_r_vs_kappenman_cleaned_erp"] for t in tasks]
+        ps = [kap["tasks"][t]["estimators"][rkey]["partial_p_vs_kappenman_cleaned_erp"] for t in tasks]
+        if rkey == "Kappenman_Cleaned_Univariate_ERP":
+            lines.append(f"{rlab} & " + " & ".join(["+1.000"] * 7) + r" & +1.000 (anchor) \\")
+            continue
+        cells = []
+        sig_n = 0
+        for r, p in zip(rs, ps):
+            if p < 0.05 and r > 0:
+                sig_n += 1
+                cells.append(f"{r:+.3f}")
+            else:
+                cells.append(f"{r:+.3f}$^{{\\text{{n.s.}}}}$")
+        mv = float(np.mean(rs))
+        mstr = f"\\textbf{{{mv:+.3f}}} ({sig_n}/7)" if sig_n == 7 and rkey not in ("Raw_Univariate_ERP",) else f"{mv:+.3f} ({sig_n}/7)"
+        lines.append(f"{rlab} & " + " & ".join(cells) + f" & {mstr} \\\\")
+
+    lines.extend([
+        r"\bottomrule",
+        r"\end{tabular}%",
+        r"}",
+        r"\end{table}",
+    ])
+    out_fp = TEX_DIR / "tab_S20_kappenman_7task_full.tex"
+    out_fp.write_text("\n".join(lines) + "\n")
+    print(f"Wrote modular table {out_fp}")
 
 
 def main() -> None:
@@ -1038,6 +1187,95 @@ def main() -> None:
         m["InvSpecMINDEEG"] = _fmt(inv_m["fm_to_spectral_r2"], ".3f")
         m["InvClassToFMMINDEEG"] = _fmt(100.0 * inv_m["classical_explains_fm_r2"], ".1f")
 
+    # 15b. Seven-Task Kappenman et al. (2021) Gold-Standard Psychophysiology Audit Macros
+    kap_path = REVAMP_RES / "kappenman_erpcore_gold_7task_v1.json"
+    kap_data: dict[str, Any] | None = None
+    if kap_path.exists():
+        kap_data = json.loads(kap_path.read_text())
+        kap_tasks = ["P3", "N170", "N2pc", "ERN", "LRP", "MMN", "N400"]
+        tot_raw = sum(kap_data["tasks"][t]["cleaning_audit"]["n_trials_total"] for t in kap_tasks)
+        tot_ret = sum(kap_data["tasks"][t]["cleaning_audit"]["n_trials_retained"] for t in kap_tasks)
+        ica_vals = [kap_data["tasks"][t]["cleaning_audit"]["mean_ica_ocular_comps_removed"] for t in kap_tasks]
+        m["KapTotalTrialsRaw"] = f"{tot_raw:,}".replace(",", "{,}")
+        m["KapTotalTrialsRetained"] = f"{tot_ret:,}".replace(",", "{,}")
+        m["KapTotalRetPct"] = _fmt(100.0 * tot_ret / tot_raw, ".1f")
+        m["KapNTwoPCRetPct"] = _fmt(kap_data["tasks"]["N2pc"]["cleaning_audit"]["mean_trials_retained_pct"], ".1f")
+        m["KapICAMinComps"] = _fmt(min(ica_vals), ".2f")
+        m["KapICAMaxComps"] = _fmt(max(ica_vals), ".2f")
+
+        kap_map = [
+            ("Raw_Univariate_ERP", "RawUni"),
+            ("Kappenman_Cleaned_Univariate_ERP", "CleanUni"),
+            ("Kappenman_Cleaned_ROI_ERP", "CleanROI"),
+            ("Kappenman_Cleaned_MultiBin_ROI_Cross", "MultiBinROI"),
+            ("Kappenman_Cleaned_MVPA_Within", "MVPAWithin"),
+            ("Kappenman_Cleaned_MVPA_Cross", "MVPACross"),
+            ("Kappenman_Cleaned_RecXDAWN_Cross", "RecXDAWNCross"),
+            ("Universal_Brain_Cleaned_Cross", "UBCross"),
+            ("REVE_Large_Cleaned_Cross", "REVECross"),
+            ("MINDEEG_Large_Cleaned_Cross", "MINDEEGCross"),
+        ]
+        for ekey, etag in kap_map:
+            est_list = [kap_data["tasks"][t]["estimators"][ekey] for t in kap_tasks]
+            m[f"KapSevenAUC{etag}"] = _fmt(float(np.mean([e["auroc_mean"] for e in est_list])), ".3f")
+            m[f"KapSevenDZ{etag}"] = _fmt(float(np.mean([e["cohen_dz"] for e in est_list])), ".2f")
+            m[f"KapSevenSNR{etag}"] = _fmt(float(np.mean([e["snr_over_sme"] for e in est_list])), ".2f")
+            m[f"KapSevenRSBOE{etag}"] = _fmt(float(np.mean([e["r_sb_oddeven"] for e in est_list])), ".3f")
+            m[f"KapSevenRSBCh{etag}"] = _fmt(float(np.mean([e["r_sb_chronological"] for e in est_list])), ".3f")
+            m[f"KapSevenPowTen{etag}"] = _fmt(float(np.mean([e["power_n12"]["K10"] for e in est_list])), ".1f")
+            m[f"KapSevenPowTwenty{etag}"] = _fmt(float(np.mean([e["power_n12"]["K20"] for e in est_list])), ".1f")
+            m[f"KapSevenPartR{etag}"] = _fmt(float(np.mean([e["partial_r_vs_kappenman_cleaned_erp"] for e in est_list])), "+.3f")
+            sig_cnt = sum(
+                1 for e in est_list
+                if e["partial_p_vs_kappenman_cleaned_erp"] < 0.05
+                and e["partial_r_vs_kappenman_cleaned_erp"] > 0
+            )
+            m[f"KapSevenSigTasks{etag}"] = str(sig_cnt)
+
+        ub_u_list = [
+            kap_data["tasks"][t]["estimators"]["Universal_Brain_Cleaned_Cross" if t in ("P3", "N2pc") else "Universal_Brain_Cleaned_HoldoutN8"]["auroc_mean"]
+            for t in kap_tasks
+        ]
+        m["KapSevenAUCUBUnseen"] = _fmt(float(np.mean(ub_u_list)), ".3f")
+        # Key single-task highlights for prose
+        kt = kap_data["tasks"]
+        m["KapNTwoPCMVPA"] = _fmt(kt["N2pc"]["estimators"]["Kappenman_Cleaned_MVPA_Cross"]["auroc_mean"], ".3f")
+        m["KapNTwoPCRecXDAWN"] = _fmt(kt["N2pc"]["estimators"]["Kappenman_Cleaned_RecXDAWN_Cross"]["auroc_mean"], ".3f")
+        m["KapNTwoPCUB"] = _fmt(kt["N2pc"]["estimators"]["Universal_Brain_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapNTwoPCREVE"] = _fmt(kt["N2pc"]["estimators"]["REVE_Large_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapNTwoPCMINDEEG"] = _fmt(kt["N2pc"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["auroc_mean"], ".3f")
+
+        m["KapNOneSeventyMVPAWithin"] = _fmt(kt["N170"]["estimators"]["Kappenman_Cleaned_MVPA_Within"]["auroc_mean"], ".3f")
+        m["KapNOneSeventyMVPAWithinSNR"] = _fmt(kt["N170"]["estimators"]["Kappenman_Cleaned_MVPA_Within"]["snr_over_sme"], ".2f")
+        m["KapNOneSeventyRecXDAWN"] = _fmt(kt["N170"]["estimators"]["Kappenman_Cleaned_RecXDAWN_Cross"]["auroc_mean"], ".3f")
+        m["KapNOneSeventyMINDEEG"] = _fmt(kt["N170"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapNOneSeventyUBUnseen"] = _fmt(kt["N170"]["estimators"]["Universal_Brain_Cleaned_HoldoutN8"]["auroc_mean"], ".3f")
+
+        m["KapMMNRecXDAWN"] = _fmt(kt["MMN"]["estimators"]["Kappenman_Cleaned_RecXDAWN_Cross"]["auroc_mean"], ".3f")
+        m["KapMMNREVE"] = _fmt(kt["MMN"]["estimators"]["REVE_Large_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapMMNUB"] = _fmt(kt["MMN"]["estimators"]["Universal_Brain_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapMMNMINDEEG"] = _fmt(kt["MMN"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapMMNUBPartR"] = _fmt(kt["MMN"]["estimators"]["Universal_Brain_Cleaned_Cross"]["partial_r_vs_kappenman_cleaned_erp"], "+.3f")
+        m["KapMMNUBPartP"] = _fmt_p_bare(kt["MMN"]["estimators"]["Universal_Brain_Cleaned_Cross"]["partial_p_vs_kappenman_cleaned_erp"])
+
+        m["KapERNRecXDAWNDZ"] = _fmt(kt["ERN"]["estimators"]["Kappenman_Cleaned_RecXDAWN_Cross"]["cohen_dz"], ".2f")
+        m["KapERNMINDEEGPartR"] = _fmt(kt["ERN"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["partial_r_vs_kappenman_cleaned_erp"], "+.3f")
+        m["KapERNMINDEEGPartP"] = _fmt_p_bare(kt["ERN"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["partial_p_vs_kappenman_cleaned_erp"])
+
+        m["KapLRPMVPACrossAUC"] = _fmt(kt["LRP"]["estimators"]["Kappenman_Cleaned_MVPA_Cross"]["auroc_mean"], ".3f")
+        m["KapLRPMVPACrossDZ"] = _fmt(kt["LRP"]["estimators"]["Kappenman_Cleaned_MVPA_Cross"]["cohen_dz"], ".2f")
+        m["KapLRPMINDEEGAUC"] = _fmt(kt["LRP"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["auroc_mean"], ".3f")
+        m["KapLRPMINDEEGDZ"] = _fmt(kt["LRP"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["cohen_dz"], ".2f")
+        m["KapLRPMINDEEGPartR"] = _fmt(kt["LRP"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["partial_r_vs_kappenman_cleaned_erp"], "+.3f")
+        m["KapLRPMINDEEGPartP"] = _fmt_p_bare(kt["LRP"]["estimators"]["MINDEEG_Large_Cleaned_Cross"]["partial_p_vs_kappenman_cleaned_erp"])
+
+        m["KapNFourHundredROIDZ"] = _fmt(kt["N400"]["estimators"]["Kappenman_Cleaned_ROI_ERP"]["cohen_dz"], ".2f")
+        m["KapNFourHundredREVEPartR"] = _fmt(kt["N400"]["estimators"]["REVE_Large_Cleaned_Cross"]["partial_r_vs_kappenman_cleaned_erp"], "+.3f")
+        m["KapNFourHundredREVEPartP"] = _fmt_p_bare(kt["N400"]["estimators"]["REVE_Large_Cleaned_Cross"]["partial_p_vs_kappenman_cleaned_erp"])
+
+        m["KapPThreeRawUniRSB"] = _fmt(kt["P3"]["estimators"]["Raw_Univariate_ERP"]["r_sb_oddeven"], ".2f")
+        m["KapPThreeCleanUniRSB"] = _fmt(kt["P3"]["estimators"]["Kappenman_Cleaned_Univariate_ERP"]["r_sb_oddeven"], ".2f")
+
     # 16. Primary Author Custom Cohort Macros
     m["CustomPendingBadge"] = r"\text{\textcolor{orange!75!black}{[PendingData]}}"
     if cust["status"] == "pending_data":
@@ -1082,6 +1320,8 @@ def main() -> None:
     OUT_MACROS.write_text("\n".join(out_lines) + "\n")
     print(f"Wrote {len(m)} adversarially verified funnel macros (+ {len(filtered_base)} base macros) to {OUT_MACROS}!")
     _write_tables()
+    if kap_data is not None:
+        _write_kappenman_supp_table(kap_data)
 
 
 if __name__ == "__main__":
